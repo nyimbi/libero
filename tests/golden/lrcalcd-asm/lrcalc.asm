@@ -2,8 +2,8 @@
 ;
 ;  lrcalc.asm    description...
 ;
-;  Written:      26/12/02   Your Name
-;  Revised:      26/12/02
+;  Written:      YY/MM/DD   Your Name
+;  Revised:      YY/MM/DD
 ;
 ;  Usage:        Assemble and link as a .COM file:
 ;                    masm lrcalc;

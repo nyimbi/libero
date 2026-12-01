@@ -19,8 +19,9 @@ GOLD=$HERE/golden
 SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/libero-test.XXXXXX") || exit 2
 trap 'rm -r "$SCRATCH"' EXIT
 
-mask() {  # strip the timestamp so output is reproducible
-	sed -E 's/ on +[0-9]+ [A-Za-z]+, +[0-9]{4}, +[0-9]+:[0-9]+/ on DATE/' "$1"
+mask() {  # strip dates and times so output is reproducible on any day
+	sed -E -e 's/ on +[0-9]+ [A-Za-z]+, +[0-9]{4}, +[0-9]+:[0-9]+/ on DATE/' \
+	       -e 's,([0-9]{2}/){2}[0-9]{2},YY/MM/DD,g' "$1"
 }
 
 fail=0 ran=0

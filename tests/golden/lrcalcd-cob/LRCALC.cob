@@ -1,97 +1,97 @@
-000100 IDENTIFICATION DIVISION.                                         26/12/02
-000200 PROGRAM-ID.    LRCALC.                                           26/12/02
-000300                                                                  26/12/02
-000400 AUTHOR.        YOUR NAME.                                        26/12/02
-000500 DATE-WRITTEN.  26/12/02                                          26/12/02
-000600     -REVISED:  26/12/02.                                         26/12/02
-000700                                                                  26/12/02
-000800 ENVIRONMENT DIVISION.                                            26/12/02
-000900                                                                  26/12/02
-001000 CONFIGURATION SECTION.                                           26/12/02
-001100 SOURCE-COMPUTER. PORTABLE.                                       26/12/02
-001200 OBJECT-COMPUTER. PORTABLE.                                       26/12/02
-001300                                                                  26/12/02
-001400 DATA DIVISION.                                                   26/12/02
-001500                                                                  26/12/02
-001600 WORKING-STORAGE SECTION.                                         26/12/02
-001700                                                                  26/12/02
-001800*DIALOG DATA AND INTERPRETER.                                     26/12/02
-001900 COPY LRCALCD.                                                    26/12/02
-002000                                                                  26/12/02
-002100*******************   INITIALISE THE PROGRAM   *******************26/12/02
-002200                                                                  26/12/02
-002300 INITIALISE-THE-PROGRAM.                                          26/12/02
-002400     MOVE OK-EVENT TO THE-NEXT-EVENT                              26/12/02
-002500     .                                                            26/12/02
-002600                                                                  26/12/02
-002700*********************   GET EXTERNAL EVENT   *********************26/12/02
-002800                                                                  26/12/02
-002900 GET-EXTERNAL-EVENT.                                              26/12/02
-003000     EXIT                                                         26/12/02
-003100     .                                                            26/12/02
-003200                                                                  26/12/02
-003300********************   TERMINATE THE PROGRAM   *******************26/12/02
-003400                                                                  26/12/02
-003500 TERMINATE-THE-PROGRAM.                                           26/12/02
-003600     MOVE TERMINATE-EVENT TO THE-NEXT-EVENT                       26/12/02
-003700     .                                                            26/12/02
-000100                                                                  26/12/02
-000200*********************   ALLOW SIGNED NUMBER   ********************26/12/02
-000300                                                                  26/12/02
-000400 ALLOW-SIGNED-NUMBER.                                             26/12/02
-000500     EXIT                                                         26/12/02
-000600     .                                                            26/12/02
-000700                                                                  26/12/02
-000800***********************   GET NEXT TOKEN   ***********************26/12/02
-000900                                                                  26/12/02
-001000 GET-NEXT-TOKEN.                                                  26/12/02
-001100     EXIT                                                         26/12/02
-001200     .                                                            26/12/02
-001300                                                                  26/12/02
-001400********************   SIGNAL INVALID TOKEN   ********************26/12/02
-001500                                                                  26/12/02
-001600 SIGNAL-INVALID-TOKEN.                                            26/12/02
-001700     EXIT                                                         26/12/02
-001800     .                                                            26/12/02
-001900                                                                  26/12/02
-002000********************   SIGNAL TOKEN MISSING   ********************26/12/02
-002100                                                                  26/12/02
-002200 SIGNAL-TOKEN-MISSING.                                            26/12/02
-002300     EXIT                                                         26/12/02
-002400     .                                                            26/12/02
-002500                                                                  26/12/02
-002600**********************   STACK THE NUMBER   **********************26/12/02
-002700                                                                  26/12/02
-002800 STACK-THE-NUMBER.                                                26/12/02
-002900     EXIT                                                         26/12/02
-003000     .                                                            26/12/02
-003100                                                                  26/12/02
-003200*********************   STACK THE OPERATOR   *********************26/12/02
-003300                                                                  26/12/02
-003400 STACK-THE-OPERATOR.                                              26/12/02
-003500     EXIT                                                         26/12/02
-003600     .                                                            26/12/02
-003700                                                                  26/12/02
-003800********************   UNSTACK ALL OPERATORS   *******************26/12/02
-003900                                                                  26/12/02
-004000 UNSTACK-ALL-OPERATORS.                                           26/12/02
-004100     EXIT                                                         26/12/02
-004200     .                                                            26/12/02
-004300                                                                  26/12/02
-004400********************   UNSTACK GE OPERATORS   ********************26/12/02
-004500                                                                  26/12/02
-004600 UNSTACK-GE-OPERATORS.                                            26/12/02
-004700     EXIT                                                         26/12/02
-004800     .                                                            26/12/02
-004900                                                                  26/12/02
-005000*********************   UNSTACK IF END MARK   ********************26/12/02
-005100                                                                  26/12/02
-005200 UNSTACK-IF-END-MARK.                                             26/12/02
-005300     EXIT                                                         26/12/02
-005400     .                                                            26/12/02
-005500                                                                  26/12/02
-005600*********************   UNSTACK IF LEFT PAR   ********************26/12/02
-005700                                                                  26/12/02
-005800 UNSTACK-IF-LEFT-PAR.                                             26/12/02
-005900     EXIT                                                         26/12/02
-006000     .                                                            26/12/02
+000100 IDENTIFICATION DIVISION.                                         YY/MM/DD
+000200 PROGRAM-ID.    LRCALC.                                           YY/MM/DD
+000300                                                                  YY/MM/DD
+000400 AUTHOR.        YOUR NAME.                                        YY/MM/DD
+000500 DATE-WRITTEN.  YY/MM/DD                                          YY/MM/DD
+000600     -REVISED:  YY/MM/DD.                                         YY/MM/DD
+000700                                                                  YY/MM/DD
+000800 ENVIRONMENT DIVISION.                                            YY/MM/DD
+000900                                                                  YY/MM/DD
+001000 CONFIGURATION SECTION.                                           YY/MM/DD
+001100 SOURCE-COMPUTER. PORTABLE.                                       YY/MM/DD
+001200 OBJECT-COMPUTER. PORTABLE.                                       YY/MM/DD
+001300                                                                  YY/MM/DD
+001400 DATA DIVISION.                                                   YY/MM/DD
+001500                                                                  YY/MM/DD
+001600 WORKING-STORAGE SECTION.                                         YY/MM/DD
+001700                                                                  YY/MM/DD
+001800*DIALOG DATA AND INTERPRETER.                                     YY/MM/DD
+001900 COPY LRCALCD.                                                    YY/MM/DD
+002000                                                                  YY/MM/DD
+002100*******************   INITIALISE THE PROGRAM   *******************YY/MM/DD
+002200                                                                  YY/MM/DD
+002300 INITIALISE-THE-PROGRAM.                                          YY/MM/DD
+002400     MOVE OK-EVENT TO THE-NEXT-EVENT                              YY/MM/DD
+002500     .                                                            YY/MM/DD
+002600                                                                  YY/MM/DD
+002700*********************   GET EXTERNAL EVENT   *********************YY/MM/DD
+002800                                                                  YY/MM/DD
+002900 GET-EXTERNAL-EVENT.                                              YY/MM/DD
+003000     EXIT                                                         YY/MM/DD
+003100     .                                                            YY/MM/DD
+003200                                                                  YY/MM/DD
+003300********************   TERMINATE THE PROGRAM   *******************YY/MM/DD
+003400                                                                  YY/MM/DD
+003500 TERMINATE-THE-PROGRAM.                                           YY/MM/DD
+003600     MOVE TERMINATE-EVENT TO THE-NEXT-EVENT                       YY/MM/DD
+003700     .                                                            YY/MM/DD
+000100                                                                  YY/MM/DD
+000200*********************   ALLOW SIGNED NUMBER   ********************YY/MM/DD
+000300                                                                  YY/MM/DD
+000400 ALLOW-SIGNED-NUMBER.                                             YY/MM/DD
+000500     EXIT                                                         YY/MM/DD
+000600     .                                                            YY/MM/DD
+000700                                                                  YY/MM/DD
+000800***********************   GET NEXT TOKEN   ***********************YY/MM/DD
+000900                                                                  YY/MM/DD
+001000 GET-NEXT-TOKEN.                                                  YY/MM/DD
+001100     EXIT                                                         YY/MM/DD
+001200     .                                                            YY/MM/DD
+001300                                                                  YY/MM/DD
+001400********************   SIGNAL INVALID TOKEN   ********************YY/MM/DD
+001500                                                                  YY/MM/DD
+001600 SIGNAL-INVALID-TOKEN.                                            YY/MM/DD
+001700     EXIT                                                         YY/MM/DD
+001800     .                                                            YY/MM/DD
+001900                                                                  YY/MM/DD
+002000********************   SIGNAL TOKEN MISSING   ********************YY/MM/DD
+002100                                                                  YY/MM/DD
+002200 SIGNAL-TOKEN-MISSING.                                            YY/MM/DD
+002300     EXIT                                                         YY/MM/DD
+002400     .                                                            YY/MM/DD
+002500                                                                  YY/MM/DD
+002600**********************   STACK THE NUMBER   **********************YY/MM/DD
+002700                                                                  YY/MM/DD
+002800 STACK-THE-NUMBER.                                                YY/MM/DD
+002900     EXIT                                                         YY/MM/DD
+003000     .                                                            YY/MM/DD
+003100                                                                  YY/MM/DD
+003200*********************   STACK THE OPERATOR   *********************YY/MM/DD
+003300                                                                  YY/MM/DD
+003400 STACK-THE-OPERATOR.                                              YY/MM/DD
+003500     EXIT                                                         YY/MM/DD
+003600     .                                                            YY/MM/DD
+003700                                                                  YY/MM/DD
+003800********************   UNSTACK ALL OPERATORS   *******************YY/MM/DD
+003900                                                                  YY/MM/DD
+004000 UNSTACK-ALL-OPERATORS.                                           YY/MM/DD
+004100     EXIT                                                         YY/MM/DD
+004200     .                                                            YY/MM/DD
+004300                                                                  YY/MM/DD
+004400********************   UNSTACK GE OPERATORS   ********************YY/MM/DD
+004500                                                                  YY/MM/DD
+004600 UNSTACK-GE-OPERATORS.                                            YY/MM/DD
+004700     EXIT                                                         YY/MM/DD
+004800     .                                                            YY/MM/DD
+004900                                                                  YY/MM/DD
+005000*********************   UNSTACK IF END MARK   ********************YY/MM/DD
+005100                                                                  YY/MM/DD
+005200 UNSTACK-IF-END-MARK.                                             YY/MM/DD
+005300     EXIT                                                         YY/MM/DD
+005400     .                                                            YY/MM/DD
+005500                                                                  YY/MM/DD
+005600*********************   UNSTACK IF LEFT PAR   ********************YY/MM/DD
+005700                                                                  YY/MM/DD
+005800 UNSTACK-IF-LEFT-PAR.                                             YY/MM/DD
+005900     EXIT                                                         YY/MM/DD
+006000     .                                                            YY/MM/DD
