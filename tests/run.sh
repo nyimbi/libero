@@ -12,6 +12,7 @@
 set -u
 LR=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 MODE=${2:-check}
+if command -v timeout >/dev/null 2>&1; then TMO="timeout 10"; else TMO=; fi
 HERE=$(cd "$(dirname "$0")" && pwd)
 SRC=$HERE/../src
 GOLD=$HERE/golden
@@ -69,7 +70,7 @@ for f in "$HERE"/regress/*.l; do
 	name=regress-$(basename "$f" .l)
 	work=$SCRATCH/$name; mkdir -p "$work"
 	cp "$f" "$work/t.l"
-	( cd "$work" && timeout 10 "$LR" -path="$SRC" -schema=lrschema.c -source=t t \
+	( cd "$work" && $TMO "$LR" -path="$SRC" -schema=lrschema.c -source=t t \
 		</dev/null >log 2>&1 )
 	rc=$?
 	if [ $rc -ge 124 ] || grep -q "Sanitizer\|runtime error" "$work/log"; then

@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and golden tests
+        run: make -C src test
+      - name: Golden tests under ASan and UBSan
+        run: make -C src test-san
+      - name: Fuzz smoke test
+        run: |
+          make -C src -B SAN=1
+          python3 tests/fuzz.py src/lr 200 1
