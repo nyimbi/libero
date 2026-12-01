@@ -14,7 +14,7 @@ SRCS = lr.c lrcalc.c lrcode.c lreval.c lrfree.c lrglib.c lrlibr.c \
 OBJS = $(SRCS:.c=.o)
 DATA = lrmesg.txt lrschema.*
 
-.PHONY: all install test clean
+.PHONY: all install test test-san clean
 all: lr
 
 lr: $(OBJS)
@@ -30,6 +30,11 @@ install: lr
 
 test: lr
 	sh ../tests/run.sh ./lr
+
+# Rebuild with ASan and UBSan, then run the golden tests.  Catches memory
+# errors that leave the generated output unchanged.
+test-san:
+	$(MAKE) -B SAN=1 test
 
 clean:
 	rm -f $(OBJS) lr

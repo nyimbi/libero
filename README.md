@@ -28,6 +28,22 @@ MPLv2](https://github.com/imatix-legacy/license) ([license
 text](https://imatix-legacy.github.io/license/MPLv2.html)), so `libero` can
 be used under either GPLv2 or MPLv2.
 
+## Building
+
+On macOS, Linux and the BSDs, with any C compiler:
+
+    cd src && make            # builds ./lr
+    make test                 # 17 golden-file cases, see tests/run.sh
+    make test-san             # same, built with ASan and UBSan
+    make install PREFIX=~/.local
+
+`lr` finds `lrmesg.txt` and the `lrschema.*` files through `PATH`, so
+`install` puts them beside the binary. From a source checkout, run it
+with `-path=.` from `src`.
+
+The `pl` and `sql` schemas fail on a clean tree and are not covered by the
+tests.
+
 ## `pub`
 
 The `pub` directory contains the released artefacts (binaries, source
