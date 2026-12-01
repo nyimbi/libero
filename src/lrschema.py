@@ -238,6 +238,7 @@ def run(ns):
     """Run the dialog; ns maps module names to functions (use globals())."""
     global $"the_next_event", $"the_exception_event", $"exception_raised"
     global LR_state
+    ns = dict(globals(), **ns)          # Program overrides; Dialog-Call lives here
     LR_state = 0                        # First state is always 0
 :if module "Dialog-Call"
     del LR_stack[:]
@@ -250,23 +251,22 @@ def run(ns):
             raise RuntimeError("State %d - event %d is out of range"
                                % (LR_state, event))
 :endif
-        state = LR_state
-        index = LR_action[state][event]
-        savest = state
+        index = LR_action[LR_state][event]
+        savest = LR_state
 :if defaults
         # If no action for this event, try the defaults state
         if index == 0:
-            state = LR_defaults_state
-            index = LR_action[state][event]
+            LR_state = LR_defaults_state
+            index = LR_action[LR_state][event]
 :endif
 :if check
         if index == 0:
             raise RuntimeError("State %d - event %d is not accepted"
-                               % (state, event))
+                               % (LR_state, event))
         $"the_next_event" = LR_NULL_EVENT
 :endif
 :if animate
-        print("\n%s:" % LR_sname[state])
+        print("\n%s:" % LR_sname[LR_state])
         print("    (--) %s" % LR_ename[event])
 :endif
         $"the_exception_event" = LR_NULL_EVENT
@@ -290,12 +290,11 @@ def run(ns):
             print("    (=>) %s" % LR_ename[event])
 :endif
         else:
-            state = LR_nextst[state][event]
+            LR_state = LR_nextst[LR_state][event]
 :if defaults
-        if state == LR_defaults_state:
-            state = savest
+        if LR_state == LR_defaults_state:
+            LR_state = savest
 :endif
-        LR_state = state
         if $"the_next_event" == LR_NULL_EVENT:
             ns["$"get_external_event""]()
 :if check
@@ -313,7 +312,7 @@ def run(ns):
 :set module_line="def %s():"
 :internal initialise_the_program
 :internal get_external_event
-:do stubs $source$ext
+:do stubs $source$ext $dialog\_fsm.py
 
 def $name():
 :include optional $template "<$module_name>" "<END>"

@@ -83,7 +83,10 @@
 & lrschema.ksh @m @i    %Libero schema for Unix Korn shell programming
 & lrschema.mst @m @i    %Libero schema for MS Test programming
 & lrschema.pl  @m @i    %Libero schema for Perl programming
+& lrschema.go  @m @i    %Libero schema for Go programming
 & lrschema.py  @m @i    %Libero schema for Python 3 programming
+& lrschema.rs  @m @i    %Libero schema for Rust programming
+& lrschema.ts  @m @i    %Libero schema for TypeScript programming
 & lrschema.rex @m @i    %Libero schema for Rexx programming
 & lrschema.sh  @m @i    %Libero schema for Unix Bourne shell programming
 & lrschema.vb  @m @i    %Libero schema for Visual Basic programming

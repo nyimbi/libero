@@ -61,6 +61,9 @@ run_case pl            lrcalcd lrschema.pl  calc "-source=calc"
 run_case sql-procedure lrcalcd lrschema.sql calc "-source=calc -opt:model=procedure"
 run_case sql-function  lrcalcd lrschema.sql calc "-source=calc -opt:model=function"
 run_case py            lrcalcd lrschema.py  calc "-source=calc"
+run_case go            lrcalcd lrschema.go  calc "-source=calc"
+run_case ts            lrcalcd lrschema.ts  calc "-source=calc"
+run_case rs            lrcalcd lrschema.rs  calc "-source=calc"
 for d in lrcoded lrevald lrloadd; do
 	run_case "$d-c" "$d" lrschema.c
 done
@@ -82,15 +85,17 @@ for f in "$HERE"/regress/*.l; do
 	ran=$((ran + 1))
 done
 
-# The Python schema is also executed, not just diffed.
+# The Python, Go, TypeScript and Rust schemas are also built and executed,
+# not just diffed (a language whose toolchain is missing is skipped).
 if [ "$MODE" != update ]; then
 	if command -v python3 >/dev/null 2>&1; then
 		python3 "$HERE/py_runtime.py" "$LR" || fail=1
+		python3 "$HERE/lang_runtime.py" "$LR" go ts rs || fail=1
 	else
-		echo "skip py_runtime (no python3)"
+		echo "skip py_runtime and lang_runtime (no python3)"
 	fi
 fi
 
-[ "$ran" -eq 24 ] || { echo "FAIL: ran $ran cases, expected 24"; fail=1; }
+[ "$ran" -eq 27 ] || { echo "FAIL: ran $ran cases, expected 27"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

@@ -265,26 +265,25 @@ func run() {
 			panic(fmt.Sprintf("State %d - event %d is out of range", lr_state, event))
 		}
 :endif
-		state := lr_state
-		index := lr_action[state][event]
-		savest := state
+		index := lr_action[lr_state][event]
+		savest := lr_state
 :if defaults
 		// If no action for this event, try the defaults state
 		if index == 0 {
-			state = lr_defaults_state
-			index = lr_action[state][event]
+			lr_state = lr_defaults_state
+			index = lr_action[lr_state][event]
 		}
 :else
 		_ = savest
 :endif
 :if check
 		if index == 0 {
-			panic(fmt.Sprintf("State %d - event %d is not accepted", state, event))
+			panic(fmt.Sprintf("State %d - event %d is not accepted", lr_state, event))
 		}
 		$"the_next_event" = lr_null_event
 :endif
 :if animate
-		fmt.Printf("\n%s:\n    (--) %s\n", lr_sname[state], lr_ename[event])
+		fmt.Printf("\n%s:\n    (--) %s\n", lr_sname[lr_state], lr_ename[event])
 :endif
 		$"the_exception_event" = lr_null_event
 		$"exception_raised" = false
@@ -310,14 +309,13 @@ func run() {
 			fmt.Printf("    (=>) %s\n", lr_ename[event])
 :endif
 		} else {
-			state = lr_nextst[state][event]
+			lr_state = lr_nextst[lr_state][event]
 		}
 :if defaults
-		if state == lr_defaults_state {
-			state = savest
+		if lr_state == lr_defaults_state {
+			lr_state = savest
 		}
 :endif
-		lr_state = state
 		if $"the_next_event" == lr_null_event {
 			$"get_external_event"()
 :if check
@@ -338,7 +336,7 @@ func run() {
 :set module_line="func %s() {"
 :internal initialise_the_program
 :internal get_external_event
-:do stubs $source$ext
+:do stubs $source$ext $dialog\_fsm.go
 
 func $name() {
 :include optional $template "<$module_name>" "<END>"

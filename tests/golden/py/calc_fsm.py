@@ -92,6 +92,7 @@ def run(ns):
     """Run the dialog; ns maps module names to functions (use globals())."""
     global the_next_event, the_exception_event, exception_raised
     global LR_state
+    ns = dict(globals(), **ns)          # Program overrides; Dialog-Call lives here
     LR_state = 0                        # First state is always 0
     ns["initialise_the_program"]()
     while the_next_event != terminate_event:
@@ -99,16 +100,15 @@ def run(ns):
         if event < 0 or event >= 9:
             raise RuntimeError("State %d - event %d is out of range"
                                % (LR_state, event))
-        state = LR_state
-        index = LR_action[state][event]
-        savest = state
+        index = LR_action[LR_state][event]
+        savest = LR_state
         # If no action for this event, try the defaults state
         if index == 0:
-            state = LR_defaults_state
-            index = LR_action[state][event]
+            LR_state = LR_defaults_state
+            index = LR_action[LR_state][event]
         if index == 0:
             raise RuntimeError("State %d - event %d is not accepted"
-                               % (state, event))
+                               % (LR_state, event))
         the_next_event = LR_NULL_EVENT
         the_exception_event = LR_NULL_EVENT
         exception_raised = False
@@ -125,10 +125,9 @@ def run(ns):
                 event = the_exception_event
             the_next_event = event
         else:
-            state = LR_nextst[state][event]
-        if state == LR_defaults_state:
-            state = savest
-        LR_state = state
+            LR_state = LR_nextst[LR_state][event]
+        if LR_state == LR_defaults_state:
+            LR_state = savest
         if the_next_event == LR_NULL_EVENT:
             ns["get_external_event"]()
             if the_next_event == LR_NULL_EVENT:

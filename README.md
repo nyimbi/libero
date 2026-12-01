@@ -33,7 +33,7 @@ be used under either GPLv2 or MPLv2.
 On macOS, Linux and the BSDs, with any C compiler:
 
     cd src && make            # builds ./lr
-    make test                 # 24 golden-file cases, see tests/run.sh
+    make test                 # 27 golden-file cases, see tests/run.sh
     make test-san             # same, built with ASan and UBSan
     make install PREFIX=~/.local
 
@@ -48,20 +48,29 @@ The `pl` and `sql` schemas look up `$dialog.d` and `$dialog.sql` but write
 
     lr -schema=lrschema.sql -opt:model=procedure -source=calc calc
 
-## Python target
+## Python, Go, TypeScript and Rust targets
 
-`src/lrschema.py` generates Python 3. Like the `pl` and `sql` schemas, it
-wants the dialog file named after its source (or `-source=<dialog name>`).
+`lrschema.py`, `lrschema.go`, `lrschema.ts` and `lrschema.rs` generate
+modern-language state machines. Like the `pl` and `sql` schemas they want
+the dialog file named after its source (or `-source=<dialog name>`):
 
-    lr -schema=lrschema.py -source=calc calc
+    lr -schema=lrschema.go -source=calc calc
 
-That writes `calc.py` (your program: a skeleton, then a `def` stub per
-module, appended when you add modules) and `calc_fsm.py` (tables and the
-interpreter, regenerated every time). Run it with
-`python3 -c "import calc; calc.main()"`. Modules set events through the
-`lr` module: `lr.the_next_event = lr.ok_event`, `lr.raise_exception(...)`.
-`tests/py_runtime.py` runs a generated turnstile dialog and checks
-transitions, the defaults state and exception handling.
+Each writes your program once (a skeleton, then a stub per new module,
+appended when you add modules) and `<dialog>_fsm.<ext>` (tables and the
+interpreter, regenerated every time). Modules set events on the dialog:
+
+| Language | Build or run | Set an event |
+|----------|--------------|--------------|
+| Python | `python3 -c "import calc; calc.main()"` | `lr.the_next_event = lr.ok_event` |
+| Go | `go build calc.go calc_fsm.go` | `the_next_event = ok_event` |
+| TypeScript | `tsc --strict calc.ts calc_fsm.ts` | `lr.st.the_next_event = lr.ok_event` |
+| Rust | `rustc --edition 2021 calc.rs` | `lr.the_next_event = lr::ok_event` |
+
+`tests/py_runtime.py` and `tests/lang_runtime.py` generate a turnstile
+dialog and a subdialog-call dialog, build them, run them and check the
+output: transitions, the defaults state, exceptions, and that
+`Dialog-Return` restores the caller's state.
 
 ## `pub`
 

@@ -9,6 +9,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: TypeScript compiler
+        run: npm install -g typescript
       - name: Build and golden tests
         run: make -C src test
       - name: Golden tests under ASan and UBSan

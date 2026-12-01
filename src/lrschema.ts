@@ -242,8 +242,14 @@ const LR_ename: string[] = [
 
 type Fn = () => void;
 
+:if module "Dialog-Call"
+const own: Record<string, Fn | undefined> = { $"dialog_call", $"dialog_return" };
+:else
+const own: Record<string, Fn | undefined> = {};
+:endif
+
 function call(name: string): void {
-  const f = (app as unknown as Record<string, Fn | undefined>)[name];
+  const f = own[name] ?? (app as unknown as Record<string, Fn | undefined>)[name];
   if (typeof f !== "function") {
     throw new Error(`Module ${name} is not an exported function`);
   }
@@ -263,24 +269,23 @@ export function run(): void {
       throw new Error(`State ${LR_state} - event ${event} is out of range`);
     }
 :endif
-    let state = LR_state;
-    let index = LR_action[state][event];
-    const savest = state;
+    let index = LR_action[LR_state][event];
+    const savest = LR_state;
 :if defaults
     // If no action for this event, try the defaults state
     if (index === 0) {
-      state = LR_defaults_state;
-      index = LR_action[state][event];
+      LR_state = LR_defaults_state;
+      index = LR_action[LR_state][event];
     }
 :endif
 :if check
     if (index === 0) {
-      throw new Error(`State ${state} - event ${event} is not accepted`);
+      throw new Error(`State ${LR_state} - event ${event} is not accepted`);
     }
     st.$"the_next_event" = LR_NULL_EVENT;
 :endif
 :if animate
-    console.log(`\n${LR_sname[state]}:\n    (--) ${LR_ename[event]}`);
+    console.log(`\n${LR_sname[LR_state]}:\n    (--) ${LR_ename[event]}`);
 :endif
     st.$"the_exception_event" = LR_NULL_EVENT;
     st.$"exception_raised" = false;
@@ -306,16 +311,15 @@ export function run(): void {
       console.log(`    (=>) ${LR_ename[event]}`);
 :endif
     } else {
-      state = LR_nextst[state][event];
+      LR_state = LR_nextst[LR_state][event];
     }
 :if defaults
-    if (state === LR_defaults_state) {
-      state = savest;
+    if (LR_state === LR_defaults_state) {
+      LR_state = savest;
     }
 :else
     void savest;
 :endif
-    LR_state = state;
     if (st.$"the_next_event" === LR_NULL_EVENT) {
       call("$"get_external_event"");
 :if check
@@ -336,7 +340,7 @@ export function run(): void {
 :set module_line="export function %s(): void {"
 :internal initialise_the_program
 :internal get_external_event
-:do stubs $source$ext
+:do stubs $source$ext $dialog\_fsm.ts
 
 export function $name(): void {
 :include optional $template "<$module_name>" "<END>"

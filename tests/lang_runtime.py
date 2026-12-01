@@ -141,44 +141,136 @@ fn count_violation(lr: &mut lr::Fsm) { lr.ctx.viol += 1; }
 fn report_bad_input(lr: &mut lr::Fsm) { lr.ctx.bad += 1; }
 '''
 
-# per language: schema, skeleton name, generated names, build argv (in work dir), run argv, impl text
+
+SUB_GO = r'''package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+var step int
+var trace []string
+
+func main() { run() }
+func initialise_the_program() { the_next_event = ok_event }
+func get_external_event() {
+	seq := []int{go_event, done_event, quit_event}
+	if step < len(seq) {
+		the_next_event = seq[step]
+	} else {
+		the_next_event = quit_event
+	}
+	step++
+}
+func terminate_the_program() {
+	the_next_event = terminate_event
+	fmt.Println(strings.Join(trace, " "))
+}
+func note_start() { trace = append(trace, "start") }
+func note_enter() { trace = append(trace, "enter") }
+func note_leave() { trace = append(trace, "leave") }
+func note_back()  { trace = append(trace, "back") }
+func note_error() { trace = append(trace, "error") }
+'''
+
+SUB_TS = r'''import * as lr from "./subcall_fsm";
+declare const process: { stdout: { write(s: string): void } };
+let step = 0;
+const trace: string[] = [];
+export function main(): void { lr.run(); }
+export function initialise_the_program(): void { lr.st.the_next_event = lr.ok_event; }
+export function get_external_event(): void {
+  const seq = [lr.go_event, lr.done_event, lr.quit_event];
+  lr.st.the_next_event = step < seq.length ? seq[step] : lr.quit_event;
+  step++;
+}
+export function terminate_the_program(): void {
+  lr.st.the_next_event = lr.terminate_event;
+  process.stdout.write(trace.join(" ") + "\n");
+}
+export function note_start(): void { trace.push("start"); }
+export function note_enter(): void { trace.push("enter"); }
+export function note_leave(): void { trace.push("leave"); }
+export function note_back(): void { trace.push("back"); }
+export function note_error(): void { trace.push("error"); }
+main();
+'''
+
+SUB_RS = r'''#![allow(non_snake_case, dead_code)]
+mod subcall_fsm;
+use subcall_fsm as lr;
+
+#[derive(Default)]
+pub struct Ctx { step: usize, trace: Vec<&'static str> }
+
+fn main() {
+    let mut fsm = lr::Fsm::new(Ctx::default());
+    lr::run(&mut fsm);
+}
+fn initialise_the_program(lr: &mut lr::Fsm) { lr.the_next_event = lr::ok_event; }
+fn get_external_event(lr: &mut lr::Fsm) {
+    let seq = [lr::go_event, lr::done_event, lr::quit_event];
+    lr.the_next_event = if lr.ctx.step < seq.len() { seq[lr.ctx.step] } else { lr::quit_event };
+    lr.ctx.step += 1;
+}
+fn terminate_the_program(lr: &mut lr::Fsm) {
+    lr.the_next_event = lr::terminate_event;
+    println!("{}", lr.ctx.trace.join(" "));
+}
+fn note_start(lr: &mut lr::Fsm) { lr.ctx.trace.push("start"); }
+fn note_enter(lr: &mut lr::Fsm) { lr.ctx.trace.push("enter"); }
+fn note_leave(lr: &mut lr::Fsm) { lr.ctx.trace.push("leave"); }
+fn note_back(lr: &mut lr::Fsm) { lr.ctx.trace.push("back"); }
+fn note_error(lr: &mut lr::Fsm) { lr.ctx.trace.push("error"); }
+'''
+
 SPEC = {
-  "go": dict(tool="go", schema="lrschema.go", skel="turnstile.go", impl=GO,
-             build=lambda w: ["go", "build", "-o", "ts_bin", "turnstile.go", "turnstile_fsm.go"],
-             run=lambda w, a: [os.path.join(w, "ts_bin"), a]),
-  "ts": dict(tool="tsc", schema="lrschema.ts", skel="turnstile.ts", impl=TS,
-             build=lambda w: ["tsc", "--strict", "--target", "es2020", "--module", "commonjs",
-                              "--outDir", "out", "--skipLibCheck", "turnstile.ts", "turnstile_fsm.ts"],
-             run=lambda w, a: ["node", os.path.join(w, "out", "turnstile.js"), a]),
-  "rs": dict(tool="rustc", schema="lrschema.rs", skel="turnstile.rs", impl=RS,
-             build=lambda w: ["rustc", "--edition", "2021", "-o", "ts_bin", "turnstile.rs"],
-             run=lambda w, a: [os.path.join(w, "ts_bin"), a]),
+  "go": dict(tool="go", schema="lrschema.go", ext="go",
+             impl={"turnstile": GO, "subcall": SUB_GO},
+             build=lambda n: ["go", "build", "-o", "bin", n + ".go", n + "_fsm.go"],
+             run=lambda w, n, a: [os.path.join(w, "bin")] + a),
+  "ts": dict(tool="tsc", schema="lrschema.ts", ext="ts",
+             impl={"turnstile": TS, "subcall": SUB_TS},
+             build=lambda n: ["tsc", "--strict", "--target", "es2020", "--module", "commonjs",
+                              "--outDir", "out", "--skipLibCheck", n + ".ts", n + "_fsm.ts"],
+             run=lambda w, n, a: ["node", os.path.join(w, "out", n + ".js")] + a),
+  "rs": dict(tool="rustc", schema="lrschema.rs", ext="rs",
+             impl={"turnstile": RS, "subcall": SUB_RS},
+             build=lambda n: ["rustc", "--edition", "2021", "-o", "bin", n + ".rs"],
+             run=lambda w, n, a: [os.path.join(w, "bin")] + a),
+}
+
+SCENARIOS = {  # dialog -> list of (argument list, expected output)
+  "turnstile": [([a], w) for a, w in CASES],
+  "subcall": [([], "start enter leave back")],
 }
 
 for lang in langs:
     sp = SPEC[lang]
     if not shutil.which(sp["tool"]):
         print("skip %s (no %s)" % (lang, sp["tool"])); continue
-    work = tempfile.mkdtemp(prefix="libero-%s." % lang)
-    try:
-        shutil.copy(os.path.join(here, "dialogs", "turnstile.l"), work)
-        p = sh([lr, "-path=" + src, "-schema=" + sp["schema"], "turnstile"], work)
-        check(lang + "-generate", p.returncode == 0, p.stdout)
-        if p.returncode:
-            continue
-        env_ok = True
-        b = sh(sp["build"](work), work)
-        check(lang + "-build-stubs", b.returncode == 0, b.stdout + b.stderr)
-        # replace the skeleton with a real implementation
-        open(os.path.join(work, sp["skel"]), "w").write(sp["impl"])
-        b = sh(sp["build"](work), work)
-        check(lang + "-build-impl", b.returncode == 0, b.stdout + b.stderr)
-        if b.returncode:
-            continue
-        for arg, want in CASES:
-            r = sh(sp["run"](work, arg), work, 30)
-            got = r.stdout.strip()
-            check("%s-run[%s]" % (lang, arg or "empty"), got == want, "got %r want %r %s" % (got, want, r.stderr))
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+    for name, runs in SCENARIOS.items():
+        work = tempfile.mkdtemp(prefix="libero-%s." % lang)
+        try:
+            shutil.copy(os.path.join(here, "dialogs", name + ".l"), work)
+            p = sh([lr, "-path=" + src, "-schema=" + sp["schema"], name], work)
+            tag = "%s-%s" % (lang, name)
+            check(tag + "-generate", p.returncode == 0, p.stdout)
+            if p.returncode:
+                continue
+            b = sh(sp["build"](name), work)
+            check(tag + "-build-stubs", b.returncode == 0, b.stdout + b.stderr)
+            open(os.path.join(work, name + "." + sp["ext"]), "w").write(sp["impl"][name])
+            b = sh(sp["build"](name), work)
+            check(tag + "-build-impl", b.returncode == 0, b.stdout + b.stderr)
+            if b.returncode:
+                continue
+            for args, want in runs:
+                r = sh(sp["run"](work, name, args), work, 30)
+                got = r.stdout.strip()
+                check("%s-run[%s]" % (tag, "".join(args) or "empty"), got == want,
+                      "got %r want %r %s" % (got, want, r.stderr))
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
 sys.exit(1 if fail else 0)

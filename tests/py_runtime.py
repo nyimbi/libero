@@ -74,6 +74,36 @@ try:
     # Tally-Input follows Get-Next-Input, so the bad token must skip it: 3 not 4
     attempt("py-exception-default", "cxcq", (2, 1, 3), ("coins", "bad", "tally"))
     attempt("py-quit-by-default-state", "", (0, 0, 0), ("coins", "violations", "bad"))
+    # Dialog-Call / Dialog-Return: the inner transition must restore the outer
+    # state and raise Return there (inner state would not accept it).
+    shutil.copy(os.path.join(here, "dialogs", "subcall.l"), work)
+    p = subprocess.run([lr, "-path=" + src, "-schema=lrschema.py", "subcall"], cwd=work, capture_output=True,
+                       stdin=subprocess.DEVNULL, timeout=30)
+    check("py-subcall-generate", p.returncode == 0, p.stdout.decode()[-300:])
+    sub = importlib.import_module("subcall")
+    sfsm = importlib.import_module("subcall_fsm")
+    check("py-subcall-no-duplicate-stubs",
+          not hasattr(sub, "dialog_call") and not hasattr(sub, "dialog_return"))
+    trace, script = [], [sfsm.go_event, sfsm.done_event, sfsm.quit_event]
+    def note(n):
+        return lambda: trace.append(n)
+    def initialise_the_program():
+        sfsm.the_next_event = sfsm.ok_event
+    def get_external_event():
+        sfsm.the_next_event = script.pop(0) if script else sfsm.quit_event
+    def terminate_the_program():
+        sfsm.the_next_event = sfsm.terminate_event
+    try:
+        sfsm.the_next_event = sfsm.LR_NULL_EVENT
+        sfsm.run(dict(initialise_the_program=initialise_the_program,
+                      get_external_event=get_external_event,
+                      terminate_the_program=terminate_the_program,
+                      note_start=note("start"), note_enter=note("enter"),
+                      note_leave=note("leave"), note_back=note("back"),
+                      note_error=note("error")))
+        check("py-subcall-return", trace == ["start", "enter", "leave", "back"], str(trace))
+    except Exception as e:
+        check("py-subcall-return", False, repr(e))
 finally:
     shutil.rmtree(work, ignore_errors=True)
 sys.exit(1 if fail else 0)
