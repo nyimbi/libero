@@ -161,9 +161,11 @@
 9000      -defaults=state   name of defaults state             =defaults
 9000      -dpath=variable   path for dialog and ini files      ="PATH"
 9000      -generate         generate output code               -generate
+9000      -export=format    write json, dot, mermaid or plantuml, no code
 9000      -help             show this information              -nohelp
 9000      -idle             indicate idle modules              -noidle
 9000      -initial=file     read options from file             =lr.ini
+9000      -lint             check the dialog; exit 3 on findings -nolint
 9000      -option=list      define generation options          none
 9000      -path=variable    path variable for schema files     ="PATH"
 9000      -plusd            enforce 'source+D' naming rule     -noplusd

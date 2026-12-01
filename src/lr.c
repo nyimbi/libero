@@ -33,6 +33,8 @@ local handle_signal       (int Signal);
 local ignore_signal       (int Signal);
 local print_help          (void);
 
+#define LR_EXIT_LINT        3           /*  -lint found something to report  */
+
 #define ARGN_IS(a,b,c)      (   tolower (argv [argn][1]) == (a)              \
                              && tolower (argv [argn][2]) == (b)              \
                              && tolower (argv [argn][3]) == (c))
@@ -51,6 +53,8 @@ local print_help          (void);
 
 static char
     command_options [LINE_MAX + 1];     /*  Command line options             */
+static int
+    lint_findings = 0;                  /*  Warnings from -lint, all files   */
 
 int
 main (int argc, char *argv [])
@@ -131,7 +135,7 @@ main (int argc, char *argv [])
         lr_show_options      ("command");
       }
     CloseMessageFile ();
-    return (EXIT_SUCCESS);
+    return (lint_findings? LR_EXIT_LINT: EXIT_SUCCESS);
 }
 
 
@@ -206,6 +210,17 @@ process_file (char *filename)
     if (lr_sort_dialog (&listhead, &stats) == -1)
         exit (EXIT_FAILURE);
 
+    if (stats.states && stats.events && stats.modules
+    && ((OPT_LINT.flags & OPT_ON) || OPT_EXPORT.value))
+      {
+        /*  Analysis modes: report on the dialog instead of generating code  */
+        if (OPT_LINT.flags & OPT_ON)
+            lint_findings += lr_lint_dialog (&listhead, &stats, localname);
+        if (OPT_EXPORT.value
+        &&  lr_export_dialog (&listhead, &stats, localname) == -1)
+            exit (EXIT_FAILURE);
+      }
+    else
     if (stats.states && stats.events && stats.modules)
       {
         /*  Generate code from -schema if specified                          */

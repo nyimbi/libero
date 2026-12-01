@@ -86,6 +86,53 @@ for f in "$HERE"/regress/*.l; do
 	ran=$((ran + 1))
 done
 
+# Analysis modes: -lint must stay quiet on good dialogs, report exactly the
+# known findings on a bad one, and exit 3; -export writes each format.
+lint_case() {  # name dialog-path expected-rc
+	name=lint-$1 dlg=$2 want=$3
+	work=$SCRATCH/$name; mkdir -p "$work"; cp "$dlg" "$work/"
+	( cd "$work" && "$LR" -path="$SRC" -lint "$(basename "$dlg" .l)" </dev/null >out 2>&1 )
+	rc=$?
+	grep warning "$work/out" > "$work/warnings"
+	if [ "$MODE" = update ] && [ "$want" -eq 3 ]; then
+		cp "$work/warnings" "$GOLD/lint-$1.txt"
+	fi
+	if [ $rc -ne "$want" ]; then
+		echo "FAIL $name: exit $rc, wanted $want"; fail=1
+	elif [ "$want" -eq 0 ] && [ -s "$work/warnings" ]; then
+		echo "FAIL $name: unexpected warnings"; cat "$work/warnings"; fail=1
+	elif [ "$want" -eq 3 ] && ! diff "$GOLD/lint-$1.txt" "$work/warnings" >"$work/diff"; then
+		echo "FAIL $name"; sed -n '1,8p' "$work/diff"; fail=1
+	else
+		echo "ok   $name"
+	fi
+	ran=$((ran + 1))
+}
+lint_case turnstile "$HERE/dialogs/turnstile.l" 0
+lint_case subcall   "$HERE/dialogs/subcall.l"   0
+lint_case lrcalcd   "$SRC/lrcalcd.l"            0
+lint_case bad       "$HERE/dialogs/bad.l"       3
+
+for fmt in json dot mermaid plantuml; do
+	name=export-$fmt
+	work=$SCRATCH/$name; mkdir -p "$work"; cp "$HERE/dialogs/turnstile.l" "$work/"
+	( cd "$work" && "$LR" -path="$SRC" -export=$fmt turnstile </dev/null >"$work.log" 2>&1 )
+	out=$(ls "$work" | grep -v '\.l$' | head -1)
+	if [ -z "$out" ]; then
+		echo "FAIL $name: no output"; fail=1
+	else
+		if [ "$MODE" = update ]; then
+			mkdir -p "$GOLD/$name"; cp "$work/$out" "$GOLD/$name/$out"
+		fi
+		if diff "$GOLD/$name/$out" "$work/$out" >"$work/diff"; then
+			echo "ok   $name"
+		else
+			echo "FAIL $name"; sed -n '1,8p' "$work/diff"; fail=1
+		fi
+	fi
+	ran=$((ran + 1))
+done
+
 # The Python, Go, TypeScript and Rust schemas are also built and executed,
 # not just diffed (a language whose toolchain is missing is skipped).
 if [ "$MODE" != update ]; then
@@ -97,6 +144,6 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 27 ] || { echo "FAIL: ran $ran cases, expected 27"; fail=1; }
+[ "$ran" -eq 35 ] || { echo "FAIL: ran $ran cases, expected 35"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

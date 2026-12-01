@@ -1,0 +1,36 @@
+{
+  "libero_ir": 1,
+  "dialog": "turnstile.l",
+  "source": "turnstile.c",
+  "defaults_state": 3,
+  "states": [
+    {"number": 0, "name": "After-Init"},
+    {"number": 1, "name": "Locked"},
+    {"number": 2, "name": "Unlocked"},
+    {"number": 3, "name": "Defaults"}
+  ],
+  "events": [
+    {"number": 0, "name": "Coin"},
+    {"number": 1, "name": "Error"},
+    {"number": 2, "name": "Ok"},
+    {"number": 3, "name": "Push"},
+    {"number": 4, "name": "Quit"}
+  ],
+  "modules": [
+    {"number": 0, "name": "Count-Coin"},
+    {"number": 1, "name": "Count-Violation"},
+    {"number": 2, "name": "Get-Next-Input"},
+    {"number": 3, "name": "Report-Bad-Input"},
+    {"number": 4, "name": "Tally-Input"},
+    {"number": 5, "name": "Terminate-The-Program"}
+  ],
+  "transitions": [
+    {"state": 0, "event": 2, "next": 1, "modules": [2, 4]},
+    {"state": 1, "event": 0, "next": 2, "modules": [0, 2, 4]},
+    {"state": 1, "event": 3, "next": 1, "modules": [1, 2, 4]},
+    {"state": 2, "event": 0, "next": 2, "modules": [0, 2, 4]},
+    {"state": 2, "event": 3, "next": 1, "modules": [2, 4]},
+    {"state": 3, "event": 4, "next": 3, "modules": [5]},
+    {"state": 3, "event": 1, "next": 3, "modules": [3, 2, 4]}
+  ]
+}

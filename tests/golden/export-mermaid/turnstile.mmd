@@ -1,0 +1,13 @@
+stateDiagram-v2
+    state "After-Init" as safter_init
+    state "Locked" as slocked
+    state "Unlocked" as sunlocked
+    state "Defaults" as sdefaults
+    [*] --> safter_init
+    safter_init --> slocked: Ok / Get-Next-Input, Tally-Input
+    slocked --> sunlocked: Coin / Count-Coin, Get-Next-Input, Tally-Input
+    slocked --> slocked: Push / Count-Violation, Get-Next-Input, Tally-Input
+    sunlocked --> sunlocked: Coin / Count-Coin, Get-Next-Input, Tally-Input
+    sunlocked --> slocked: Push / Get-Next-Input, Tally-Input
+    sdefaults --> sdefaults: Quit / Terminate-The-Program
+    sdefaults --> sdefaults: Error / Report-Bad-Input, Get-Next-Input, Tally-Input

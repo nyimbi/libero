@@ -210,6 +210,9 @@ int    lr_generate_stubs    (lrnode *head, lrstat *stats, char *filename);
 int    lr_free_memory       (lrnode *head, lrstat *stats);
 void   lr_free_states       (lrnode *head);
 void   lr_dump_dialog       (lrnode *head, lrstat *stats);
+int    lr_export_dialog     (lrnode *head, lrstat *stats, char *dialog_name);
+char  *lr_export_extension  (char *format);
+int    lr_lint_dialog       (lrnode *head, lrstat *stats, char *dialog_name);
 int    lr_calculate         (char *expression, long *result, int *error_posn);
 int    lr_evaluate          (char *condition,  Bool *result, int *error_posn,
                              lrstat *stats);
@@ -239,7 +242,9 @@ int    lr_evaluate          (char *condition,  Bool *result, int *error_posn,
 #define OPT_STUBS               option_list [19]
 #define OPT_STYLE               option_list [20]
 #define OPT_TRACE               option_list [21]
-#define OPT_MAX                              22
+#define OPT_EXPORT              option_list [22]
+#define OPT_LINT                option_list [23]
+#define OPT_MAX                              24
 
 #ifdef INCLUDE_OPTIONS                  /*  Should be set in lroptn.c        */
 option option_list [OPT_MAX] = {
@@ -265,7 +270,9 @@ option option_list [OPT_MAX] = {
     { "stubs",    '?', 0, NULL, NULL },
     { "style",    '=', 0, NULL,
       "plain\0caps\0title\0headline\0normal\0cobol\0" },
-    { "trace",    '?', 0, NULL, NULL }
+    { "trace",    '?', 0, NULL, NULL },
+    { "export",   '=', 0, NULL, "json\0dot\0mermaid\0plantuml\0" },
+    { "lint",     '?', 0, NULL, NULL }
 };
 #else
     extern option option_list [OPT_MAX];

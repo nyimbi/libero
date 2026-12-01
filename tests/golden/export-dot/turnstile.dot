@@ -1,0 +1,13 @@
+digraph "turnstile.l" {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+  start [shape=point];
+  start -> "After-Init";
+  "After-Init" -> "Locked" [label="Ok / Get-Next-Input, Tally-Input"];
+  "Locked" -> "Unlocked" [label="Coin / Count-Coin, Get-Next-Input, Tally-Input"];
+  "Locked" -> "Locked" [label="Push / Count-Violation, Get-Next-Input, Tally-Input"];
+  "Unlocked" -> "Unlocked" [label="Coin / Count-Coin, Get-Next-Input, Tally-Input"];
+  "Unlocked" -> "Locked" [label="Push / Get-Next-Input, Tally-Input"];
+  "Defaults" -> "Defaults" [label="Quit / Terminate-The-Program", style=dashed];
+  "Defaults" -> "Defaults" [label="Error / Report-Bad-Input, Get-Next-Input, Tally-Input", style=dashed];
+}
