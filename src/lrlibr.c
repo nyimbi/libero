@@ -138,7 +138,7 @@ char *TrueName (char *name)
     capital  = !plain;                  /*  Start with capital unless plain  */
     fmtlen   = 0;
 
-    for (fmtlen = 0; *name; name++)
+    for (fmtlen = 0; *name && fmtlen < LR_FILENAMEMAX; name++)
       {
         ch = *name;
         if (ch == '-' || ch == '_')
@@ -220,7 +220,7 @@ char *ExternalName (char *name)
 
     capital = TRUE;                     /*  Start with capital               */
     fmtlen  = 0;
-    for (fmtlen = 0; *name; name++)
+    for (fmtlen = 0; *name && fmtlen < LR_FILENAMEMAX; name++)
       {
         ch = *name;
         if (ch == '-' || ch == '_')

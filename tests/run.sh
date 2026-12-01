@@ -80,6 +80,6 @@ for f in "$HERE"/regress/*.l; do
 	ran=$((ran + 1))
 done
 
-[ "$ran" -eq 22 ] || { echo "FAIL: ran $ran cases, expected 22"; fail=1; }
+[ "$ran" -eq 23 ] || { echo "FAIL: ran $ran cases, expected 23"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

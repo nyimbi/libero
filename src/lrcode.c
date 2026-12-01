@@ -2911,8 +2911,17 @@ prtitle (int width)
 {
     int outlen = 0;
     int maxlen;
+    int curlen = (int) strlen (curline);
+    int piece  = (int) strlen (std_stub_between-> svalue);
 
-    maxlen = width + strlen (curline);
+    if (piece == 0 || width <= 0)       /*  Nothing to draw, or no room      */
+        return;
+    if (curlen + width + piece > LINE_MAX)
+        width = LINE_MAX - curlen - piece;
+    if (width <= 0)
+        return;
+
+    maxlen = width + curlen;
     while (outlen < width)
       {
         strcat (curline, std_stub_between-> svalue);
