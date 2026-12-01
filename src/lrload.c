@@ -306,6 +306,7 @@ MODULE get_next_token (void)
           {
             token [0] = thisch;
             token [1] = 0;
+            char_nbr++;                 /*  Skip it, or we rescan it forever */
             syntax_error (error_event, MSG_INVALID_TOKEN, token, expect);
           }
       }
@@ -373,7 +374,7 @@ syntax_error (int exception, int msgid, ...)
         prev_line = line_nbr;
       }
     va_start (argptr, msgid);           /*  Start variable arguments list    */
-    vsprintf (error_text, MessageText (msgid), argptr);
+    vsnprintf (error_text, sizeof (error_text), MessageText (msgid), argptr);
     va_end   (argptr);                  /*  End variable arguments list      */
 
     fprintf (stderr, "%s\n", error_text);

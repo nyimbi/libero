@@ -1661,7 +1661,7 @@ void PrintMessage (int msgid, ...)
 
     read_msg (msgid);                   /*  Retrieve message into msgline    */
     va_start (argptr, msgid);           /*  Start variable arguments list    */
-    vsprintf (error_text, msgline, argptr);
+    vsnprintf (error_text, sizeof (error_text), msgline, argptr);
     va_end   (argptr);                  /*  End variable arguments list      */
     fprintf  (stderr, "%s\n", error_text);
 }
@@ -1821,7 +1821,7 @@ void Trace (char *format, ...)
     if (TraceState)
       {
         va_start (argptr, format);      /*  Start variable args processing   */
-        vsprintf (error_text, format, argptr);
+        vsnprintf (error_text, sizeof (error_text), format, argptr);
         va_end (argptr);                /*  End variable args processing     */
         fprintf ((TraceFile? TraceFile: stdout), "%s\n", error_text);
       }

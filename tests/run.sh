@@ -63,6 +63,23 @@ for d in lrcoded lrevald lrloadd; do
 	run_case "$d-c" "$d" lrschema.c
 done
 
-[ "$ran" -eq 20 ] || { echo "FAIL: ran $ran cases, expected 20"; fail=1; }
+# Inputs that once crashed or hung lr: it must exit (any code but a signal
+# or timeout) and print no sanitizer report.
+for f in "$HERE"/regress/*.l; do
+	name=regress-$(basename "$f" .l)
+	work=$SCRATCH/$name; mkdir -p "$work"
+	cp "$f" "$work/t.l"
+	( cd "$work" && timeout 10 "$LR" -path="$SRC" -schema=lrschema.c -source=t t \
+		</dev/null >log 2>&1 )
+	rc=$?
+	if [ $rc -ge 124 ] || grep -q "Sanitizer\|runtime error" "$work/log"; then
+		echo "FAIL $name: rc=$rc"; fail=1
+	else
+		echo "ok   $name"
+	fi
+	ran=$((ran + 1))
+done
+
+[ "$ran" -eq 22 ] || { echo "FAIL: ran $ran cases, expected 22"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

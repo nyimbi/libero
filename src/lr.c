@@ -250,7 +250,7 @@ handle_signal (int the_signal)
     if (the_signal == SIGSEGV)
         PrintMessage (MSG_SEGMENT_ERROR);
 
-    exit (EXIT_SUCCESS);
+    exit (EXIT_FAILURE);                /*  Never report a crash as success  */
 }
 
 local
