@@ -33,7 +33,7 @@ be used under either GPLv2 or MPLv2.
 On macOS, Linux and the BSDs, with any C compiler:
 
     cd src && make            # builds ./lr
-    make test                 # 20 golden-file cases, see tests/run.sh
+    make test                 # 24 golden-file cases, see tests/run.sh
     make test-san             # same, built with ASan and UBSan
     make install PREFIX=~/.local
 
@@ -47,6 +47,21 @@ The `pl` and `sql` schemas look up `$dialog.d` and `$dialog.sql` but write
 `-opt:model=function`:
 
     lr -schema=lrschema.sql -opt:model=procedure -source=calc calc
+
+## Python target
+
+`src/lrschema.py` generates Python 3. Like the `pl` and `sql` schemas, it
+wants the dialog file named after its source (or `-source=<dialog name>`).
+
+    lr -schema=lrschema.py -source=calc calc
+
+That writes `calc.py` (your program: a skeleton, then a `def` stub per
+module, appended when you add modules) and `calc_fsm.py` (tables and the
+interpreter, regenerated every time). Run it with
+`python3 -c "import calc; calc.main()"`. Modules set events through the
+`lr` module: `lr.the_next_event = lr.ok_event`, `lr.raise_exception(...)`.
+`tests/py_runtime.py` runs a generated turnstile dialog and checks
+transitions, the defaults state and exception handling.
 
 ## `pub`
 

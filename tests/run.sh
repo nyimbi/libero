@@ -60,6 +60,7 @@ done
 run_case pl            lrcalcd lrschema.pl  calc "-source=calc"
 run_case sql-procedure lrcalcd lrschema.sql calc "-source=calc -opt:model=procedure"
 run_case sql-function  lrcalcd lrschema.sql calc "-source=calc -opt:model=function"
+run_case py            lrcalcd lrschema.py  calc "-source=calc"
 for d in lrcoded lrevald lrloadd; do
 	run_case "$d-c" "$d" lrschema.c
 done
@@ -81,6 +82,15 @@ for f in "$HERE"/regress/*.l; do
 	ran=$((ran + 1))
 done
 
-[ "$ran" -eq 23 ] || { echo "FAIL: ran $ran cases, expected 23"; fail=1; }
+# The Python schema is also executed, not just diffed.
+if [ "$MODE" != update ]; then
+	if command -v python3 >/dev/null 2>&1; then
+		python3 "$HERE/py_runtime.py" "$LR" || fail=1
+	else
+		echo "skip py_runtime (no python3)"
+	fi
+fi
+
+[ "$ran" -eq 24 ] || { echo "FAIL: ran $ran cases, expected 24"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail
