@@ -82,18 +82,15 @@ let input = "", pos = 0, coins = 0, viol = 0, bad = 0, tally = 0;
 
 export function main(): void {
   input = process.argv[2] ?? "";
-  lr.run({
-    initialise_the_program, get_external_event, terminate_the_program,
-    get_next_input, tally_input, count_coin, count_violation, report_bad_input,
-  });
+  lr.run();
 }
-function initialise_the_program(): void { lr.st.the_next_event = lr.ok_event; }
-function get_external_event(): void { lr.st.the_next_event = lr.quit_event; }
-function terminate_the_program(): void {
+export function initialise_the_program(): void { lr.st.the_next_event = lr.ok_event; }
+export function get_external_event(): void { lr.st.the_next_event = lr.quit_event; }
+export function terminate_the_program(): void {
   lr.st.the_next_event = lr.terminate_event;
   process.stdout.write(`coins=${coins} violations=${viol} bad=${bad} tally=${tally}\n`);
 }
-function get_next_input(): void {
+export function get_next_input(): void {
   if (pos >= input.length) { lr.st.the_next_event = lr.quit_event; return; }
   const c = input[pos++];
   if (c === "c") lr.st.the_next_event = lr.coin_event;
@@ -101,10 +98,10 @@ function get_next_input(): void {
   else if (c === "q") lr.st.the_next_event = lr.quit_event;
   else lr.raise_exception(lr.error_event);
 }
-function tally_input(): void { tally++; }
-function count_coin(): void { coins++; }
-function count_violation(): void { viol++; }
-function report_bad_input(): void { bad++; }
+export function tally_input(): void { tally++; }
+export function count_coin(): void { coins++; }
+export function count_violation(): void { viol++; }
+export function report_bad_input(): void { bad++; }
 main();
 '''
 
