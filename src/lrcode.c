@@ -1309,7 +1309,8 @@ insert_string_symbol (char *line, char *symbol)
     if (symbol)                         /*  If null, ignore                  */
       {
         start = 0;
-        strcpy (token, symbol);
+        if (symbol != token)            /*  Source may already be token      */
+            strcpy (token, symbol);
         if (substr_from > 1)
           {
             if (substr_from < strlen (token))
@@ -2780,7 +2781,8 @@ handler_for_do_stubs (void)
                 name_ptr = srcline + prefix_size;
 
                 /*  Do prefix and suffix texts match?                        */
-                if (strncmp (prefix_ptr, srcline,              prefix_size) == 0
+                if (name_size >= 0              /*  Line long enough for both parts  */
+                &&  strncmp (prefix_ptr, srcline,              prefix_size) == 0
                 &&  strncmp (suffix_ptr, name_ptr + name_size, suffix_size) == 0
                 && (strchr (name_ptr, ' ') == NULL
                 ||  strchr (name_ptr, ' ') >= (name_ptr + name_size)))
