@@ -54,8 +54,6 @@
  *  __MAC__             System is Mac/OS
  *  __AMIGA__           System is AmigaDOS
  *
- *  __IS_32BIT__        OS/compiler is 32 bits
- *  __IS_64BIT__        OS/compiler is 64 bits
  *
  *  When __UNIX__ is defined, we also define exactly one of these:
  *
@@ -79,10 +77,14 @@
  *  __VMS_XOPEN         Supports XOPEN functions
  */
 
-#if (defined (__64BIT__))               /*  EDM 96/05/30                     */
-#    define __IS_64BIT__                /*  May have 64-bit OS/compiler      */
-#else
-#    define __IS_32BIT__                /*  Else assume 32-bit OS/compiler   */
+/*  Fixed-width types come from <stdint.h>, so no 32/64-bit switch is needed */
+
+/*  Modern UNIX-likes: macOS (__APPLE__), Linux, BSDs                        */
+#if (defined (__APPLE__) || defined (__linux__) || defined (__FreeBSD__)     \
+  || defined (__NetBSD__) || defined (__OpenBSD__) || defined (__unix__))
+#   if (!defined (__UNIX__))
+#       define __UNIX__
+#   endif
 #endif
 
 #if (defined WIN32 || defined (_WIN32))
@@ -150,9 +152,7 @@
 #   if (!defined (__VMS__))
 #       undef __UNIX__
 #       define __UNIX__
-#       if (defined (__alpha))          /*  Digital UNIX is 64-bit           */
-#           undef  __IS_32BIT__
-#           define __IS_64BIT__
+#       if (defined (__alpha))
 #           define __UTYPE_DECALPHA
 #       endif
 #   endif
@@ -206,6 +206,7 @@
 #endif
 
 #include <ctype.h>
+#include <stdint.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -312,15 +313,11 @@
 /*- Data types --------------------------------------------------------------*/
 
 typedef int             Bool;           /*  Boolean TRUE/FALSE value         */
-typedef unsigned char   byte;           /*  Single unsigned byte = 8 bits    */
-typedef unsigned short  dbyte;          /*  Double byte = 16 bits            */
-typedef unsigned short  word;           /*  Alternative for double-byte      */
-typedef unsigned long   dword;          /*  Double word >= 32 bits           */
-#if (defined (__IS_32BIT__))
-typedef unsigned long   qbyte;          /*  Quad byte = 32 bits              */
-#else
-typedef unsigned int    qbyte;          /*  Quad byte = 32 bits              */
-#endif
+typedef uint8_t         byte;           /*  Single unsigned byte = 8 bits    */
+typedef uint16_t        dbyte;          /*  Double byte = 16 bits            */
+typedef uint16_t        word;           /*  Alternative for double-byte      */
+typedef uint32_t        dword;          /*  Double word = 32 bits            */
+typedef uint32_t        qbyte;          /*  Quad byte = 32 bits              */
 typedef void (*function) (void);        /*  Address of simple function       */
 #define local static void               /*  Shorthand for local functions    */
 
@@ -337,15 +334,6 @@ typedef struct {                        /*  Memory descriptor                */
 #endif
 #if (USHRT_MAX != 0xFFFFU)
 #   error "Cannot compile: must change definition of 'dbyte'."
-#endif
-#if (defined (__IS_32BIT__))
-#   if (ULONG_MAX != 0xFFFFFFFFUL)
-#       error "Cannot compile: must change definition of 'qbyte'."
-#   endif
-#else
-#   if (UINT_MAX != 0xFFFFFFFFU)
-#       error "Cannot compile: must change definition of 'qbyte'."
-#   endif
 #endif
 
 
@@ -378,11 +366,7 @@ typedef struct {                        /*  Memory descriptor                */
 #   undef max
 #endif
 
-#if (defined (__IS_32BIT__))
 #define random(num)     (int) ((long) rand () % (num))
-#else
-#define random(num)     (int) ((int)  rand () % (num))
-#endif
 #define randomize()     srand ((unsigned) time (NULL))
 #define min(a,b)        (((a) < (b))? (a): (b))
 #define max(a,b)        (((a) > (b))? (a): (b))
