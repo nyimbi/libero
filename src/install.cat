@@ -43,6 +43,7 @@
 & install.l    @m       %Libero install procedure dialog
 & install.mod  @m       %Libero install procedure source
 & lrpriv.h     @m       %Libero private header file
+& lrcodep.h    @m       %Libero code generator shared header
 & lr.c         @m       %Libero main program source
 & lrcalc.c     @m @c    %Libero expression calculator source
 & lrcalcd.l    @m       %Libero expression calculator dialog
@@ -53,6 +54,7 @@
 & lrevald.d    @m       %Libero logic evaluator generated code
 & lrevald.i    @m       %Libero logic evaluator generated code
 & lrcode.c     @m @c    %Libero code generator source
+& lrhdlr.c     @m @c    %Libero :do handler source
 & lrcoded.l    @m       %Libero code generator dialog
 & lrcoded.d    @m       %Libero code generator generated code
 & lrcoded.i    @m       %Libero code generator generated code
@@ -96,6 +98,7 @@
 & lr.o         @d       %Libero main program object
 & lrcalc.o     @d       %Libero expression calculator object
 & lrcode.o     @d       %Libero code generator object
+& lrhdlr.o     @d       %Libero :do handler object
 & lrdump.o     @d       %Libero debugging functions object
 & lreval.o     @d       %Libero logic evaluator object
 & lrfree.o     @d       %Libero memory clean-up functions object

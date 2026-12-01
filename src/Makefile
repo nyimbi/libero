@@ -9,7 +9,7 @@ PREFIX  ?= /usr/local
 # lr finds lrmesg.txt and the schemas via PATH, so they live beside the binary
 LIBDIR  ?= $(PREFIX)/bin
 
-SRCS = lr.c lrcalc.c lrcode.c lreval.c lrfree.c lrglib.c lrlibr.c \
+SRCS = lr.c lrcalc.c lrcode.c lrhdlr.c lreval.c lrfree.c lrglib.c lrlibr.c \
        lrload.c lroptn.c lrsort.c lrsymb.c lrdump.c
 OBJS = $(SRCS:.c=.o)
 DATA = lrmesg.txt lrschema.*
@@ -20,7 +20,7 @@ all: lr
 lr: $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $@
 
-%.o: %.c prelude.h lrpriv.h lrglib.h lroptn.h lrsymb.h
+%.o: %.c prelude.h lrpriv.h lrcodep.h lrglib.h lroptn.h lrsymb.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 install: lr
