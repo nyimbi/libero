@@ -792,10 +792,12 @@ parse_schema_line (void)
 
             line_event = lptr-> event;
             if (lptr-> name == NULL)
+              {
                 if (*token == 0)        /*  ':' comes on line by itself      */
                     line_event = comment_event;
                 else
                     syntax_error (error_event, MSG_INV_SCHEMA_ACTION, token);
+              }
           }
       }
     return (line_event);

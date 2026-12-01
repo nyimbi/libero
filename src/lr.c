@@ -257,6 +257,7 @@ local
 ignore_signal (int the_signal)
 {
     ASSERT (the_signal != 0);
+    (void) the_signal;                  /*  ASSERT may compile to nothing    */
 }
 
 

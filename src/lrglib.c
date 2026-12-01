@@ -471,6 +471,8 @@ Bool SafeToExtend (char *filename)
 
         close (handle);
       }
+#else
+    (void) filename;                    /*  Nothing to trim off MS-DOS EOF   */
 #endif
     return (TRUE);
 }
@@ -1043,10 +1045,12 @@ int LeapYear (int year)
 
     leap = FALSE;
     if (year % 4 == 0)
+      {
         leap = TRUE;
         if ((year % 100 == 0)
         &&  (year % 400 != 0))
             leap = FALSE;
+      }
 
     return (leap);
 }

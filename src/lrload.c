@@ -241,7 +241,7 @@ MODULE open_dialog_file (void)
     char_nbr    = 0;                    /*  Clear input line                 */
     srcline [0] = 0;
 
-    sprintf (pretty_file, "lr%ld.tmp", TimeNow ());
+    sprintf (pretty_file, "lr%ld.tmp", (long) time (NULL));
     if (OPT_PRETTY.flags & OPT_ON)
         pretty = FileOpen (pretty_file, 'w');
     else
@@ -260,6 +260,7 @@ MODULE get_next_token (void)
     FOREVER
       {
         if (srcline [char_nbr] == 0)    /*  If we need input, read a line    */
+          {
             if (FileRead (input, srcline))
               {
                 char_nbr = 0;
@@ -270,6 +271,7 @@ MODULE get_next_token (void)
                 the_next_event = no_more_event;
                 return;                 /*  If we hit end-of-file, end       */
               }
+          }
 
         /*  Skip spaces before token                                         */
         while (srcline [char_nbr] == ' ')
