@@ -33,16 +33,20 @@ be used under either GPLv2 or MPLv2.
 On macOS, Linux and the BSDs, with any C compiler:
 
     cd src && make            # builds ./lr
-    make test                 # 17 golden-file cases, see tests/run.sh
+    make test                 # 20 golden-file cases, see tests/run.sh
     make test-san             # same, built with ASan and UBSan
     make install PREFIX=~/.local
 
 `lr` finds `lrmesg.txt` and the `lrschema.*` files through `PATH`, so
-`install` puts them beside the binary. From a source checkout, run it
+`install` puts them beside the binary. The banner prints `v2.30` even for the 2.32 sources: upstream never bumped `LIBERO_VERSION` (the 2.30, 2.31 and 2.32 tarballs all carry it). From a source checkout, run it
 with `-path=.` from `src`.
 
-The `pl` and `sql` schemas fail on a clean tree and are not covered by the
-tests.
+The `pl` and `sql` schemas look up `$dialog.d` and `$dialog.sql` but write
+`$source.*`, so the dialog file must be named after its source (or pass
+`-source=<dialog name>`). `sql` also needs `-opt:model=procedure` or
+`-opt:model=function`:
+
+    lr -schema=lrschema.sql -opt:model=procedure -source=calc calc
 
 ## `pub`
 
@@ -56,7 +60,7 @@ git repository.
 ## `src`
 
 The `src` directory was created from the unpacked contents of
-`pub/src/lrsrx232.tgz`, for ease of reference.  
+`pub/src/lrsrx232.tgz`, for ease of reference.
 
 The `src/doc` directory was created from the unpacked contents of
 `pub/src/lrdoc.zip` and may not exactly match the *rendered*

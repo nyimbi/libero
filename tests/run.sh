@@ -5,9 +5,10 @@
 # directory, masks the generation timestamp, and diffs against
 # tests/golden/<case>/.  "update" rewrites the golden files instead.
 #
-# Skipped on purpose (they fail on a clean 2.32 tree, unrelated to the build):
-#   pl  - schema expects lrcalcd.d but writes lrcalc.d
-#   sql - needs -opt:model and still exits 1
+# The pl and sql schemas look for "$dialog.sql" and "$dialog.d" but write
+# "$source.*", so they only work when the dialog file is named after its
+# source.  Those cases copy lrcalcd.l to calc.l and pass -source=calc.
+# sql also needs -opt:model=procedure or function.
 set -u
 LR=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 MODE=${2:-check}
@@ -22,12 +23,12 @@ mask() {  # strip the timestamp so output is reproducible
 }
 
 fail=0 ran=0
-run_case() {  # name dialog schema
-	name=$1 dialog=$2 schema=$3
+run_case() {  # name dialog schema [as [extra-option]]
+	name=$1 dialog=$2 schema=$3 as=${4:-$2} extra=${5:-}
 	work=$SCRATCH/$name
 	mkdir -p "$work/out"
-	cp "$SRC/$dialog.l" "$work/out/"
-	( cd "$work/out" && "$LR" -path="$SRC" -schema="$schema" "$dialog" >../log 2>&1 )
+	cp "$SRC/$dialog.l" "$work/out/$as.l"
+	( cd "$work/out" && "$LR" -path="$SRC" -schema="$schema" $extra "$as" >../log 2>&1 )
 	rc=$?
 	if [ $rc -ne 0 ]; then
 		echo "FAIL $name: lr exited $rc"; sed -n '1,8p' "$work/log"; fail=1; return
@@ -55,10 +56,13 @@ run_case() {  # name dialog schema
 for s in asm awk bsh c cob cpp csh jav ksh mst php rex sh vb; do
 	run_case "lrcalcd-$s" lrcalcd "lrschema.$s"
 done
+run_case pl            lrcalcd lrschema.pl  calc "-source=calc"
+run_case sql-procedure lrcalcd lrschema.sql calc "-source=calc -opt:model=procedure"
+run_case sql-function  lrcalcd lrschema.sql calc "-source=calc -opt:model=function"
 for d in lrcoded lrevald lrloadd; do
 	run_case "$d-c" "$d" lrschema.c
 done
 
-[ "$ran" -eq 17 ] || { echo "FAIL: ran $ran cases, expected 17"; fail=1; }
+[ "$ran" -eq 20 ] || { echo "FAIL: ran $ran cases, expected 20"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail
