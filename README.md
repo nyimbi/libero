@@ -38,7 +38,7 @@ On macOS, Linux and the BSDs, with any C compiler:
     make install PREFIX=~/.local
 
 `lr` finds `lrmesg.txt` and the `lrschema.*` files through `PATH`, so
-`install` puts them beside the binary. The banner prints `v2.30` even for the 2.32 sources: upstream never bumped `LIBERO_VERSION` (the 2.30, 2.31 and 2.32 tarballs all carry it). From a source checkout, run it
+`install` puts them beside the binary. The banner and the generated headers print `3.0.0`. (Upstream's 2.30, 2.31 and 2.32 sources all printed `2.30`.) From a source checkout, run it
 with `-path=.` from `src`.
 
 The `pl` and `sql` schemas look up `$dialog.d` and `$dialog.sql` but write
@@ -98,7 +98,7 @@ and lints with the raised limit.
 `packaging/homebrew/libero.rb` is the formula (the copy in the
 `nyimbi/homebrew-tap` repository is the one Homebrew reads), and
 `.github/workflows/release.yml` builds Linux and macOS archives when a
-`v*` tag is pushed. v2.33.0 is the first release. `brew audit --strict`
+`v*` tag is pushed. v2.33.0 was the first release and v3.0.0 the second. `brew audit --strict`
 objects that the `lrschema.*` files sit in `bin`; `lr` finds them through
 `PATH`, so they stay there for now.
 

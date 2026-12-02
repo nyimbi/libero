@@ -28,7 +28,7 @@
 #include "lrglib.h"                     /*  Include general library protos   */
 #include "lroptn.h"                     /*  Command-line options protos      */
 
-#define LIBERO_VERSION  "2.30"          /*  Current version of product       */
+#define LIBERO_VERSION  "3.0.0"          /*  Current version of product       */
 #define MESSAGE_FILE    "lrmesg.txt"    /*  All error messages               */
 
 /*  Limits of buffers and other symbolic definitions                         */
