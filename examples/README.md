@@ -6,7 +6,7 @@ This directory has four kinds of example, from smallest to largest.
 |-------|-----------|-----------------|
 | `turnstile/`, `subcall/` | Two tiny dialogs that show the language: a defaults state, and `Dialog-Call` with `Dialog-Return` | `examples/run.sh` |
 | `dialogs/` | Eleven dialogs for state machines in current systems (see its README) | `tests/run.sh` lints them and runs them through the C, Python and Go generators |
-| `apps/` | Two complete programs whose modules do real work (see its README) | `make test` in each directory, or `tests/run.sh` |
+| `apps/` | Four complete programs whose modules do real work, including an SMTP server and a payments service (see its README) | `make test` in each directory, or `tests/run.sh` |
 | `pub/example/*.zip` | The legacy C examples from the original distribution | not maintained |
 
 ## Where to start

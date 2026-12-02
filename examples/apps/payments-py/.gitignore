@@ -1,0 +1,4 @@
+*_fsm.py
+__pycache__/
+*.db
+*.db-*

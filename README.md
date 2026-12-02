@@ -212,8 +212,9 @@ runs the lint, export and Python-trace steps above.
 breaker, OAuth device flow, payments, CI jobs, pods and more), all lint clean
 and checked across the C, Python and Go generators with
 `tests/differential.py --examples`. `examples/apps/` has two complete
-programs, a Go circuit-breaker proxy and a Python OAuth device-flow client,
-each tested against a real server and an independent implementation.
+programs: a Go circuit-breaker proxy, a Python OAuth device-flow client, a Rust
+SMTP server and a Python payments service with webhooks on SQLite, each tested
+against real servers or clients and an independent implementation.
 
 ## The website
 
