@@ -113,6 +113,7 @@ lint_case turnstile "$HERE/dialogs/turnstile.l" 0
 lint_case subcall   "$HERE/dialogs/subcall.l"   0
 lint_case lrcalcd   "$SRC/lrcalcd.l"            0
 lint_case bad       "$HERE/dialogs/bad.l"       3
+lint_case deadend   "$HERE/dialogs/deadend.l"   3
 
 for fmt in json dot mermaid plantuml; do
 	name=export-$fmt
@@ -153,6 +154,18 @@ if make -C "$SRC" install PREFIX="$work/prefix" >"$work/log" 2>&1 \
 	echo "ok   install"
 else
 	tail -5 "$work/log"; echo "FAIL install"; fail=1
+fi
+ran=$((ran + 1))
+
+# The example dialogs: lint clean, and the same cross-target trace check on
+# the quick targets (the full target list runs on the three core dialogs above)
+for f in "$HERE"/../examples/dialogs/*.l; do
+	lint_case "ex-$(basename "$f" .l)" "$f" 0
+done
+if python3 "$HERE/differential.py" "$LR" --examples c py go > "$SCRATCH/diff_ex.log" 2>&1; then
+	echo "ok   differential examples ($(grep -c '^ok' "$SCRATCH/diff_ex.log") checks)"
+else
+	grep -A4 '^FAIL' "$SCRATCH/diff_ex.log" | head -20; echo "FAIL differential examples"; fail=1
 fi
 ran=$((ran + 1))
 
@@ -223,6 +236,6 @@ if command -v node >/dev/null 2>&1; then
 	fi
 fi
 
-[ "$ran" -eq 47 ] || { echo "FAIL: ran $ran cases, expected 47"; fail=1; }
+[ "$ran" -eq 60 ] || { echo "FAIL: ran $ran cases, expected 60"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

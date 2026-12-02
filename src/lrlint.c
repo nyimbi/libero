@@ -15,7 +15,8 @@
 /*  Checks, each reported as 'file: warning: text':                          */
 /*                                                                           */
 /*    unreachable    a state no sequence of events can enter                 */
-/*    dead end       a state that defines no events                          */
+/*    dead end       a state that defines no events, when no defaults state  */
+/*                   handles events for it                                   */
 /*    no exit        a state from which no module named like 'terminate'     */
 /*                   is reachable (a trap: the program cannot end)           */
 /*    dead default   a defaults-state event every other state also handles   */
@@ -71,7 +72,8 @@ int lr_lint_dialog (lrnode *head, lrstat *stats, char *dialog_name)
     Bool
         any_terminator = FALSE,
         returns_here,
-        caller_ends;
+        caller_ends,
+        defaults_handle_events;
 
     ASSERT (head != NULL);
     ASSERT (stats != NULL);
@@ -152,6 +154,14 @@ int lr_lint_dialog (lrnode *head, lrstat *stats, char *dialog_name)
                   }
       } while (changed);
 
+    /*  A state with no events of its own is a final state, not a dead end,   */
+    /*  when the defaults state still handles events for it                   */
+    defaults_handle_events = FALSE;
+    if (stats-> defaults != LR_NULL_STATE)
+        for (state = head-> child; state; state = state-> next)
+            if (state-> number == stats-> defaults && state-> child != NULL)
+                defaults_handle_events = TRUE;
+
     for (state = head-> child; state; state = state-> next)
       {
         /*  The defaults state is a fallback, never a state the machine      */
@@ -165,7 +175,7 @@ int lr_lint_dialog (lrnode *head, lrstat *stats, char *dialog_name)
                      dialog_name, TrueName (state-> name));
             findings++;
           }
-        if (state-> child == NULL)
+        if (state-> child == NULL && !defaults_handle_events)
           {
             fprintf (stderr, "%s: warning: state '%s' defines no events\n",
                      dialog_name, TrueName (state-> name));

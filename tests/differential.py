@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Differential test: every target must behave exactly like the reference.
 
-Usage: differential.py LR_BINARY [target ...]
+Usage: differential.py LR_BINARY [--examples] [target ...]
+
+--examples adds every dialog in examples/dialogs to the test dialogs.
 
 For each dialog the harness exports the IR (lr -export=json), asks the
 reference interpreter (tools/lrsim.py) for runs that cover every transition,
@@ -10,19 +12,25 @@ a template that feeds the run's events, builds it, runs each run, and
 compares the -animate trace with the reference trace line by line.  A target
 whose toolchain is missing is skipped.
 """
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, "..", "tools"))
 import lrsim  # noqa: E402
 
 lr = os.path.abspath(sys.argv[1])
-want_targets = sys.argv[2:]
+args = sys.argv[2:]
+with_examples = "--examples" in args
+want_targets = [a for a in args if a != "--examples"]
 src = os.path.abspath(os.path.join(here, "..", "src"))
 manifest = json.load(open(os.path.join(here, "targets.json")))
 DIALOGS = {"turnstile": os.path.join(here, "dialogs", "turnstile.l"),
            "subcall": os.path.join(here, "dialogs", "subcall.l"),
            "lrcalcd": os.path.join(src, "lrcalcd.l")}
+if with_examples:
+    import glob
+    for ex in sorted(glob.glob(os.path.join(here, "..", "examples", "dialogs", "*.l"))):
+        DIALOGS[os.path.splitext(os.path.basename(ex))[0]] = os.path.abspath(ex)
 fail = 0
 
 
@@ -68,6 +76,15 @@ for name, path in DIALOGS.items():
         expect = [norm("\n".join(machine.trace(r["script"], r["init"]))) for r in runs]
         check("diff-%s-reference (%d runs)" % (name, len(runs)),
               runs and all("ERROR" not in " ".join(e) for e in expect))
+        covered = set()
+        for r in runs:
+            cfg, nxt, sc = (0, ()), r["init"], list(r["script"])
+            while nxt != lrsim.TERMINATE:
+                covered.add(machine.key(cfg, nxt))
+                cfg, after, _, _ = machine.step(cfg, nxt)
+                nxt = after if after is not None else (sc.pop(0) if sc else lrsim.TERMINATE)
+        missing = [(machine.states[a], machine.events[b]) for (a, b) in sorted(set(machine.table) - covered)]
+        check("diff-%s-every-transition-reachable" % name, not missing, "unreachable: %s" % missing)
     finally:
         shutil.rmtree(ir_dir, ignore_errors=True)
 
@@ -79,17 +96,18 @@ for name, path in DIALOGS.items():
             continue
         work = tempfile.mkdtemp(prefix="libero-diff.")
         try:
-            shutil.copy(path, os.path.join(work, name + ".l"))
+            mod = re.sub(r"\W", "_", name)     # generated sources need a valid identifier
+            shutil.copy(path, os.path.join(work, mod + ".l"))
             tpl = "lr_template.tpl"      # a relative name: absolute paths are not found
             shutil.copy(os.path.join(here, "templates", t["template"]),
                         os.path.join(work, tpl))
             g = sh([lr, "-path=" + src, "-schema=" + t["schema"], "-animate",
-                    "-source=" + name, "-opt:template=" + tpl, name], work)
+                    "-source=" + mod, "-opt:template=" + tpl, mod], work)
             tag = "diff-%s-%s" % (tname, name)
             if g.returncode:
                 check(tag, False, "generate: " + g.stdout + g.stderr)
                 continue
-            fmt = lambda a: [x.format(name=name, src=src) for x in a]
+            fmt = lambda a: [x.format(name=mod, src=src) for x in a]
             built = True
             for cmd in t["build"]:
                 b = sh(fmt(cmd), work)

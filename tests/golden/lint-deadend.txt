@@ -1,0 +1,1 @@
+deadend.l: warning: state 'stuck' defines no events
