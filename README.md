@@ -72,6 +72,29 @@ dialog and a subdialog-call dialog, build them, run them and check the
 output: transitions, the defaults state, exceptions, and that
 `Dialog-Return` restores the caller's state.
 
+## Library, limits and packaging
+
+`make -C src lib` builds `liblibero.a`; `libero.h` declares one function,
+`lr_run (argc, argv)`, which does what the command line does and returns the
+exit status. A fatal error ends the call, not your process. It is not
+thread-safe, and memory held by an aborted run is not freed.
+`tests/libmode.c` is a working caller.
+
+The dialog size limits (`LR_STATEMAX`, `LR_EVENTMAX`, `LR_MODULEMAX`,
+`LR_VECTORMAX`, `LR_SYMBOLMAX`, `LR_FILENAMEMAX`) are 1000 states, events,
+modules and vectors by default. Raise them at build time:
+
+    make -C src CPPFLAGS=-DLR_STATEMAX=4000
+
+A dialog that exceeds the default state limit does not fail cleanly yet: it
+prints "next state ... is not defined" warnings. A 1500-state chain builds
+and lints with the raised limit.
+
+`make install` also installs `lr.1`. `packaging/homebrew/libero.rb` is a
+formula template (fill in the release tarball's checksum before use), and
+`.github/workflows/release.yml` builds Linux and macOS archives when a
+`v*` tag is pushed. Neither has been run: no tag or release exists yet.
+
 ## Checking and exporting a dialog
 
 `-lint` checks a dialog and generates nothing. It warns about states no
