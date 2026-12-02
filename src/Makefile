@@ -1,7 +1,7 @@
 # Libero build.  Usage: make [CC=...] [PREFIX=/usr/local] [SAN=1]
 CC      ?= cc
 CFLAGS  ?= -O2 -g
-CFLAGS  += -std=c11 -Wall -Wextra -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
+CFLAGS  += $(CPPFLAGS) -std=c11 -Wall -Wextra -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
 ifdef SAN
 CFLAGS  += -fsanitize=address,undefined -fno-omit-frame-pointer
 endif

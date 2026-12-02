@@ -33,15 +33,30 @@
 
 /*  Limits of buffers and other symbolic definitions                         */
 
+/*  The limits below can be raised at build time: make CPPFLAGS=-DLR_STATEMAX=4000  */
+#ifndef LR_SYMBOLMAX
 #define LR_SYMBOLMAX          32000     /*  Max size of symbol table         */
+#endif
+#ifndef LR_STATEMAX
 #define LR_STATEMAX            1000     /*  Maximum states in dialog         */
+#endif
+#ifndef LR_EVENTMAX
 #define LR_EVENTMAX            1000     /*  Maximum events in dialog         */
+#endif
+#ifndef LR_VECTORMAX
 #define LR_VECTORMAX           1000     /*  Maximum vectors in dialog        */
+#endif
+#ifndef LR_MODULEMAX
 #define LR_MODULEMAX           1000     /*  Maximum modules in dialog        */
+#endif
+#ifndef LR_FILENAMEMAX
 #define LR_FILENAMEMAX          128     /*  Maximum length of a filename     */
+#endif
 #define LR_NULL_STATE            -1     /*  Used for next state number       */
 #define LR_HEADER_WIDTH          79     /*  Default header line width        */
+#ifndef LR_RUNAWAY_LIMIT
 #define LR_RUNAWAY_LIMIT       1000     /*  Default :do run-away limit       */
+#endif
 #define LR_ROW_WIDTH             60     /*  Amount of $row on one line       */
 
 /*  Error and information messages in lrmesg.txt                             */
