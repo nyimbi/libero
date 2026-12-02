@@ -723,6 +723,7 @@ MODULE expand_macro_constructs (void)
     char   *symptr,                     /*  Pointer into symbol table        */
            *nameptr;                    /*  Pointer to symbol name           */
     Bool   found;
+    lrnode *following;                  /*  Next event, saved before removal */
 
     /*  Resolve superstate references                                        */
     for (refnode = ss_head-> next; refnode; refnode = refnode-> next)
@@ -730,7 +731,9 @@ MODULE expand_macro_constructs (void)
 
     /*  Resolve $other event references                                      */
     for (state = listhead-> child; state; state = state-> next)
-        for (event = state-> child; event; event = event-> next)
+        for (event = state-> child; event; event = following)
+          {
+            following = event-> next;   /*  remove_event frees the event     */
             if (streq (event-> name, "$other"))
               {
                 /*  Find all events not handled in state, and add them       */
@@ -753,6 +756,7 @@ MODULE expand_macro_constructs (void)
                   }
                 remove_event (state, event);
               }
+          }
 }
 
 
@@ -815,7 +819,7 @@ inherit_events (lrnode *target, lrnode *super_state)
                 break;
 
         /*  If not found, add event and all modules                          */
-        if (event-> name != super_event-> name)
+        if (event == NULL || event-> name != super_event-> name)
           {
             module = NULL;
             strcpy (token, super_event-> name);

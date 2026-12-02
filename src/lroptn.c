@@ -239,6 +239,12 @@ int lr_parse_option (char *optname)
           }
         else                            /*  '+' = Append this value          */
           {                             /*    with ',' delimiter             */
+            if (strlen (optptr-> value) + strlen (value) + 2 > sizeof (optvalue))
+              {
+                fprintf (stderr, "Option value too long after appending '%s'\n",
+                         value);
+                return (-1);
+              }
             strcpy (optvalue, optptr-> value);
             strcat (optvalue, ",");
             strcat (optvalue, value);

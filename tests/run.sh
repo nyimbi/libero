@@ -79,7 +79,7 @@ for f in "$HERE"/regress/*.l; do
 	( cd "$work" && $TMO "$LR" -path="$SRC" -schema=lrschema.c -source=t t \
 		</dev/null >log 2>&1 )
 	rc=$?
-	if [ $rc -ge 124 ] || grep -q "Sanitizer\|runtime error" "$work/log"; then
+	if [ $rc -ge 124 ] || grep -q "Sanitizer\|runtime error\|segment violation" "$work/log"; then
 		echo "FAIL $name: rc=$rc"; fail=1
 	else
 		echo "ok   $name"
@@ -163,6 +163,6 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 37 ] || { echo "FAIL: ran $ran cases, expected 37"; fail=1; }
+[ "$ran" -eq 39 ] || { echo "FAIL: ran $ran cases, expected 39"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

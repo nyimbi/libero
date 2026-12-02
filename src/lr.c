@@ -97,7 +97,12 @@ lr_run (int argc, char *argv [])
         size_t len = strlen (argv [item]);
         copy [item] = malloc (len + 1);
         if (copy [item] == NULL)
+          {
+            while (item-- > 0)
+                free (copy [item]);
+            free (copy);
             return (EXIT_FAILURE);
+          }
         memcpy (copy [item], argv [item], len + 1);
       }
     lint_findings = 0;
