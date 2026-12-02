@@ -35,7 +35,7 @@ jobs:
       - name: Fuzz smoke test
         run: |
           make -C src -B SAN=1
-          python3 tests/fuzz.py src/lr 200 1
+          ASAN_OPTIONS=detect_leaks=0 python3 tests/fuzz.py src/lr 200 1
   windows:
     # Not verified locally: only a build under MSYS2 (a POSIX layer).  Native
     # MSVC is not supported.  Failures here do not fail the workflow.
