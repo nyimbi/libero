@@ -115,6 +115,40 @@ per defined state and event.
 
     lr -export=dot calc && dot -Tsvg calc.dot > calc.svg
 
+## Libero Studio
+
+`studio/index.html` is a browser app for drawing, running and stepping
+through dialogs. Open it in a browser (it works from `file://`, with no build
+step and no network), or serve the folder with `python3 -m http.server`.
+
+- **Draw:** `+ State` then click the canvas; `+ Transition` then click a
+  source and a target state (click the same one twice for a loop). Drag
+  states to move them, wheel to zoom, drag the background to pan. Select a
+  state or a transition label to rename it, change the next state, edit its
+  modules, or set superstates. Delete removes the selection.
+- **Source:** the dialog text is always shown and follows the canvas. Edit it
+  and press Apply text to redraw; parse errors are listed by line. Open and
+  Save read and write `.l` files; node positions are kept in a `!studio:`
+  comment line, which `lr` ignores. Export IR writes the same JSON as
+  `lr -export=json`.
+- **Run:** Reset starts the dialog with its `Ok` event (or another one you
+  pick). Step runs one transition and highlights the state and the edge it
+  took. Between steps the buttons offer the events the current state
+  accepts, including those the defaults state handles. Back undoes a step.
+  A comma separated script of event names is fed in by Step and Run, and Run
+  stops at termination, at a missing handler, or at a breakpoint (Alt-click
+  a state or tick the box in its panel). The trace panel shows what
+  `-animate` prints. `Dialog-Call` and `Dialog-Return` keep a call stack,
+  shown in the status line.
+
+The simulator in `studio/core.js` is a third implementation of the
+interpreter, next to the generated programs and `tools/lrsim.py`.
+`tests/studio_test.js` checks it against `lr -export=json` and `lrsim.py` on
+the repository's dialogs, and `tests/studio_ui_test.js` drives the page in
+jsdom. Studio does not lint or generate code; use `lr -lint` and `lr` for
+that. It runs module names as markers only: modules do nothing, as in the
+other simulators.
+
 ## Viewing a dialog
 
 `tools/lrview.py` writes one self-contained HTML page for a dialog: a state

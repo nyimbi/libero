@@ -195,6 +195,26 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 42 ] || { echo "FAIL: ran $ran cases, expected 42"; fail=1; }
+# Studio: the core against lr and lrsim.py, and the UI headlessly (needs jsdom)
+if command -v node >/dev/null 2>&1; then
+	if node "$HERE/studio_test.js" "$LR" >"$SCRATCH/studio.log" 2>&1; then
+		echo "ok   studio core ($(tail -1 "$SCRATCH/studio.log"))"
+	else
+		grep -A3 '^FAIL' "$SCRATCH/studio.log" | head -12; echo "FAIL studio core"; fail=1
+	fi
+	ran=$((ran + 1))
+	if node -e "require('jsdom')" >/dev/null 2>&1; then
+		if node "$HERE/studio_ui_test.js" >"$SCRATCH/studio_ui.log" 2>&1; then
+			echo "ok   studio ui ($(tail -1 "$SCRATCH/studio_ui.log"))"
+		else
+			grep '^FAIL' "$SCRATCH/studio_ui.log" | head -5; echo "FAIL studio ui"; fail=1
+		fi
+		ran=$((ran + 1))
+	else
+		echo "skip studio ui (npm install jsdom)"
+	fi
+fi
+
+[ "$ran" -eq 44 ] || { echo "FAIL: ran $ran cases, expected 44"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

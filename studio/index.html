@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libero Studio</title>
+<style>
+  :root { --line:#c9ccd1; --bg:#f7f8fa; --ink:#1c1e21; --accent:#0b5cad; --warn:#c2410c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:13px/1.4 system-ui,sans-serif; color:var(--ink); background:var(--bg);
+         height:100vh; display:grid; grid-template-rows:auto 1fr; }
+  header { display:flex; gap:.5rem; align-items:center; padding:.4rem .6rem; background:#fff;
+           border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:14px; margin:0 .6rem 0 0; }
+  header .sep { width:1px; height:1.4rem; background:var(--line); }
+  button, select { font:inherit; padding:.25rem .6rem; border:1px solid var(--line); background:#fff;
+                   border-radius:4px; cursor:pointer; }
+  button:hover { background:#eef2f7; }
+  button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  main { display:grid; grid-template-columns:1fr 24rem; min-height:0; }
+  #canvasWrap { position:relative; min-width:0; min-height:0; }
+  svg#canvas { width:100%; height:100%; background:#fff; display:block; touch-action:none; }
+  #hint { position:absolute; left:.6rem; bottom:.4rem; color:#667; font-size:12px; pointer-events:none; }
+  aside { border-left:1px solid var(--line); overflow:auto; background:var(--bg); }
+  section { padding:.6rem .7rem; border-bottom:1px solid var(--line); }
+  section h2 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; margin:0 0 .4rem; color:#556; }
+  label { display:block; margin:.3rem 0 .1rem; color:#445; }
+  input[type=text], textarea, select.wide { width:100%; font:inherit; padding:.25rem .4rem;
+        border:1px solid var(--line); border-radius:4px; background:#fff; }
+  textarea { font-family:ui-monospace,Menlo,monospace; font-size:12px; resize:vertical; }
+  .row { display:flex; gap:.35rem; flex-wrap:wrap; align-items:center; margin:.3rem 0; }
+  .evbtn { background:#eaf3ff; border-color:#b6d4f5; }
+  pre#trace { margin:.4rem 0 0; background:#fff; border:1px solid var(--line); border-radius:4px;
+              padding:.4rem; max-height:16rem; overflow:auto; font-size:12px; white-space:pre-wrap; }
+  .status { padding:.3rem .5rem; border-radius:4px; background:#fff; border:1px solid var(--line); }
+  .status.err { border-color:var(--warn); color:var(--warn); }
+  .status.done { border-color:#2f855a; color:#2f855a; }
+  .errs { color:var(--warn); margin:.3rem 0 0; white-space:pre-wrap; }
+  .muted { color:#667; }
+  .node rect { fill:#fff; stroke:#445; stroke-width:1.4; }
+  .node.defaults rect { stroke-dasharray:5 3; }
+  .node.sel rect { stroke:var(--accent); stroke-width:2.6; }
+  .node.cur rect { fill:#fde68a; }
+  .node text { font:13px system-ui,sans-serif; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .node { cursor:grab; }
+  .edge path.vis { fill:none; stroke:#667; stroke-width:1.4; }
+  .edge path.hit { fill:none; stroke:transparent; stroke-width:12; cursor:pointer; }
+  .edge.sel path.vis { stroke:var(--accent); stroke-width:2.4; }
+  .edge.last path.vis { stroke:var(--warn); stroke-width:2.6; }
+  .edge text { font:12px system-ui,sans-serif; text-anchor:middle; cursor:pointer; fill:#223;
+               paint-order:stroke; stroke:#fff; stroke-width:4px; }
+  .edge text.sel { fill:var(--accent); font-weight:600; }
+  .inherit { stroke:#99a; stroke-dasharray:2 4; fill:none; }
+  .bp { fill:#dc2626; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Libero Studio</h1>
+  <button id="mSelect" class="on" title="Select and move (V)">Select</button>
+  <button id="mState" title="Click the canvas to add a state (S)">+ State</button>
+  <button id="mEdge" title="Click a state, then another, to add a transition (T)">+ Transition</button>
+  <button id="bDelete" title="Delete selection (Delete)">Delete</button>
+  <button id="bFit">Fit</button>
+  <span class="sep"></span>
+  <select id="examples" title="Load an example"><option value="">Examples...</option></select>
+  <button id="bOpen">Open .l</button>
+  <button id="bSave">Save .l</button>
+  <button id="bIR">Export IR (json)</button>
+  <input id="file" type="file" accept=".l,.txt" hidden>
+</header>
+<main>
+  <div id="canvasWrap">
+    <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#667"/></marker>
+        <marker id="arrowSel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker>
+        <marker id="arrowLast" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+      </defs>
+      <g id="world"></g>
+    </svg>
+    <div id="hint"></div>
+  </div>
+  <aside>
+    <section id="simSec">
+      <h2>Run</h2>
+      <div class="row">
+        <button id="sReset">Reset</button>
+        <button id="sBack">Back</button>
+        <button id="sStep">Step</button>
+        <button id="sRun">Run</button>
+        <label style="margin:0">initial <select id="sInit"></select></label>
+      </div>
+      <div id="status" class="status"></div>
+      <div class="muted" style="margin-top:.4rem">Send an event:</div>
+      <div id="events" class="row"></div>
+      <label for="script">Script (event names, comma separated; Step and Run feed it)</label>
+      <input type="text" id="script" placeholder="Coin, Push, Quit">
+      <pre id="trace"></pre>
+    </section>
+    <section id="propSec"><h2>Selection</h2><div id="props" class="muted">Nothing selected.</div></section>
+    <section>
+      <h2>Dialog source</h2>
+      <textarea id="source" rows="14" spellcheck="false"></textarea>
+      <div class="row"><button id="bApply">Apply text</button><span class="muted">changes on the canvas update this text</span></div>
+      <div id="errors" class="errs"></div>
+    </section>
+  </aside>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
