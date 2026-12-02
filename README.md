@@ -115,6 +115,23 @@ per defined state and event.
 
     lr -export=dot calc && dot -Tsvg calc.dot > calc.svg
 
+## Viewing a dialog
+
+`tools/lrview.py` writes one self-contained HTML page for a dialog: a state
+diagram (drawn by Graphviz `dot`, each state a link), the dialog listing
+with every next state and module linked, and, with `--source`, the program
+source with each module banner as a link target.
+
+    python3 tools/lrview.py calc.l --source calc.c -o calc.html
+
+The listings come from Framer, the iMatix companion tool that produced
+hypertext versions of dialogs and source in 1997. It is vendored unchanged in
+`tools/framer` (Perl, GPLv2 or MPLv2; origin in `sources/INDEX.md`), and still
+runs on current Perl. `lrview.py` uses it without its frames, so module links
+stay inside one page. A module appears as a link only if the source has a
+banner comment for it. Without `dot` the diagram is omitted. You can also run
+`framer calc.c calc.l` directly for its three-file frames output.
+
 ## Differential testing
 
 `tools/lrsim.py` is an independent interpreter that reads the JSON export.

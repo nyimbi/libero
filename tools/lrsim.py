@@ -203,7 +203,7 @@ class Machine:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("ir", help="IR file written by lr -export=json")
     ap.add_argument("--trace", help="comma-separated event numbers fed to get_external_event")
     ap.add_argument("--init", type=int, help="event number initialise sets (default Ok)")

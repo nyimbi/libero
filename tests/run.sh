@@ -156,6 +156,26 @@ else
 fi
 ran=$((ran + 1))
 
+# lrview: one-page HTML from Framer and Graphviz.  Every state must be an
+# anchor, every module banner a link target, and each source-linked module
+# must link to one.
+if command -v perl >/dev/null 2>&1; then
+	work=$SCRATCH/view; mkdir -p "$work"
+	printf '/*  COUNT COIN  */\nMODULE count_coin (void)\n{\n}\n/*  TALLY INPUT  */\nMODULE tally_input (void)\n{\n}\n' > "$work/turnstile.c"
+	if python3 "$HERE/../tools/lrview.py" --lr "$LR" --source "$work/turnstile.c" \
+		"$HERE/dialogs/turnstile.l" -o "$work/t.html" >"$work/log" 2>&1 \
+	&& [ "$(grep -o 'id="\(afterinit\|locked\|unlocked\|defaults\)"' "$work/t.html" | sort -u | wc -l)" -eq 4 ] \
+	&& grep -q 'id="src-countcoin"' "$work/t.html" \
+	&& grep -qi 'href="#src-countcoin"' "$work/t.html" \
+	&& ! grep -qi 'href="#src-getnextinput"' "$work/t.html" \
+	&& { ! command -v dot >/dev/null 2>&1 || grep -q '<svg' "$work/t.html"; }; then
+		echo "ok   lrview"
+	else
+		cat "$work/log"; echo "FAIL lrview"; fail=1
+	fi
+	ran=$((ran + 1))
+fi
+
 # Differential: every target must trace exactly like the reference simulator.
 if python3 "$HERE/differential.py" "$LR" > "$SCRATCH/diff.log" 2>&1; then
 	echo "ok   differential ($(grep -c '^ok' "$SCRATCH/diff.log") checks)"
@@ -175,6 +195,6 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 41 ] || { echo "FAIL: ran $ran cases, expected 41"; fail=1; }
+[ "$ran" -eq 42 ] || { echo "FAIL: ran $ran cases, expected 42"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

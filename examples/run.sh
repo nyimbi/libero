@@ -23,4 +23,6 @@ for name in turnstile subcall; do
 		-opt:template=lr_template.tpl "$name" </dev/null >/dev/null 2>&1
 	LR_SCRIPT=$script python3 -c "import $name; $name.main()" 2>&1 | head -14
 done
+echo "== turnstile: one-page view"
+python3 "$HERE/../tools/lrview.py" --lr "$LR" "$HERE/turnstile/turnstile.l" -o "$WORK/turnstile.html"
 echo "files are in $WORK"
