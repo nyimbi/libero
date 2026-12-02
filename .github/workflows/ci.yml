@@ -22,6 +22,10 @@ jobs:
           npm install -g tree-sitter-cli
           (cd editors/tree-sitter-libero && tree-sitter generate && tree-sitter test)
           (cd editors/vscode && npm install --no-save vscode-textmate vscode-oniguruma && node test.js)
+      - name: pandoc for the website check
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q && sudo apt-get install -y -q pandoc; else brew install pandoc; fi
+          pandoc --version | head -1
       - name: jsdom for the Studio UI test
         run: npm install --no-save jsdom
       - name: Build and golden tests
