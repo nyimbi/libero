@@ -70,6 +70,17 @@ int lr_sort_dialog (lrnode *listhead, lrstat *stats)
     ASSERT (listhead != NULL);
     ASSERT (stats != NULL);
 
+    /*  Every event needs a next-state node, even if its name is empty      */
+    for (state = listhead-> child; state; state = state-> next)
+        for (event = state-> child; event; event = event-> next)
+            if (event-> child == NULL)
+              {
+                PrintMessage (MSG_NO_NEXT_STATE, event-> name, state-> name);
+                feedback = -1;
+              }
+    if (feedback == -1)
+        return (feedback);
+
     stats-> snames = (char **) Check (calloc (LR_STATEMAX,  sizeof (char *)));
     stats-> enames = (char **) Check (calloc (LR_EVENTMAX,  sizeof (char *)));
     stats-> mnames = (char **) Check (calloc (LR_MODULEMAX, sizeof (char *)));

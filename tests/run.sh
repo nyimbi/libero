@@ -163,6 +163,6 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 39 ] || { echo "FAIL: ran $ran cases, expected 39"; fail=1; }
+[ "$ran" -eq 40 ] || { echo "FAIL: ran $ran cases, expected 40"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

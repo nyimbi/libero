@@ -79,6 +79,7 @@
 #define MSG_DUPLICATE_STATE        42   /*  Same state defined twice         */
 #define MSG_STATS                  43   /*  Dialog statistics                */
 #define MSG_SYM_USED               44   /*  Symbol table % used              */
+#define MSG_NO_NEXT_STATE          45   /*  Event without '->'               */
 
 /*  Messages shown by lrcode.c                                               */
 #define MSG_IDLE_MODULE           100   /*  Module is no longer used         */

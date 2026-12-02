@@ -60,6 +60,7 @@
 0042 lr E: duplicate state '%s'
 0043 lr I: %d states, %d events, %d modules in dialog
 0044 lr I: dialog symbol table is %d%% full
+0045 lr E: event '%s' in state '%s' has no '->' next state
 
 # messages shown by lrcode.c
 
