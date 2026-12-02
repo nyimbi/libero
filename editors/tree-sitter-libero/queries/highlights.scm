@@ -1,0 +1,10 @@
+(comment) @comment
+(option) @preproc
+(state_header) @type
+(superstate) @type.builtin
+(event_number) @punctuation.special
+(event_name) @function
+(next_state) @type
+(module_name) @function.call
+"->" @operator
+"+" @operator

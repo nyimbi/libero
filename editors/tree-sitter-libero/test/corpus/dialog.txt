@@ -1,0 +1,43 @@
+================
+options and comments
+================
+-source=turnstile
+-schema=lrschema.py
+! a comment
+
+---
+(source_file (option) (option) (comment))
+
+================
+state with events and modules
+================
+Locked:
+    (--) Coin   -> Unlocked
+          + Count-Coin
+          + Tally-Input
+    (--) Quit   ->
+          + Terminate-The-Program
+
+---
+(source_file
+  (state name: (state_header)
+    (event_group (event_number) (event_name) next: (next_state)
+      (module name: (module_name)) (module name: (module_name)))
+    (event_group (event_number) (event_name)
+      (module name: (module_name)))))
+
+================
+superstate reference and two states
+================
+Child:
+    <Parent>
+    (--) Go -> Child
+Parent:
+    (--) Stop ->
+
+---
+(source_file
+  (state name: (state_header) (superstate)
+    (event_group (event_number) (event_name) next: (next_state)))
+  (state name: (state_header)
+    (event_group (event_number) (event_name))))

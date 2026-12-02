@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Libero Dialog",
+  "scopeName": "source.libero",
+  "patterns": [
+    { "name": "comment.line.exclamation.libero", "match": "^\\s*!.*$" },
+    { "name": "meta.preprocessor.option.libero", "match": "^\\s*(?:-(?!>)|/).*$" },
+    { "name": "entity.name.type.state.libero", "match": "^\\s*[A-Za-z0-9_-]+:" },
+    { "name": "entity.other.inherited-class.superstate.libero", "match": "<[A-Za-z0-9_-]+>" },
+    { "name": "constant.other.event-number.libero", "match": "\\([^)\\n]*\\)" },
+    { "name": "keyword.operator.next-state.libero", "match": "->" },
+    { "match": "(\\+)\\s+([A-Za-z0-9_-]+)",
+      "captures": { "1": { "name": "keyword.operator.module.libero" },
+                    "2": { "name": "entity.name.function.module.libero" } } },
+    { "name": "entity.name.function.event.libero", "match": "[A-Za-z0-9_-]+" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "tree-sitter-libero",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for Libero dialog files",
+  "license": "GPL-2.0-or-later",
+  "main": "bindings/node",
+  "tree-sitter": [{"scope": "source.libero", "file-types": ["l"]}]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "libero-dialog",
+  "displayName": "Libero Dialog",
+  "description": "Syntax highlighting for Libero finite state machine dialogs (.l)",
+  "version": "0.1.0",
+  "publisher": "libero",
+  "license": "GPL-2.0-or-later",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [{
+      "id": "libero",
+      "aliases": ["Libero Dialog", "libero"],
+      "extensions": [".l"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "libero",
+      "scopeName": "source.libero",
+      "path": "./syntaxes/libero.tmLanguage.json"
+    }]
+  }
+}

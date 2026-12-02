@@ -115,6 +115,16 @@ adding a schema, a template and one manifest entry.
 The `examples/` directory has two small dialogs and `examples/run.sh`, which
 runs the lint, export and Python-trace steps above.
 
+## Editor support
+
+`editors/tree-sitter-libero` is a Tree-sitter grammar for `.l` dialogs, with
+a highlight query and a test corpus (`tree-sitter generate && tree-sitter
+test`). It parses every dialog in this repository without errors.
+`editors/vscode` is a VS Code extension that highlights `.l` files with a
+TextMate grammar; `node test.js` there checks its scopes (it needs
+`vscode-textmate` and `vscode-oniguruma`). I have tested the grammars with
+those command-line tools, but not loaded the extension into an editor.
+
 ## `pub`
 
 The `pub` directory contains the released artefacts (binaries, source
