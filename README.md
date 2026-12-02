@@ -98,9 +98,8 @@ and lints with the raised limit.
 `packaging/homebrew/libero.rb` is the formula (the copy in the
 `nyimbi/homebrew-tap` repository is the one Homebrew reads), and
 `.github/workflows/release.yml` builds Linux and macOS archives when a
-`v*` tag is pushed. v2.33.0 was the first release and v3.0.0 the second. `brew audit --strict`
-objects that the `lrschema.*` files sit in `bin`; `lr` finds them through
-`PATH`, so they stay there for now.
+`v*` tag is pushed. v2.33.0 was the first release and v3.0.0 the second. The formula installs `lr` and its schema files in
+`libexec` behind a wrapper, and passes `brew audit --strict`.
 
 ## Checking and exporting a dialog
 
