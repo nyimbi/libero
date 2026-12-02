@@ -71,12 +71,13 @@ for d in lrcoded lrevald lrloadd; do
 done
 
 # Inputs that once crashed or hung lr: it must exit (any code but a signal
-# or timeout) and print no sanitizer report.
+# or timeout) and print no sanitizer report.  Leak detection is off: a fatal
+# error ends the run without freeing, which is documented.
 for f in "$HERE"/regress/*.l; do
 	name=regress-$(basename "$f" .l)
 	work=$SCRATCH/$name; mkdir -p "$work"
 	cp "$f" "$work/t.l"
-	( cd "$work" && $TMO "$LR" -path="$SRC" -schema=lrschema.c -source=t t \
+	( cd "$work" && ASAN_OPTIONS=detect_leaks=0 $TMO "$LR" -path="$SRC" -schema=lrschema.c -source=t t \
 		</dev/null >log 2>&1 )
 	rc=$?
 	if [ $rc -ge 124 ] || grep -q "Sanitizer\|runtime error\|segment violation" "$work/log"; then
