@@ -1,11 +1,10 @@
-# Homebrew formula template.  After tagging a release, set `url` to the tag
-# tarball and `sha256` to `shasum -a 256` of that file, then copy this file
-# into a tap (for example github.com/nyimbi/homebrew-tap, Formula/libero.rb).
+# Copy of the formula in github.com/nyimbi/homebrew-tap (Formula/libero.rb).
+# For a new release: set `url` to the tag tarball and `sha256` to its checksum.
 class Libero < Formula
   desc "Finite state machine code generator"
   homepage "https://github.com/nyimbi/libero"
-  url "https://github.com/nyimbi/libero/archive/refs/tags/v2.32.tar.gz"
-  sha256 "REPLACE_WITH_TARBALL_SHA256"
+  url "https://github.com/nyimbi/libero/archive/refs/tags/v2.33.0.tar.gz"
+  sha256 "605f920b8169f69ac4f5e61e8ff2d1cde12c069a88773014d323f14e646b8d20"
   license any_of: ["GPL-2.0-only", "MPL-2.0"]
 
   def install
