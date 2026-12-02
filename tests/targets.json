@@ -1,0 +1,21 @@
+{
+  "c":  {"schema": "lrschema.c",  "template": "c.tpl",  "needs": ["cc"],
+         "build": [["cc", "-std=gnu11", "-w", "-I{src}", "-o", "{name}.bin", "{name}.c"]],
+         "run": ["./{name}.bin"]},
+  "py": {"schema": "lrschema.py", "template": "py.tpl", "needs": ["python3"],
+         "build": [],
+         "run": ["python3", "-c", "import {name}; {name}.main()"]},
+  "go": {"schema": "lrschema.go", "template": "go.tpl", "needs": ["go"],
+         "build": [["go", "build", "-o", "{name}.bin", "{name}.go", "{name}_fsm.go"]],
+         "run": ["./{name}.bin"]},
+  "ts": {"schema": "lrschema.ts", "template": "ts.tpl", "needs": ["tsc", "node"],
+         "build": [["tsc", "--strict", "--target", "es2020", "--module", "commonjs",
+                    "--outDir", "out", "--skipLibCheck", "{name}.ts", "{name}_fsm.ts"]],
+         "run": ["node", "-e", "require('./out/{name}.js').main()"]},
+  "rs": {"schema": "lrschema.rs", "template": "rs.tpl", "needs": ["rustc"],
+         "build": [["rustc", "--edition", "2021", "-o", "{name}.bin", "{name}.rs"]],
+         "run": ["./{name}.bin"]},
+  "pl": {"schema": "lrschema.pl", "template": "pl.tpl", "needs": ["perl"],
+         "build": [],
+         "run": ["perl", "-I.", "{name}.pl"]}
+}

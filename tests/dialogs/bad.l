@@ -14,3 +14,7 @@ Trap:
 Orphan:
     (--) Go             -> Middle
           + Get-Input
+
+Defaults:
+    (--) Go             -> Defaults
+          + Get-Input

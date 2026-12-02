@@ -227,6 +227,11 @@ LR_ename = [
     "$name"$comma
 :enddo
 ]
+LR_mname = [
+:do module
+    "$name"$comma
+:enddo
+]
 :pop $style
 :option -style=$style
 :endif
@@ -277,7 +282,7 @@ def run(ns):
             if $"exception_raised":
                 break
 :if animate
-            print("          + %s" % LR_module[modnbr])
+            print("          + %s" % LR_mname[modnbr])
 :endif
             ns[LR_module[modnbr]]()
 

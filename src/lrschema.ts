@@ -157,7 +157,7 @@ export function $"raise_exception"(event: number): void {
 
 export function $"dialog_call"(): void {
   if (LR_stack.length >= $stack_max) {
-    throw new Error(`State ${LR_state} - Dialog-Call overflow`);
+    throw new Error(`State $${LR_state} - Dialog-Call overflow`);
   }
   LR_stack.push(LR_state);
 }
@@ -165,7 +165,7 @@ export function $"dialog_call"(): void {
 export function $"dialog_return"(): void {
   const s = LR_stack.pop();
   if (s === undefined) {
-    throw new Error(`State ${LR_state} - Dialog-Return underflow`);
+    throw new Error(`State $${LR_state} - Dialog-Return underflow`);
   }
   LR_state = s;
   $"raise_exception"($"return_event");
@@ -234,6 +234,11 @@ const LR_ename: string[] = [
   "$name",
 :enddo
 ];
+const LR_mname: string[] = [
+:do module
+  "$name",
+:enddo
+];
 :pop $style
 :option -style=$style
 :endif
@@ -251,7 +256,7 @@ const own: Record<string, Fn | undefined> = {};
 function call(name: string): void {
   const f = own[name] ?? (app as unknown as Record<string, Fn | undefined>)[name];
   if (typeof f !== "function") {
-    throw new Error(`Module ${name} is not an exported function`);
+    throw new Error(`Module $${name} is not an exported function`);
   }
   f();
 }
@@ -266,7 +271,7 @@ export function run(): void {
     let event = st.$"the_next_event";
 :if check
     if (event < 0 || event >= $events) {
-      throw new Error(`State ${LR_state} - event ${event} is out of range`);
+      throw new Error(`State $${LR_state} - event $${event} is out of range`);
     }
 :endif
     let index = LR_action[LR_state][event];
@@ -280,12 +285,14 @@ export function run(): void {
 :endif
 :if check
     if (index === 0) {
-      throw new Error(`State ${LR_state} - event ${event} is not accepted`);
+      throw new Error(`State $${LR_state} - event $${event} is not accepted`);
     }
     st.$"the_next_event" = LR_NULL_EVENT;
 :endif
 :if animate
-    console.log(`\n${LR_sname[LR_state]}:\n    (--) ${LR_ename[event]}`);
+    console.log("");
+    console.log(LR_sname[LR_state] + ":");
+    console.log("    (--) " + LR_ename[event]);
 :endif
     st.$"the_exception_event" = LR_NULL_EVENT;
     st.$"exception_raised" = false;
@@ -296,7 +303,7 @@ export function run(): void {
         break;
       }
 :if animate
-      console.log(`          + ${LR_module[modnbr]}`);
+      console.log("          + " + LR_mname[modnbr]);
 :endif
       call(LR_module[modnbr]);
     }
@@ -308,7 +315,7 @@ export function run(): void {
       }
       st.$"the_next_event" = event;
 :if animate
-      console.log(`    (=>) ${LR_ename[event]}`);
+      console.log(`    (=>) $${LR_ename[event]}`);
 :endif
     } else {
       LR_state = LR_nextst[LR_state][event];
@@ -324,7 +331,7 @@ export function run(): void {
       call("$"get_external_event"");
 :if check
       if (st.$"the_next_event" === LR_NULL_EVENT) {
-        throw new Error(`No event set after event ${event} in state ${LR_state}`);
+        throw new Error(`No event set after event $${event} in state $${LR_state}`);
       }
 :endif
     }

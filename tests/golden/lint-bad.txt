@@ -1,3 +1,4 @@
 bad.l: warning: no path from state 'trap' to a terminating module
 bad.l: warning: state 'orphan' is unreachable
+bad.l: warning: the defaults handler for event 'go' is never used: every other state defines it
 bad.l: warning: Dialog-Call is used but Dialog-Return never is

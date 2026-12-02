@@ -133,6 +133,14 @@ for fmt in json dot mermaid plantuml; do
 	ran=$((ran + 1))
 done
 
+# Differential: every target must trace exactly like the reference simulator.
+if python3 "$HERE/differential.py" "$LR" > "$SCRATCH/diff.log" 2>&1; then
+	echo "ok   differential ($(grep -c '^ok' "$SCRATCH/diff.log") checks)"
+else
+	grep -A4 '^FAIL' "$SCRATCH/diff.log" | head -20; echo "FAIL differential"; fail=1
+fi
+ran=$((ran + 1))
+
 # The Python, Go, TypeScript and Rust schemas are also built and executed,
 # not just diffed (a language whose toolchain is missing is skipped).
 if [ "$MODE" != update ]; then
@@ -144,6 +152,6 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 35 ] || { echo "FAIL: ran $ran cases, expected 35"; fail=1; }
+[ "$ran" -eq 36 ] || { echo "FAIL: ran $ran cases, expected 36"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

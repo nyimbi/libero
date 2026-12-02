@@ -99,7 +99,7 @@ const own: Record<string, Fn | undefined> = {};
 function call(name: string): void {
   const f = own[name] ?? (app as unknown as Record<string, Fn | undefined>)[name];
   if (typeof f !== "function") {
-    throw new Error(`Module 0{name} is not an exported function`);
+    throw new Error(`Module ${name} is not an exported function`);
   }
   f();
 }
@@ -110,7 +110,7 @@ export function run(): void {
   while (st.the_next_event !== terminate_event) {
     let event = st.the_next_event;
     if (event < 0 || event >= 9) {
-      throw new Error(`State 0{LR_state} - event 0{event} is out of range`);
+      throw new Error(`State ${LR_state} - event ${event} is out of range`);
     }
     let index = LR_action[LR_state][event];
     const savest = LR_state;
@@ -120,7 +120,7 @@ export function run(): void {
       index = LR_action[LR_state][event];
     }
     if (index === 0) {
-      throw new Error(`State 0{LR_state} - event 0{event} is not accepted`);
+      throw new Error(`State ${LR_state} - event ${event} is not accepted`);
     }
     st.the_next_event = LR_NULL_EVENT;
     st.the_exception_event = LR_NULL_EVENT;
@@ -149,7 +149,7 @@ export function run(): void {
     if (st.the_next_event === LR_NULL_EVENT) {
       call("get_external_event");
       if (st.the_next_event === LR_NULL_EVENT) {
-        throw new Error(`No event set after event 0{event} in state 0{LR_state}`);
+        throw new Error(`No event set after event ${event} in state ${LR_state}`);
       }
     }
   }

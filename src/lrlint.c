@@ -18,6 +18,7 @@
 /*    dead end       a state that defines no events                          */
 /*    no exit        a state from which no module named like 'terminate'     */
 /*                   is reachable (a trap: the program cannot end)           */
+/*    dead default   a defaults-state event every other state also handles   */
 /*    call/return    Dialog-Call without Dialog-Return, or the reverse       */
 /*                                                                           */
 /*  The defaults state is reachable from every state by design, so every     */
@@ -179,6 +180,37 @@ int lr_lint_dialog (lrnode *head, lrstat *stats, char *dialog_name)
             findings++;
           }
       }
+    /*  A defaults handler is dead when every other state defines the event     */
+    if (stats-> defaults != LR_NULL_STATE)
+        for (state = head-> child; state; state = state-> next)
+            if (state-> number == stats-> defaults)
+                for (event = state-> child; event; event = event-> next)
+                  {
+                    Bool shadowed = TRUE;
+                    lrnode *other, *oe;
+
+                    for (other = head-> child; other; other = other-> next)
+                      {
+                        Bool has = FALSE;
+
+                        if (other == state)
+                            continue;
+                        for (oe = other-> child; oe; oe = oe-> next)
+                            if (oe-> number == event-> number)
+                                has = TRUE;
+                        if (!has)
+                            shadowed = FALSE;
+                      }
+                    if (shadowed && head-> child != state
+                    &&  head-> child-> next != NULL)
+                      {
+                        fprintf (stderr, "%s: warning: the defaults handler "
+                                 "for event '%s' is never used: every other "
+                                 "state defines it\n",
+                                 dialog_name, TrueName (event-> name));
+                        findings++;
+                      }
+                  }
     if (calls && !returns)
       {
         fprintf (stderr, "%s: warning: Dialog-Call is used but Dialog-Return "
