@@ -8,6 +8,7 @@ endif
 PREFIX  ?= /usr/local
 # lr finds lrmesg.txt and the schemas via PATH, so they live beside the binary
 LIBDIR  ?= $(PREFIX)/bin
+MANDIR  ?= $(PREFIX)/share/man/man1
 
 LIBSRCS = lr.c lrcalc.c lrcode.c lrhdlr.c lrexport.c lrlint.c lreval.c lrfree.c lrglib.c lrlibr.c \
        lrload.c lroptn.c lrsort.c lrsymb.c lrdump.c
@@ -29,10 +30,11 @@ liblibero.a: $(LIBOBJS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 install: lr
-lib: liblibero.a
 	install -d $(PREFIX)/bin $(LIBDIR)
 	install lr $(PREFIX)/bin/lr
 	install -m 644 $(DATA) $(LIBDIR)/
+	install -d $(MANDIR)
+	install -m 644 lr.1 $(MANDIR)/lr.1
 
 test: lr
 	SAN=$(SAN) sh ../tests/run.sh ./lr

@@ -17,6 +17,11 @@ jobs:
           node-version: lts/*
       - name: TypeScript compiler
         run: npm install -g typescript
+      - name: Editor grammar tests
+        run: |
+          npm install -g tree-sitter-cli
+          (cd editors/tree-sitter-libero && tree-sitter generate && tree-sitter test)
+          (cd editors/vscode && npm install --no-save vscode-textmate vscode-oniguruma && node test.js)
       - name: Build and golden tests
         run: make -C src test
       - name: Golden tests under ASan and UBSan
@@ -25,3 +30,18 @@ jobs:
         run: |
           make -C src -B SAN=1
           python3 tests/fuzz.py src/lr 200 1
+  windows:
+    # Not verified locally: only a build under MSYS2 (a POSIX layer).  Native
+    # MSVC is not supported.  Failures here do not fail the workflow.
+    runs-on: windows-latest
+    continue-on-error: true
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          install: make gcc
+      - run: make -C src
+      - run: make -C src test

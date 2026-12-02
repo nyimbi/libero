@@ -144,6 +144,18 @@ else
 fi
 ran=$((ran + 1))
 
+# make install: the installed lr must find its message file and schemas on PATH
+work=$SCRATCH/install; mkdir -p "$work/work"; cp "$HERE/dialogs/turnstile.l" "$work/work/"
+if make -C "$SRC" install PREFIX="$work/prefix" >"$work/log" 2>&1 \
+&& [ -f "$work/prefix/share/man/man1/lr.1" ] \
+&& ( cd "$work/work" && PATH="$work/prefix/bin:$PATH" lr -lint turnstile </dev/null >"$work/run" 2>&1 ) \
+&& grep -q "processing 'turnstile.l'" "$work/run"; then
+	echo "ok   install"
+else
+	tail -5 "$work/log"; echo "FAIL install"; fail=1
+fi
+ran=$((ran + 1))
+
 # Differential: every target must trace exactly like the reference simulator.
 if python3 "$HERE/differential.py" "$LR" > "$SCRATCH/diff.log" 2>&1; then
 	echo "ok   differential ($(grep -c '^ok' "$SCRATCH/diff.log") checks)"
@@ -163,6 +175,6 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 40 ] || { echo "FAIL: ran $ran cases, expected 40"; fail=1; }
+[ "$ran" -eq 41 ] || { echo "FAIL: ran $ran cases, expected 41"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

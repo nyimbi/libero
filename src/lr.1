@@ -1,0 +1,52 @@
+.TH LR 1 "2026-12-02" "Libero 2.32" "User Commands"
+.SH NAME
+lr \- Libero finite state machine code generator
+.SH SYNOPSIS
+.B lr
+[\fIoptions\fR] \fIdialog\fR ...
+.SH DESCRIPTION
+.B lr
+reads a dialog file (\fIdialog\fR.l), which lists states, the events each
+state accepts, the modules to run and the next state, and generates code
+from it using a schema (a template such as \fIlrschema.c\fR,
+\fIlrschema.py\fR, \fIlrschema.go\fR, \fIlrschema.ts\fR, \fIlrschema.rs\fR,
+\fIlrschema.pl\fR or \fIlrschema.sql\fR).
+.PP
+Options start with \fB\-\fR or \fB/\fR.  Run \fBlr\fR with no arguments for the
+full list.  The message file and schemas are searched for on \fBPATH\fR, or
+on the path given with \fB\-path\fR.
+.SH OPTIONS
+.TP
+.BI \-schema= file
+Schema to generate from (default lrschema.c).
+.TP
+.BI \-source= name
+Name of the generated program, when it differs from the dialog.
+.TP
+.B \-animate
+Make the generated program print each state, event and module as it runs.
+.TP
+.B \-lint
+Check the dialog and generate nothing.  Reports unreachable states, states
+with no events, states from which no terminating module can be reached,
+defaults handlers every other state overrides, and unpaired Dialog\-Call
+and Dialog\-Return.  Exits 3 if there is anything to report.
+.TP
+.BI \-export= format
+Write the dialog as \fBjson\fR, \fBdot\fR, \fBmermaid\fR or \fBplantuml\fR to
+\fIdialog\fR.json, .dot, .mmd or .puml, and generate nothing.
+.TP
+.BI \-opt: name = value
+Pass a value to the schema, for example \fB\-opt:template=file\fR.
+.SH EXIT STATUS
+0 on success, 1 on error, 3 if \fB\-lint\fR reported findings.
+.SH FILES
+.TP
+.I lrmesg.txt
+Message file.
+.TP
+.I lrschema.*
+Code generation schemas.
+.SH SEE ALSO
+The README in the source tree describes the language targets, the JSON
+export format and the differential test harness.
