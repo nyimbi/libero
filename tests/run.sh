@@ -169,6 +169,23 @@ else
 fi
 ran=$((ran + 1))
 
+# Full applications: each builds its interpreter from its dialog and runs
+# its own tests against real sockets (skipped when the toolchain is missing).
+app_case() {  # name tool dir
+	if command -v "$2" >/dev/null 2>&1; then
+		if make -B -C "$HERE/../examples/apps/$3" test LR="$LR" SRC="$SRC" >"$SCRATCH/app_$1.log" 2>&1; then
+			echo "ok   app $1"
+		else
+			tail -15 "$SCRATCH/app_$1.log"; echo "FAIL app $1"; fail=1
+		fi
+		ran=$((ran + 1))
+	else
+		echo "skip app $1 ($2 not found)"
+	fi
+}
+app_case circuit-breaker-go go circuit-breaker-go
+app_case device-flow-py python3 device-flow-py
+
 # lrview: one-page HTML from Framer and Graphviz.  Every state must be an
 # anchor, every module banner a link target, and each source-linked module
 # must link to one.
@@ -236,6 +253,6 @@ if command -v node >/dev/null 2>&1; then
 	fi
 fi
 
-[ "$ran" -eq 60 ] || { echo "FAIL: ran $ran cases, expected 60"; fail=1; }
+[ "$ran" -eq 62 ] || { echo "FAIL: ran $ran cases, expected 62"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

@@ -208,6 +208,13 @@ adding a schema, a template and one manifest entry.
 The `examples/` directory has two small dialogs and `examples/run.sh`, which
 runs the lint, export and Python-trace steps above.
 
+`examples/dialogs/` has eleven dialogs for systems you meet today (circuit
+breaker, OAuth device flow, payments, CI jobs, pods and more), all lint clean
+and checked across the C, Python and Go generators with
+`tests/differential.py --examples`. `examples/apps/` has two complete
+programs, a Go circuit-breaker proxy and a Python OAuth device-flow client,
+each tested against a real server and an independent implementation.
+
 ## Editor support
 
 `editors/tree-sitter-libero` is a Tree-sitter grammar for `.l` dialogs, with
