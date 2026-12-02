@@ -208,6 +208,7 @@ Defaults:
     }
     applyView();
     renderProps();
+    learnUpdate();
   }
 
   /* ---- editing -------------------------------------------------------- */
@@ -215,14 +216,14 @@ Defaults:
     opts = opts || {};
     rebuildMachine();
     if (!opts.keepSim) resetSim();
+    $('errors').textContent = '';
     writeSource();
     render();
     renderSim();
   }
   function writeSource() {
-    if (sourceDirty) return;
-    $('source').value = C.writeDialog(model);
-    $('errors').textContent = '';
+    if (!sourceDirty) $('source').value = C.writeDialog(model);
+    touch();
   }
 
   function uniqueName(base, taken) {
@@ -441,10 +442,10 @@ Defaults:
   }
   function resetSim() {
     sim = { started: false, cfg: { state: 0, stack: [] }, next: null, history: [], log: [], done: false,
-            error: '', lastT: null, scriptPos: 0 };
+            error: '', lastT: null, scriptPos: 0, backs: 0 };
     if (!machine) return;
     const init = machine.eventNumber($('sInit').value);
-    if (init === undefined) { sim.error = 'The dialog has no event to start with: add an Ok event.'; return; }
+    if (init === undefined) { sim.error = 'Nothing to run yet: a dialog starts with an Ok event, so give After-Init an Ok transition.'; return; }
     sim.started = true; sim.next = init;
   }
   const scriptEvents = () => $('script').value.split(',').map((x) => x.trim()).filter(Boolean);
@@ -478,7 +479,7 @@ Defaults:
     if (!sim || !sim.history.length) return;
     const h = sim.history.pop();
     sim.cfg = h.cfg; sim.next = h.next; sim.log.length = h.logLen; sim.lastT = h.lastT;
-    sim.done = h.done; sim.scriptPos = h.scriptPos; sim.error = '';
+    sim.done = h.done; sim.scriptPos = h.scriptPos; sim.error = ''; sim.backs++;
   }
   function simRun() {
     let guard = 0, stopped = '';
@@ -522,6 +523,7 @@ Defaults:
     }
     tr.textContent = sim.log.join('\n').replace(/^\n/, '');
     tr.scrollTop = tr.scrollHeight;
+    learnUpdate();
   }
   function renderAll() { render(); renderSim(); }
 
@@ -531,48 +533,413 @@ Defaults:
   $('sRun').onclick = () => { const stop = simRun(); renderAll(); if (stop) $('status').textContent += ' ' + stop; };
   $('sInit').onchange = () => { resetSim(); renderAll(); };
 
-  /* ---- files, source text ---------------------------------------------- */
-  function loadText(text) {
+  /* ---- document, autosave, library ------------------------------------- */
+  function pickStorage() {
+    try {
+      const t = '__libero_probe__';
+      window.localStorage.setItem(t, '1'); window.localStorage.removeItem(t);
+      return window.localStorage;
+    } catch (e) {                          // storage disabled: keep a session-only copy
+      const m = {};
+      return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } };
+    }
+  }
+  const store = new window.LiberoStore.Store(pickStorage());
+  const doc = { name: '', fileName: '', savedText: '' };
+  const NEW_TEXT = '-source=dialog\n\nAfter-Init:\n    (--) Ok                  ->\n';
+  const currentText = () => C.writeDialog(model);
+  const isDirty = () => currentText() !== doc.savedText;
+  const normalize = (t) => C.writeDialog(C.parseDialog(t).model);
+  let autosaveTimer = null;
+
+  function touch() {
+    updateDocLabel();
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(flushSession, 300);
+  }
+  function flushSession() {
+    clearTimeout(autosaveTimer); autosaveTimer = null;
+    store.setSession(doc.name, currentText());
+  }
+  window.addEventListener('beforeunload', flushSession);
+
+  function updateDocLabel() {
+    const box = $('docName');
+    box.textContent = '';
+    const b = document.createElement('b');
+    b.textContent = doc.name || doc.fileName || 'Untitled';
+    box.appendChild(b);
+    const dirty = isDirty();
+    box.appendChild(document.createTextNode(
+      dirty ? ' (unsaved changes)' : doc.name ? ' (saved in this browser)' : ''));
+    document.title = (dirty ? '* ' : '') + b.textContent + ' - Libero Studio';
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+  }
+
+  /*  A modal question.  Resolves {id, value} with the clicked button's id
+   *  ('cancel' for Escape).  o: {title, message, input, body(el, close), buttons}.  */
+  function ask(o) {
+    return new Promise((resolve) => {
+      const m = $('modal'), body = $('mBody'), btns = $('mButtons');
+      $('mTitle').textContent = o.title;
+      body.textContent = ''; btns.textContent = '';
+      let input = null, primary = 'cancel';
+      for (const line of [].concat(o.message || [])) {
+        const p = document.createElement('p'); p.textContent = line; body.appendChild(p);
+      }
+      if (o.input !== undefined) {
+        input = document.createElement('input'); input.type = 'text'; input.value = o.input; input.maxLength = 60;
+        body.appendChild(input);
+      }
+      const close = (id) => {
+        m.hidden = true; document.removeEventListener('keydown', onKey, true);
+        resolve({ id, value: input ? input.value : undefined });
+      };
+      function onKey(ev) {
+        if (ev.key === 'Escape') { ev.stopPropagation(); close('cancel'); }
+        else if (ev.key === 'Enter' && input && document.activeElement === input) { ev.preventDefault(); close(primary); }
+      }
+      if (o.body) o.body(body, close);
+      for (const b of o.buttons || [{ id: 'ok', label: 'OK', primary: true }]) {
+        const btn = document.createElement('button'); btn.textContent = b.label;
+        if (b.primary) { btn.className = 'primary'; primary = b.id; }
+        btn.onclick = () => close(b.id); btns.appendChild(btn);
+      }
+      document.addEventListener('keydown', onKey, true);
+      m.hidden = false;
+      if (input) { input.focus(); input.select(); }
+    });
+  }
+  const okOnly = [{ id: 'ok', label: 'OK', primary: true }];
+
+  const baseName = () => ((model.options.find((o) => /^-source=/.test(o)) || '').slice(8) || 'dialog');
+  const suggestName = () => store.uniqueName(doc.fileName ? doc.fileName.replace(/\.[^.]*$/, '') : baseName());
+
+  /*  Saves in the browser library.  Asks for a name the first time.  */
+  async function saveDialog(asNew) {
+    let name = doc.name;
+    if (!name || asNew) {
+      const r = await ask({ title: 'Save dialog', message: 'Name for this dialog in your browser library:',
+        input: doc.name || suggestName(),
+        buttons: [{ id: 'save', label: 'Save', primary: true }, { id: 'cancel', label: 'Cancel' }] });
+      if (r.id !== 'save') return false;
+      name = window.LiberoStore.cleanName(r.value);
+      if (!name) { toast('Give the dialog a name.'); return false; }
+      if (store.has(name) && name !== doc.name) {
+        const o = await ask({ title: 'Replace?', message: '"' + name + '" already exists. Replace it?',
+          buttons: [{ id: 'replace', label: 'Replace', primary: true }, { id: 'cancel', label: 'Cancel' }] });
+        if (o.id !== 'replace') return false;
+      }
+    }
+    const text = currentText();
+    if (!store.put(name, text)) {
+      await ask({ title: 'Could not save', buttons: okOnly,
+        message: 'The browser refused the write (storage may be full or disabled). Use Export .l to keep a copy.' });
+      return false;
+    }
+    doc.name = name; doc.savedText = text;
+    flushSession(); updateDocLabel(); toast('Saved "' + name + '" in this browser.');
+    return true;
+  }
+
+  /*  True when it is fine to replace the canvas.  */
+  async function guardDirty(what) {
+    if (!isDirty()) return true;
+    const label = doc.name || doc.fileName || 'Untitled';
+    const r = await ask({ title: 'Unsaved changes', message: '"' + label + '" has changes that are not saved. ' + what,
+      buttons: [{ id: 'save', label: 'Save', primary: true }, { id: 'discard', label: 'Discard' }, { id: 'cancel', label: 'Cancel' }] });
+    if (r.id === 'cancel') return false;
+    if (r.id === 'save') return saveDialog(false);
+    return true;
+  }
+
+  function loadText(text, opts) {
+    opts = opts || {};
     const r = C.parseDialog(text);
     model = r.model; sel = null; sourceDirty = false; breakpoints.clear();
+    doc.name = opts.name || ''; doc.fileName = opts.fileName || '';
+    rebuildMachine(); resetSim(); autoLayout();
+    doc.savedText = currentText();         // loaded text counts as saved
+    writeSource(); render(); renderSim(); fit();
     $('errors').textContent = r.errors.map((e) => 'line ' + e.line + ': ' + e.msg).join('\n');
-    rebuildMachine(); resetSim(); writeSource(); autoLayout(); render(); renderSim(); fit();
     return r.errors.length === 0;
   }
+
   $('bApply').onclick = () => {
-    const text = $('source').value;
-    const r = C.parseDialog(text);
+    const r = C.parseDialog($('source').value);
     model = r.model; sel = null; sourceDirty = false;
     $('errors').textContent = r.errors.map((e) => 'line ' + e.line + ': ' + e.msg).join('\n');
-    rebuildMachine(); resetSim(); renderAll();
+    rebuildMachine(); resetSim(); renderAll(); touch();
   };
   $('source').addEventListener('input', () => { sourceDirty = true; });
-  $('bApply').addEventListener('click', () => { sourceDirty = false; });
+
+  async function newDialog() { if (await guardDirty('A new dialog will replace it.')) loadText(NEW_TEXT); }
+
+  async function openFile(f) {
+    if (!f) return;
+    const text = await f.text();
+    if (await guardDirty('Opening the file will replace it.')) {
+      const ok = loadText(text, { fileName: f.name });
+      if (!ok) toast('Opened with parse errors: see the source panel.');
+    }
+  }
+
+  async function openDialogs() {
+    let chosen = null;
+    await ask({
+      title: 'Open', buttons: [{ id: 'cancel', label: 'Close' }],
+      body: (body, close) => {
+        const draw = () => {
+          body.textContent = '';
+          const items = store.list();
+          if (!items.length) {
+            const p = document.createElement('p'); p.className = 'muted';
+            p.textContent = 'Nothing saved in this browser yet. Use Save to keep a dialog here.'; body.appendChild(p);
+          }
+          for (const it of items) {
+            const row = document.createElement('div'); row.className = 'libitem';
+            const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.name; row.appendChild(nm);
+            const when = document.createElement('span'); when.className = 'when';
+            when.textContent = it.saved ? new Date(it.saved).toLocaleString() : ''; row.appendChild(when);
+            const mk = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; row.appendChild(b); return b; };
+            mk('Open', () => { chosen = { name: it.name }; close('open'); });
+            mk('Rename', () => {
+              const inp = document.createElement('input'); inp.type = 'text'; inp.value = it.name; inp.maxLength = 60;
+              row.replaceChild(inp, nm); inp.focus(); inp.select();
+              inp.onkeydown = (ev) => {
+                ev.stopPropagation();
+                if (ev.key === 'Escape') draw();
+                if (ev.key === 'Enter') {
+                  if (store.rename(it.name, inp.value)) { if (doc.name === it.name) doc.name = window.LiberoStore.cleanName(inp.value); updateDocLabel(); draw(); }
+                  else toast('That name is empty or already used.');
+                }
+              };
+            });
+            const del = mk('Delete', () => {
+              if (del.textContent === 'Delete') { del.textContent = 'Really delete?'; return; }
+              store.remove(it.name);
+              if (doc.name === it.name) { doc.name = ''; updateDocLabel(); }
+              draw();
+            });
+            body.appendChild(row);
+          }
+          const f = document.createElement('div'); f.className = 'row';
+          const b = document.createElement('button'); b.textContent = 'Open a .l file...';
+          b.onclick = () => { chosen = { file: true }; close('file'); };
+          f.appendChild(b); body.appendChild(f);
+        };
+        draw();
+      },
+    });
+    if (!chosen) return;
+    if (chosen.file) { $('file').click(); return; }
+    const text = store.get(chosen.name);
+    if (text === null) { toast('That dialog is gone.'); return; }
+    if (await guardDirty('Opening another dialog will replace it.')) loadText(text, { name: chosen.name });
+  }
 
   function download(name, text, type) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
     a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  const baseName = () => ((model.options.find((o) => /^-source=/.test(o)) || '').slice(8) || 'dialog');
-  $('bSave').onclick = () => download(baseName() + '.l', C.writeDialog(model));
+  $('bNew').onclick = newDialog;
+  $('bOpen').onclick = openDialogs;
+  $('bSave').onclick = () => saveDialog(false);
+  $('bExport').onclick = () => download(baseName() + '.l', currentText());
   $('bIR').onclick = () => download(baseName() + '.json', JSON.stringify(C.toIR(model).ir, null, 2), 'application/json');
-  $('bOpen').onclick = () => $('file').click();
-  $('file').onchange = () => {
-    const f = $('file').files[0]; if (!f) return;
-    const rd = new FileReader(); rd.onload = () => loadText(String(rd.result)); rd.readAsText(f);
-    $('file').value = '';
-  };
+  $('file').onchange = () => { const f = $('file').files[0]; $('file').value = ''; openFile(f); };
+  const wrap = $('canvasWrap');
+  wrap.addEventListener('dragover', (ev) => { ev.preventDefault(); });
+  wrap.addEventListener('drop', (ev) => {
+    ev.preventDefault();
+    const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+    openFile(f);
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (!(ev.ctrlKey || ev.metaKey) || $('modal').hidden === false) return;
+    if (ev.key === 's') { ev.preventDefault(); saveDialog(false); }
+    else if (ev.key === 'o') { ev.preventDefault(); openDialogs(); }
+  });
   for (const name of Object.keys(EXAMPLES)) {
     const o = document.createElement('option'); o.value = name; o.textContent = name; $('examples').appendChild(o);
   }
-  $('examples').onchange = () => { const v = $('examples').value; if (v) loadText(EXAMPLES[v]); $('examples').value = ''; };
+  $('examples').onchange = async () => {
+    const v = $('examples').value; $('examples').value = '';
+    if (v && await guardDirty('Loading an example will replace it.')) loadText(EXAMPLES[v]);
+  };
+
+  /* ---- scripting api (tutorial solutions, tests) ------------------------ */
+  const findState = (name) => model.states.find((s) => key(s.name) === key(name));
+  const findEvent = (sn, en) => { const s = findState(sn); return s && s.events.find((e) => key(e.event) === key(en)); };
+  const api = {
+    addState(name) { if (!findState(name)) { model.states.push({ name, supers: [], events: [] }); changed(); } },
+    addTransition(from, to, event, modules) {
+      const s = findState(from);
+      if (!s) throw new Error('no state ' + from);
+      const t = to ? findState(to) : null;
+      if (to && !t) throw new Error('no state ' + to);
+      s.events.push({ event, next: t ? t.name : '', modules: (modules || []).slice() });
+      changed();
+    },
+    setNext(sn, en, next) { findEvent(sn, en).next = next; changed(); },
+    setModules(sn, en, mods) { findEvent(sn, en).modules = mods.slice(); changed(); },
+    setSupers(sn, list) { findState(sn).supers = list.slice(); changed(); },
+    reset() { resetSim(); renderAll(); },
+    step() { simStep(); renderAll(); },
+    send(name) {
+      if (!sim || sim.next !== null) throw new Error('send: an event is already pending, call step() first');
+      if (!simStep(machine.eventNumber(name))) throw new Error('send: ' + (sim.error || 'not possible'));
+      renderAll();
+    },
+    back() { simBack(); renderAll(); },
+    setScript(t) { $('script').value = t; },
+    run() { simRun(); renderAll(); },
+    toggleBreakpoint(name) { const n = model.states.findIndex((s) => key(s.name) === key(name)); if (n >= 0) toggleBreakpoint(n); },
+  };
+
+  /* ---- tutorials ---------------------------------------------------------- */
+  const LESSONS = (window.LiberoTutorials || { LESSONS: [] }).LESSONS;
+  let learn = null;                       // {id, step, passed: bool}
+  let learnSig = '';
+  const progress = store.getProgress();
+
+  const lessonOf = (id) => LESSONS.find((l) => l.id === id);
+  function checkContext() {
+    return {
+      model, sim, machine, breakpoints,
+      st: findState, ev: findEvent,
+      here: () => (machine && sim && sim.started ? machine.ir.states[sim.cfg.state].name : null),
+      count: (t) => (sim ? sim.log.join('\n').split(t).length - 1 : 0),
+      backs: () => (sim ? sim.backs : 0),
+    };
+  }
+  function saveProgress() {
+    progress.current = learn ? { id: learn.id, step: learn.step, passed: !!learn.passed } : null;
+    store.setProgress(progress);
+  }
+
+  /*  Called after every render: latches a passing check and redraws the
+   *  panel only when something it shows changed.                          */
+  function learnUpdate() {
+    if (!learn || $('learnSec').hidden) return;
+    const step = lessonOf(learn.id).steps[learn.step];
+    if (step.check && !learn.passed) {
+      let ok = false;
+      try { ok = !!step.check(checkContext()); } catch (e) { ok = false; }
+      if (ok) { learn.passed = true; saveProgress(); }
+    }
+    const sig = learn.id + ':' + learn.step + ':' + learn.passed;
+    if (sig !== learnSig) renderLearn();
+  }
+
+  function renderLearn() {
+    const box = $('learn');
+    box.textContent = '';
+    const add = (tag, text, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; box.appendChild(e); return e; };
+    if (!learn) {
+      learnSig = 'none';
+      add('p', 'New to Libero? These short lessons teach it by doing: you draw and run real dialogs here, and each step checks your work.');
+      const b = document.createElement('button'); b.className = 'primary'; b.textContent = 'Choose a lesson';
+      b.onclick = showLessons; box.appendChild(b);
+      return;
+    }
+    const lesson = lessonOf(learn.id), step = lesson.steps[learn.step];
+    learnSig = learn.id + ':' + learn.step + ':' + learn.passed;
+    add('div', lesson.title + '   Step ' + (learn.step + 1) + ' of ' + lesson.steps.length, 'progress');
+    add('h3', step.title);
+    for (const p of step.text) add('p', p);
+    if (step.code) {
+      const pre = add('pre', step.code);
+      const cp = document.createElement('button'); cp.className = 'mini'; cp.textContent = 'copy';
+      cp.onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(step.code).then(() => toast('Copied.'), () => toast('Copy failed.')); };
+      box.appendChild(cp);
+      void pre;
+    }
+    if (step.check) add('div', learn.passed ? 'Done. Well done.' : 'Waiting for you to do this step...', 'step-status' + (learn.passed ? ' ok' : ''));
+    const row = document.createElement('div'); row.className = 'row'; box.appendChild(row);
+    const mk = (label, fn, o) => { const b = document.createElement('button'); b.textContent = label; if (o && o.primary) b.className = 'primary'; if (o && o.off) b.disabled = true; b.onclick = fn; row.appendChild(b); return b; };
+    const last = learn.step === lesson.steps.length - 1;
+    mk('Back', () => { learn.step--; learn.passed = !lesson.steps[learn.step].check; saveProgress(); renderLearn(); }, { off: learn.step === 0 });
+    mk(last ? 'Finish' : 'Next', () => (last ? finishLesson() : gotoStep(learn.step + 1)),
+      { primary: true, off: !!step.check && !learn.passed });
+    if (step.solve) mk('Show me', () => { step.solve(api); });
+    mk('Lessons', showLessons);
+  }
+  function gotoStep(n) {
+    const lesson = lessonOf(learn.id);
+    learn.step = n; learn.passed = !lesson.steps[n].check;
+    saveProgress(); renderLearn(); learnUpdate();
+  }
+  async function finishLesson() {
+    progress.done[learn.id] = true;
+    const idx = LESSONS.findIndex((l) => l.id === learn.id);
+    const nextLesson = LESSONS[idx + 1];
+    learn = null; saveProgress(); renderLearn();
+    const r = await ask({ title: 'Lesson complete', message: 'Nicely done.',
+      buttons: nextLesson ? [{ id: 'next', label: 'Next lesson: ' + nextLesson.title, primary: true }, { id: 'list', label: 'All lessons' }, { id: 'cancel', label: 'Close' }]
+                          : [{ id: 'list', label: 'All lessons', primary: true }, { id: 'cancel', label: 'Close' }] });
+    if (r.id === 'next') startLesson(nextLesson.id);
+    else if (r.id === 'list') showLessons();
+  }
+  async function startLesson(id) {
+    const lesson = lessonOf(id);
+    if (!lesson) return;
+    if (!(await guardDirty('A lesson replaces the dialog on the canvas.'))) return;
+    loadText(lesson.start, {});
+    learn = { id, step: 0, passed: !lesson.steps[0].check };
+    $('learnSec').hidden = false;
+    saveProgress(); renderLearn(); learnUpdate();
+  }
+  async function showLessons() {
+    let chosen = null;
+    await ask({
+      title: 'Tutorials', buttons: [{ id: 'cancel', label: 'Close' }],
+      body: (body, close) => {
+        for (const l of LESSONS) {
+          const card = document.createElement('div'); card.className = 'lessoncard';
+          const h = document.createElement('div'); h.textContent = l.title; h.style.fontWeight = '600'; card.appendChild(h);
+          const sm = document.createElement('div'); sm.className = 'muted'; sm.textContent = l.summary; card.appendChild(sm);
+          const st = document.createElement('div');
+          if (progress.done[l.id]) { st.className = 'done'; st.textContent = 'Completed'; card.appendChild(st); }
+          else if (progress.current && progress.current.id === l.id) { st.textContent = 'In progress (step ' + (progress.current.step + 1) + ')'; card.appendChild(st); }
+          card.onclick = () => { chosen = l.id; close('start'); };
+          body.appendChild(card);
+        }
+      },
+    });
+    if (chosen) startLesson(chosen);
+  }
+  $('bLearn').onclick = () => {
+    if (learn) $('learnSec').hidden = !$('learnSec').hidden;
+    else if ($('learnSec').hidden) { $('learnSec').hidden = false; renderLearn(); }
+    else $('learnSec').hidden = true;
+    if (!$('learnSec').hidden) { learnSig = ''; learnUpdate(); if (!learn) renderLearn(); }
+  };
+  $('lClose').onclick = () => { $('learnSec').hidden = true; };
 
   /* ---- start ----------------------------------------------------------- */
   window.LiberoStudio = {                 // for tests and scripting
-    loadText, get model() { return model; }, get sim() { return sim; },
+    loadText, api, store, doc, saveDialog, newDialog, openFile, openDialogs, startLesson, isDirty,
+    flushSession, currentText,
+    get model() { return model; }, get sim() { return sim; }, get learn() { return learn; },
     get machine() { return machine; }, breakpoints,
   };
   setMode('select');
-  loadText(EXAMPLES['Turnstile']);
+  const session = store.getSession();
+  if (session && session.text.trim()) {
+    loadText(session.text, { name: session.name });
+    if (session.name && store.has(session.name)) doc.savedText = normalize(store.get(session.name));
+    updateDocLabel();
+  } else loadText(EXAMPLES['Turnstile']);
+  if (progress.current && lessonOf(progress.current.id)) {
+    const c = progress.current, lesson = lessonOf(c.id);
+    learn = { id: c.id, step: Math.min(c.step, lesson.steps.length - 1), passed: !!c.passed || !lesson.steps[Math.min(c.step, lesson.steps.length - 1)].check };
+    $('learnSec').hidden = false; renderLearn(); learnUpdate();
+  } else if (!session) { $('learnSec').hidden = false; renderLearn(); }
 })();

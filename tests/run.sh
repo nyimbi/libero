@@ -203,18 +203,26 @@ if command -v node >/dev/null 2>&1; then
 		grep -A3 '^FAIL' "$SCRATCH/studio.log" | head -12; echo "FAIL studio core"; fail=1
 	fi
 	ran=$((ran + 1))
+	if node "$HERE/studio_store_test.js" >"$SCRATCH/studio_store.log" 2>&1; then
+		echo "ok   studio store ($(tail -1 "$SCRATCH/studio_store.log"))"
+	else
+		grep '^FAIL' "$SCRATCH/studio_store.log" | head -5; echo "FAIL studio store"; fail=1
+	fi
+	ran=$((ran + 1))
 	if node -e "require('jsdom')" >/dev/null 2>&1; then
-		if node "$HERE/studio_ui_test.js" >"$SCRATCH/studio_ui.log" 2>&1; then
-			echo "ok   studio ui ($(tail -1 "$SCRATCH/studio_ui.log"))"
-		else
-			grep '^FAIL' "$SCRATCH/studio_ui.log" | head -5; echo "FAIL studio ui"; fail=1
-		fi
-		ran=$((ran + 1))
+		for t in ui persist tutorial; do
+			if node "$HERE/studio_${t}_test.js" "$LR" >"$SCRATCH/studio_$t.log" 2>&1; then
+				echo "ok   studio $t ($(tail -1 "$SCRATCH/studio_$t.log"))"
+			else
+				grep '^FAIL' "$SCRATCH/studio_$t.log" | head -5; echo "FAIL studio $t"; fail=1
+			fi
+			ran=$((ran + 1))
+		done
 	else
 		echo "skip studio ui (npm install jsdom)"
 	fi
 fi
 
-[ "$ran" -eq 44 ] || { echo "FAIL: ran $ran cases, expected 44"; fail=1; }
+[ "$ran" -eq 47 ] || { echo "FAIL: ran $ran cases, expected 47"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

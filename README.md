@@ -121,31 +121,50 @@ per defined state and event.
 through dialogs. Open it in a browser (it works from `file://`, with no build
 step and no network), or serve the folder with `python3 -m http.server`.
 
-- **Draw:** `+ State` then click the canvas; `+ Transition` then click a
-  source and a target state (click the same one twice for a loop). Drag
-  states to move them, wheel to zoom, drag the background to pan. Select a
-  state or a transition label to rename it, change the next state, edit its
-  modules, or set superstates. Delete removes the selection.
-- **Source:** the dialog text is always shown and follows the canvas. Edit it
-  and press Apply text to redraw; parse errors are listed by line. Open and
-  Save read and write `.l` files; node positions are kept in a `!studio:`
-  comment line, which `lr` ignores. Export IR writes the same JSON as
-  `lr -export=json`.
-- **Run:** Reset starts the dialog with its `Ok` event (or another one you
-  pick). Step runs one transition and highlights the state and the edge it
-  took. Between steps the buttons offer the events the current state
-  accepts, including those the defaults state handles. Back undoes a step.
-  A comma separated script of event names is fed in by Step and Run, and Run
-  stops at termination, at a missing handler, or at a breakpoint (Alt-click
-  a state or tick the box in its panel). The trace panel shows what
-  `-animate` prints. `Dialog-Call` and `Dialog-Return` keep a call stack,
-  shown in the status line.
+To draw, choose `+ State` and click the canvas; choose `+ Transition` and click a
+source and a target state (click the same one twice for a loop). Drag
+states to move them, wheel to zoom, drag the background to pan. Select a
+state or a transition label to rename it, change the next state, edit its
+modules, or set superstates. Delete removes the selection.
+
+The dialog text is always shown and follows the canvas. Edit it
+and press Apply text to redraw; parse errors are listed by line. Node
+positions are kept in a `!studio:` comment line, which `lr` ignores.
+
+Save (Ctrl+S) keeps the dialog in a library in your
+browser, asking for a name the first time. Open (Ctrl+O) lists the library
+with Open, Rename and Delete, and has an "Open a .l file" button. You can
+also drop a `.l` file on the canvas. Export .l downloads a file for use
+with `lr`, and Export IR writes the same JSON as `lr -export=json`. The
+header shows the name and whether there are unsaved changes, and anything
+that would replace unsaved work asks first. The canvas is autosaved, so a
+reload or a closed tab brings your work back. The library lives in the
+browser's local storage for that address: another browser, another
+address, or clearing site data starts empty, so Export .l anything you
+cannot lose.
+
+To run a dialog, press Reset: it starts with the `Ok` event (or another one you
+pick). Step runs one transition and highlights the state and the edge it
+took. Between steps the buttons offer the events the current state
+accepts, including those the defaults state handles. Back undoes a step.
+A comma separated script of event names is fed in by Step and Run, and Run
+stops at termination, at a missing handler, or at a breakpoint (Alt-click
+a state or tick the box in its panel). The trace panel shows what
+`-animate` prints. `Dialog-Call` and `Dialog-Return` keep a call stack,
+shown in the status line.
+
+The Tutorials button opens eight short lessons: meet a
+dialog, draw a light switch, events and modules, the Defaults state,
+superstates, subdialogs, debugging a run, and generating code with `lr`.
+Each step watches what you do on the canvas and says when it is done;
+Show me does it for you if you are stuck. Progress is remembered.
 
 The simulator in `studio/core.js` is a third implementation of the
 interpreter, next to the generated programs and `tools/lrsim.py`.
 `tests/studio_test.js` checks it against `lr -export=json` and `lrsim.py` on
-the repository's dialogs, and `tests/studio_ui_test.js` drives the page in
-jsdom. Studio does not lint or generate code; use `lr -lint` and `lr` for
+the repository's dialogs. `tests/studio_store_test.js`, `studio_ui_test.js`,
+`studio_persist_test.js` and `studio_tutorial_test.js` cover the library, the
+page, save and open, and every lesson step (jsdom). Studio does not lint or generate code; use `lr -lint` and `lr` for
 that. It runs module names as markers only: modules do nothing, as in the
 other simulators.
 

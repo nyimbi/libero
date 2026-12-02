@@ -53,6 +53,35 @@
   .edge text.sel { fill:var(--accent); font-weight:600; }
   .inherit { stroke:#99a; stroke-dasharray:2 4; fill:none; }
   .bp { fill:#dc2626; }
+  .docname { color:#445; margin-left:.4rem; }
+  .docname b { font-weight:600; }
+  .learnbtn { margin-left:auto; background:#fff8e1; border-color:#e5c76b; }
+  button.mini { font-size:11px; padding:0 .4rem; margin-left:.4rem; text-transform:none; letter-spacing:0; }
+  #modal { position:fixed; inset:0; background:rgba(20,24,32,.45); display:flex; align-items:center;
+           justify-content:center; z-index:10; }
+  #modal[hidden], #toast[hidden], section[hidden] { display:none; }
+  #modal .box { background:#fff; border-radius:8px; padding:1rem 1.2rem; width:min(32rem,92vw);
+                max-height:80vh; overflow:auto; box-shadow:0 10px 40px rgba(0,0,0,.3); }
+  #modal h3 { margin:0 0 .5rem; font-size:15px; }
+  #mBody p { margin:.3rem 0; }
+  .buttons { justify-content:flex-end; margin-top:.8rem; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .libitem { display:flex; gap:.4rem; align-items:center; padding:.35rem 0; border-bottom:1px solid #eee; }
+  .libitem .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .libitem .when { color:#778; font-size:11px; }
+  #toast { position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); background:#1f2937; color:#fff;
+           padding:.4rem .9rem; border-radius:6px; z-index:20; }
+  #learnSec { background:#fffdf3; }
+  #learn h3 { margin:.2rem 0; font-size:14px; }
+  #learn p { margin:.35rem 0; }
+  #learn pre { background:#fff; border:1px solid var(--line); border-radius:4px; padding:.4rem; white-space:pre-wrap;
+               font-size:12px; margin:.4rem 0; }
+  #learn .step-status { margin:.4rem 0; font-weight:600; }
+  #learn .step-status.ok { color:#2f855a; }
+  #learn .progress { color:#667; font-size:12px; }
+  .lessoncard { border:1px solid var(--line); border-radius:6px; padding:.5rem .7rem; margin:.4rem 0; cursor:pointer; }
+  .lessoncard:hover { background:#f3f7fc; }
+  .lessoncard .done { color:#2f855a; font-weight:600; }
 </style>
 </head>
 <body>
@@ -65,9 +94,13 @@
   <button id="bFit">Fit</button>
   <span class="sep"></span>
   <select id="examples" title="Load an example"><option value="">Examples...</option></select>
-  <button id="bOpen">Open .l</button>
-  <button id="bSave">Save .l</button>
+  <button id="bNew" title="Start a new dialog">New</button>
+  <button id="bOpen" title="Open a saved dialog or a file (Ctrl+O)">Open...</button>
+  <button id="bSave" title="Save in this browser (Ctrl+S)">Save</button>
+  <button id="bExport" title="Download as a .l file">Export .l</button>
   <button id="bIR">Export IR (json)</button>
+  <span id="docName" class="docname"></span>
+  <button id="bLearn" class="learnbtn">Tutorials</button>
   <input id="file" type="file" accept=".l,.txt" hidden>
 </header>
 <main>
@@ -86,6 +119,10 @@
     <div id="hint"></div>
   </div>
   <aside>
+    <section id="learnSec" hidden>
+      <h2>Tutorial <button id="lClose" class="mini" title="Hide (progress is kept)">hide</button></h2>
+      <div id="learn"></div>
+    </section>
     <section id="simSec">
       <h2>Run</h2>
       <div class="row">
@@ -111,7 +148,17 @@
     </section>
   </aside>
 </main>
+<div id="modal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <div class="row buttons" id="mButtons"></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
 <script src="core.js"></script>
+<script src="store.js"></script>
+<script src="tutorials.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

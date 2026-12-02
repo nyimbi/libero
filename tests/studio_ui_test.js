@@ -2,14 +2,9 @@
 // go back, run a script, hit a breakpoint, draw a state and a transition,
 // and load the subdialog example.  Usage: node studio_ui_test.js  (needs jsdom)
 const fs = require('fs'), path = require('path');
-const { JSDOM } = require('jsdom');
-const dir = path.resolve(__dirname, '..', 'studio');
-const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace(/<script src="[^"]*"><\/script>/g, '');
-const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
-const w = dom.window;
-w.eval(fs.readFileSync(path.join(dir, 'core.js'), 'utf8'));
-w.eval(fs.readFileSync(path.join(dir, 'app.js'), 'utf8'));
-const $ = (id) => w.document.getElementById(id);
+const { loadStudio } = require('./studio_dom.js');
+const h = loadStudio();
+const w = h.w, $ = h.$;
 const status = () => $('status').textContent;
 const evButtons = () => [...w.document.querySelectorAll('#events button')].map((b) => b.textContent);
 const send = (n) => [...w.document.querySelectorAll('#events button')].find((b) => b.textContent === n).click();
