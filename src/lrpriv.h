@@ -212,6 +212,8 @@ void   lr_free_states       (lrnode *head);
 void   lr_dump_dialog       (lrnode *head, lrstat *stats);
 int    lr_export_dialog     (lrnode *head, lrstat *stats, char *dialog_name);
 char  *lr_export_extension  (char *format);
+void   lr_exit              (int code);
+int    lr_run               (int argc, char *argv []);
 int    lr_lint_dialog       (lrnode *head, lrstat *stats, char *dialog_name);
 int    lr_calculate         (char *expression, long *result, int *error_posn);
 int    lr_evaluate          (char *condition,  Bool *result, int *error_posn,

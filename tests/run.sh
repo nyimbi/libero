@@ -16,6 +16,7 @@ if command -v timeout >/dev/null 2>&1; then TMO="timeout 10"; else TMO=; fi
 HERE=$(cd "$(dirname "$0")" && pwd)
 SRC=$HERE/../src
 GOLD=$HERE/golden
+LRSAN=; [ -n "${SAN:-}" ] && LRSAN="-fsanitize=address,undefined"
 SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/libero-test.XXXXXX") || exit 2
 trap 'rm -r "$SCRATCH"' EXIT
 
@@ -133,6 +134,16 @@ for fmt in json dot mermaid plantuml; do
 	ran=$((ran + 1))
 done
 
+# Library mode: link liblibero.a, call lr_run repeatedly, survive a fatal error.
+work=$SCRATCH/libmode; mkdir -p "$work"; cp "$HERE/dialogs/turnstile.l" "$work/"
+if ( cd "$work" && ${CC:-cc} -std=c11 -I"$SRC" -o libmode "$HERE/libmode.c" "$SRC/liblibero.a" \
+	$LRSAN && ./libmode "$SRC" turnstile.l ) >"$work/log" 2>&1 && grep -q "libmode ok" "$work/log"; then
+	echo "ok   libmode"
+else
+	tail -5 "$work/log"; echo "FAIL libmode"; fail=1
+fi
+ran=$((ran + 1))
+
 # Differential: every target must trace exactly like the reference simulator.
 if python3 "$HERE/differential.py" "$LR" > "$SCRATCH/diff.log" 2>&1; then
 	echo "ok   differential ($(grep -c '^ok' "$SCRATCH/diff.log") checks)"
@@ -152,6 +163,6 @@ if [ "$MODE" != update ]; then
 	fi
 fi
 
-[ "$ran" -eq 36 ] || { echo "FAIL: ran $ran cases, expected 36"; fail=1; }
+[ "$ran" -eq 37 ] || { echo "FAIL: ran $ran cases, expected 37"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

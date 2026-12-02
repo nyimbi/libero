@@ -24,6 +24,7 @@
 
 #include "prelude.h"                    /*  Public definitions               */
 #include "lrpriv.h"                     /*  Private definitions              */
+#include <setjmp.h>
 
 
 /*  Function prototypes                                                      */
@@ -56,8 +57,64 @@ static char
 static int
     lint_findings = 0;                  /*  Warnings from -lint, all files   */
 
+static jmp_buf
+    exit_point;                         /*  Where lr_exit returns to         */
+static int
+    exit_armed = 0,                     /*  lr_run is active                 */
+    exit_code  = 0;
+
+/*  Ends the run.  Inside lr_run it unwinds to the caller instead of ending  */
+/*  the host process; memory owned by the aborted run is not reclaimed.      */
+
+void
+lr_exit (int code)
+{
+    if (exit_armed)
+      {
+        exit_code = code;
+        longjmp (exit_point, 1);
+      }
+    exit (code);
+}
+
+static int lr_run_args (int argc, char *argv []);
+
+/*  Runs Libero with command-line style arguments (argv [0] is ignored) and  */
+/*  returns the exit status.  The caller's strings are not modified.         */
+
 int
-main (int argc, char *argv [])
+lr_run (int argc, char *argv [])
+{
+    char **copy;
+    int    item, result;
+
+    ASSERT (argc >= 1);
+    copy = calloc ((size_t) argc + 1, sizeof (char *));
+    if (copy == NULL)
+        return (EXIT_FAILURE);
+    for (item = 0; item < argc; item++)
+      {
+        size_t len = strlen (argv [item]);
+        copy [item] = malloc (len + 1);
+        if (copy [item] == NULL)
+            return (EXIT_FAILURE);
+        memcpy (copy [item], argv [item], len + 1);
+      }
+    lint_findings = 0;
+    exit_armed = 1;
+    if (setjmp (exit_point) == 0)
+        result = lr_run_args (argc, copy);
+    else
+        result = exit_code;
+    exit_armed = 0;
+    for (item = 0; item < argc; item++)
+        free (copy [item]);
+    free (copy);
+    return (result);
+}
+
+static int
+lr_run_args (int argc, char *argv [])
 {
     int argn,                           /*  Index for command arguments      */
         count;                          /*  Number of files processed        */
@@ -115,13 +172,13 @@ main (int argc, char *argv [])
       {
         printf ("Cannot find message file '%s' on '%s' path\n",
                  MESSAGE_FILE, OPT_PATH.value);
-        exit (EXIT_FAILURE);
+        lr_exit (EXIT_FAILURE);
       }
     OpenMessageFile (MessageFile);
     if (argc == 1 || OPT_HELP.flags & OPT_ON)
       {
         print_help ();
-        exit (EXIT_SUCCESS);
+        lr_exit (EXIT_SUCCESS);
       }
     for (argn = 1; argn < argc; argn++)
         if (argv [argn][0])
@@ -156,7 +213,7 @@ process_file (char *filename)
     if (DefaultExtension (localname, filename, "l") == -1)
       {
         PrintMessage (MSG_INVALID_FILENAME, filename);
-        exit (EXIT_FAILURE);
+        lr_exit (EXIT_FAILURE);
       }
 
     /*  Look for dialog file on -dpath or -path unless fully specified       */
@@ -176,7 +233,7 @@ process_file (char *filename)
     if (!FileExists (fullname))
       {
         PrintMessage (MSG_DIALOG_FILE_NF, localname);
-        exit (EXIT_FAILURE);
+        lr_exit (EXIT_FAILURE);
       }
     if (!first_file)
         printf ("\n");                  /*  Separate files with blank lines  */
@@ -195,20 +252,20 @@ process_file (char *filename)
         if (!TraceFile)                 /*  If error on file, halt           */
           {
             PrintMessage (MSG_TRACE_FILE_ERROR, trace_file);
-            exit (EXIT_FAILURE);
+            lr_exit (EXIT_FAILURE);
           }
         EnableTrace ();                 /*  Else enable tracing to file      */
       }
     Trace ("Pass 1: loading dialog");
     if (lr_load_dialog (&listhead, &stats, localname) == -1)
-        exit (EXIT_FAILURE);
+        lr_exit (EXIT_FAILURE);
     else
     if (OPT_PRETTY.flags & OPT_ON)
-        exit (EXIT_SUCCESS);
+        lr_exit (EXIT_SUCCESS);
 
     Trace ("Pass 2: sorting dialog");
     if (lr_sort_dialog (&listhead, &stats) == -1)
-        exit (EXIT_FAILURE);
+        lr_exit (EXIT_FAILURE);
 
     if (stats.states && stats.events && stats.modules
     && ((OPT_LINT.flags & OPT_ON) || OPT_EXPORT.value))
@@ -218,7 +275,7 @@ process_file (char *filename)
             lint_findings += lr_lint_dialog (&listhead, &stats, localname);
         if (OPT_EXPORT.value
         &&  lr_export_dialog (&listhead, &stats, localname) == -1)
-            exit (EXIT_FAILURE);
+            lr_exit (EXIT_FAILURE);
       }
     else
     if (stats.states && stats.events && stats.modules)
@@ -228,7 +285,7 @@ process_file (char *filename)
           {
             Trace ("Pass 3: generating code");
             if (lr_generate_code (&listhead, &stats, localname) == -1)
-                exit (EXIT_FAILURE);
+                lr_exit (EXIT_FAILURE);
           }
       }
     else

@@ -258,7 +258,7 @@ void *Check (void *ptr)
     if (ptr == NULL)
       {
         PrintMessage (MSG_OUT_OF_MEMORY);
-        exit (EXIT_FAILURE);
+        lr_exit (EXIT_FAILURE);
       }
     return (ptr);
 }
