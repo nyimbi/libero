@@ -33,7 +33,7 @@ be used under either GPLv2 or MPLv2.
 On macOS, Linux and the BSDs, with any C compiler:
 
     cd src && make            # builds ./lr
-    make test                 # 27 golden-file cases, see tests/run.sh
+    make test                 # 36 cases, see tests/run.sh
     make test-san             # same, built with ASan and UBSan
     make install PREFIX=~/.local
 
@@ -71,6 +71,49 @@ interpreter, regenerated every time). Modules set events on the dialog:
 dialog and a subdialog-call dialog, build them, run them and check the
 output: transitions, the defaults state, exceptions, and that
 `Dialog-Return` restores the caller's state.
+
+## Checking and exporting a dialog
+
+`-lint` checks a dialog and generates nothing. It warns about states no
+event sequence can reach, states with no events, states that cannot reach a
+terminating module (a module whose name contains `terminate` or `quit`),
+defaults-state handlers that every other state already overrides, and a
+`Dialog-Call` without a `Dialog-Return` or the reverse. It exits 3 when it
+finds anything:
+
+    lr -lint calc
+
+`-export=json|dot|mermaid|plantuml` writes the flattened machine (superstate
+events already inherited) to `<dialog>.json`, `.dot`, `.mmd` or `.puml`, and
+also skips code generation. Dashed edges in the DOT output come from the
+defaults state. The JSON is the dialog's intermediate representation:
+states, events and modules with their table numbers, plus one transition
+per defined state and event.
+
+    lr -export=dot calc && dot -Tsvg calc.dot > calc.svg
+
+## Differential testing
+
+`tools/lrsim.py` is an independent interpreter that reads the JSON export.
+It prints the `-animate` trace for a scripted run, or with `--coverage`
+works out runs that take every reachable transition:
+
+    lr -export=json calc
+    python3 tools/lrsim.py calc.json --coverage
+    python3 tools/lrsim.py calc.json --trace 0,2 --init 6
+
+`tests/differential.py` uses it as the reference. For each test dialog it
+generates C, Python, Go, TypeScript, Rust and Perl programs, feeds each one
+the same events through a per-language template in `tests/templates/`,
+and diffs every `-animate` trace against the simulator's. Targets and their
+build and run commands live in `tests/targets.json`; a target whose
+toolchain is missing is skipped. A new language gets the whole harness by
+adding a schema, a template and one manifest entry.
+
+    python3 tests/differential.py src/lr [target ...]
+
+The `examples/` directory has two small dialogs and `examples/run.sh`, which
+runs the lint, export and Python-trace steps above.
 
 ## `pub`
 
