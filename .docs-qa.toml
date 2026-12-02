@@ -1,2 +1,4 @@
-# Vendored third-party files are kept byte-for-byte as retrieved (see sources/INDEX.md)
-exclude = ["tools/framer/*"]
+# Vendored third-party files are kept byte-for-byte as retrieved (see sources/INDEX.md).
+# website/src is the archived 1996-1999 iMatix documentation, converted as written;
+# tests/site_check.py checks its links on the built site instead.
+exclude = ["tools/framer/*", "website/src/*"]

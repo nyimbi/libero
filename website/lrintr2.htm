@@ -1,66 +1,38 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>Example of Using a Telephone</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrintr.htm">&lt;&lt;</A> | <A href="lrintr1.htm">&lt;</A>
- | <A href="lrintr3.htm">&gt;</A> | <A href="lrintr8.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<H2><A NAME="TOC7">Example of Using a Telephone</A></H2>
-
-<P>In a more technical example, we'll model the steps we take in using making
-a telephone call.  By convention, the first state is <TT>After-Init</TT>.
-Another convention is to use <TT>Terminate-The-Program</TT> to halt the
-dialog.</P>
-
-<P>After initialisation (I would recommend a good coffee or a decent beer,
-depending on the time of day), we pick-up the handset, and listen to the
-dialing tone.</P>
-
-<PRE>
-After-Init:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example of Using a Telephone - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Introduction"><h2>Introduction</h2><ol><li><a href="lrintr.htm">Introduction to Libero</a></li><li><a href="lrintr1.htm">The Coke Machine Example</a></li><li><a href="lrintr2.htm" aria-current="page">Example of Using a Telephone</a></li><li><a href="lrintr3.htm">Example of Controlling a Telephone</a></li><li><a href="lrintr4.htm">Source Code For Phone.c</a></li><li><a href="lrintr5.htm">Example of a C/C++ Comment Stripper</a></li><li><a href="lrintr6.htm">Example of Parsing An Arithmetic Expression</a></li><li><a href="lrintr7.htm">Dialogs For Dummies</a></li><li><a href="lrintr8.htm">Frequently Asked Questions</a></li></ol></nav></aside>
+<main id="main">
+<h1 id="example-of-using-a-telephone"><span id="TOC7">Example of Using a Telephone</span></h1>
+<p>In a more technical example, we'll model the steps we take in using making a telephone call. By convention, the first state is <code>After-Init</code>. Another convention is to use <code>Terminate-The-Program</code> to halt the dialog.</p>
+<p>After initialisation (I would recommend a good coffee or a decent beer, depending on the time of day), we pick-up the handset, and listen to the dialing tone.</p>
+<pre><code>After-Init:
     (--) Ok                          -&gt; Want-Dialing-Tone
           + Pick-Up-Telephone-Handset
           + Listen-For-Dialing-Tone
     (--) Error                       -&gt;
-          + Terminate-The-Program
-</PRE>
-
-<P>This leads us to the state <TT>Want-Dialing-Tone</TT>.  Here we handle
-each of the possible events produced by <TT>Listen-For-Dialing-Tone</TT>.
-Let's look at these in detail:
-<UL>
-<LI><B>Ok</B> We have a dialing tone, so we can dial the number.  This
-is the normal, expected event.</LI>
-<LI><B>Silent, no tone</B> The telephone exchange is having a hard day, or
-someone unplugged the phone.  Or maybe a ninja attack team has cut the phone
-cables and is at this moment sneaking up the stairs and AAAARGH...  In this
-simple example we loop forever; in a real program we would allow a limited
-number of attempts.</LI>
-<LI><B>Voices on the line</B> Some other member of the household is making
-the phone company richer.  We apologise and forget it.</LI>
-<LI><B>Modem noise</B> - the young bro' is downloading some more bootleg
-GIF's.</LI>
-</UL></P>
-
-<P>We give each of these events a short snappy name and list them in a
-reasonable order.  Like a 'case' statement, the actual order makes no
-difference to the machine, but helps the person reading the dialog.
-Typically we put the most frequent or expected events first, with the more
-bizarre ones at the end.  Each event provokes one or more <I>actions</I> that
-correspond to <I>modules</I> of code.  A module can be a <I>function</I>,
-<I>procedure</I>, <I>subroutine</I>, <I>paragraph</I>, etc., depending on the
-programming language.  A module is where you do the real work.</P>
-
-<PRE>
-Want-Dialing-Tone:
+          + Terminate-The-Program</code></pre>
+<p>This leads us to the state <code>Want-Dialing-Tone</code>. Here we handle each of the possible events produced by <code>Listen-For-Dialing-Tone</code>. Let's look at these in detail:</p>
+<ul>
+<li><strong>Ok</strong> We have a dialing tone, so we can dial the number. This is the normal, expected event.</li>
+<li><strong>Silent, no tone</strong> The telephone exchange is having a hard day, or someone unplugged the phone. Or maybe a ninja attack team has cut the phone cables and is at this moment sneaking up the stairs and AAAARGH... In this simple example we loop forever; in a real program we would allow a limited number of attempts.</li>
+<li><strong>Voices on the line</strong> Some other member of the household is making the phone company richer. We apologise and forget it.</li>
+<li><strong>Modem noise</strong> - the young bro' is downloading some more bootleg GIF's.</li>
+</ul>
+<p>We give each of these events a short snappy name and list them in a reasonable order. Like a 'case' statement, the actual order makes no difference to the machine, but helps the person reading the dialog. Typically we put the most frequent or expected events first, with the more bizarre ones at the end. Each event provokes one or more <em>actions</em> that correspond to <em>modules</em> of code. A module can be a <em>function</em>, <em>procedure</em>, <em>subroutine</em>, <em>paragraph</em>, etc., depending on the programming language. A module is where you do the real work.</p>
+<pre><code>Want-Dialing-Tone:
     (--) Ok                          -&gt; Want-Ringing-Tone
           + Dial-Required-Number
           + Listen-For-Ringing-Tone
@@ -75,16 +47,9 @@ Want-Dialing-Tone:
     (--) Modem                       -&gt;
           + Put-Down-Telephone-Handset
           + Apologise-Cutting-Modem
-          + Terminate-The-Program
-</PRE>
-
-<P>Here we are waiting for a ringing tone.  We can reuse some of the event
-names - <TT>Ok</TT>, <TT>Silence</TT>, <TT>Voices</TT> - from the previous
-state.  This makes the generated code smaller, and is nice for the reader,
-since there are fewer names to remember:</P>
-
-<PRE>
-Want-Ringing-Tone:
+          + Terminate-The-Program</code></pre>
+<p>Here we are waiting for a ringing tone. We can reuse some of the event names - <code>Ok</code>, <code>Silence</code>, <code>Voices</code> - from the previous state. This makes the generated code smaller, and is nice for the reader, since there are fewer names to remember:</p>
+<pre><code>Want-Ringing-Tone:
     (--) Ok                          -&gt; Want-Answer
           + Listen-For-Answer
     (--) Silence                     -&gt; Want-Dialing-Tone
@@ -98,17 +63,9 @@ Want-Ringing-Tone:
           + Complain-Crossed-Connection
           + Put-Down-Telephone-Handset
           + Pick-Up-Telephone-Handset
-          + Listen-For-Dialing-Tone
-</PRE>
-
-<P>You get the picture.  The remaining states map out the rest of the
-conversation.  The next state has an event, <TT>Doorbell</TT>, that is not
-produced by any previous module, but that can happen at any time.  We call
-this an <I>exception event</I>, and we add the handling for it in the state
-where it can happen:</P>
-
-<PRE>
-Want-Answer:
+          + Listen-For-Dialing-Tone</code></pre>
+<p>You get the picture. The remaining states map out the rest of the conversation. The next state has an event, <code>Doorbell</code>, that is not produced by any previous module, but that can happen at any time. We call this an <em>exception event</em>, and we add the handling for it in the state where it can happen:</p>
+<pre><code>Want-Answer:
     (--) Ok                          -&gt;
           + Have-Conversation
           + Put-Down-Telephone-Handset
@@ -145,72 +102,38 @@ Have-Answering-Machine:
           + Terminate-The-Program
     (--) Impatient                   -&gt;
           + Put-Down-Telephone-Handset
-          + Terminate-The-Program
-</PRE>
-
-<P>The <TT>Defaults</TT> state is special; we never come here explicitly.
-Rather, the state holds events that are implicitly valid in any other state.
-Here we say that whenever the <TT>Doorbell</TT> event strikes, we put the
-phone down and beat it doorwards.  Note that the <TT>Doorbell</TT> event is
-handled explicitly in <TT>Want-Answer</TT> - the action in that state is a
-little different from the other states.</P>
-
-<PRE>
-Defaults:
+          + Terminate-The-Program</code></pre>
+<p>The <code>Defaults</code> state is special; we never come here explicitly. Rather, the state holds events that are implicitly valid in any other state. Here we say that whenever the <code>Doorbell</code> event strikes, we put the phone down and beat it doorwards. Note that the <code>Doorbell</code> event is handled explicitly in <code>Want-Answer</code> - the action in that state is a little different from the other states.</p>
+<pre><code>Defaults:
     (--) Doorbell                    -&gt;
           + Put-Down-Telephone-Handset
-          + Terminate-The-Program
-</PRE>
-
-<H3><A NAME="TOC8">Serious Stuff: Events and Names</A></H3>
-
-<P>Now I want to show how an action module 'produces' an event.  Libero
-provides a standard variable called <TT>The-Next-Event</TT>.  An event like
-'Ok' is actually called <TT>Ok-Event</TT> in the program (Libero tacks-on
-'-Event' for you).  This is how you would set <TT>The-Next-Event</TT> in
-various languages:
-<UL>
-<LI>C/C++: <TT>the_next_event = ok_event;</TT></LI>
-<LI>80x86 assembler: <TT>mov the_next_event,ok_event</TT></LI>
-<LI>UNIX Korn Shell: <TT>the_next_event=$ok_event</TT></LI>
-<LI>Perl: <TT>the_next_event = $ok_event;</TT></LI>
-<LI>COBOL: <TT>MOVE OK-EVENT TO THE-NEXT-EVENT</TT></LI>
-<LI>Visual Basic: <TT>the_next_event = ok_event</TT></LI>
-</UL></P>
-
-<P>Libero applies this rule: <I>at least </I>one of the action modules for an
-event must supply a value for <TT>The-Next-Event</TT>.  If no value for
-<TT>The-Next-Event</TT> is supplied, the dialog halts with some kind of error
-message.</P>
-
-<P>The names of events and action modules can take various forms, depending
-on the language and your preferences.  For example, the C/C++ code could take
-any of these forms:
-<UL>
-<LI>Plain style: <TT>the_next_event = ok_event;</TT></LI>
-<LI>Caps style: <TT>TheNextEvent = OkEvent;</TT></LI>
-<LI>Headline style: <TT>The_Next_Event = Ok_Event;</TT></LI>
-<LI>Title style: <TT>The_next_event = Ok_event;</TT></LI>
-</UL></P>
-
-<P>Personally I prefer the first style, which is why it's the default.</P>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrintr.htm">&lt;&lt;</A> | <A href="lrintr1.htm">&lt;</A>
- | <A href="lrintr3.htm">&gt;</A> | <A href="lrintr8.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrintr.htm">Introduction to Libero</A>
-| <A href="lrintr1.htm">The Coke Machine Example</A>
-| <EM>Example of Using a Telephone</EM>
-| <A href="lrintr3.htm">Example of Controlling a Telephone</A>
-| <A href="lrintr4.htm">Source Code For Phone.c</A>
-| <A href="lrintr5.htm">Example of a C/C++ Comment Stripper</A>
-| <A href="lrintr6.htm">Example of Parsing An Arithmetic Expression</A>
-| <A href="lrintr7.htm">Dialogs For Dummies</A>
-| <A href="lrintr8.htm">Frequently Asked Questions</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+          + Terminate-The-Program</code></pre>
+<h3 id="serious-stuff-events-and-names"><span id="TOC8">Serious Stuff: Events and Names</span></h3>
+<p>Now I want to show how an action module 'produces' an event. Libero provides a standard variable called <code>The-Next-Event</code>. An event like 'Ok' is actually called <code>Ok-Event</code> in the program (Libero tacks-on '-Event' for you). This is how you would set <code>The-Next-Event</code> in various languages:</p>
+<ul>
+<li>C/C++: <code>the_next_event = ok_event;</code></li>
+<li>80x86 assembler: <code>mov the_next_event,ok_event</code></li>
+<li>UNIX Korn Shell: <code>the_next_event=$ok_event</code></li>
+<li>Perl: <code>the_next_event = $ok_event;</code></li>
+<li>COBOL: <code>MOVE OK-EVENT TO THE-NEXT-EVENT</code></li>
+<li>Visual Basic: <code>the_next_event = ok_event</code></li>
+</ul>
+<p>Libero applies this rule: <em>at least</em> one of the action modules for an event must supply a value for <code>The-Next-Event</code>. If no value for <code>The-Next-Event</code> is supplied, the dialog halts with some kind of error message.</p>
+<p>The names of events and action modules can take various forms, depending on the language and your preferences. For example, the C/C++ code could take any of these forms:</p>
+<ul>
+<li>Plain style: <code>the_next_event = ok_event;</code></li>
+<li>Caps style: <code>TheNextEvent = OkEvent;</code></li>
+<li>Headline style: <code>The_Next_Event = Ok_Event;</code></li>
+<li>Title style: <code>The_next_event = Ok_event;</code></li>
+</ul>
+<p>Personally I prefer the first style, which is why it's the default.</p>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrintr1.htm"><span>Previous</span> The Coke Machine Example</a><a rel="next" href="lrintr3.htm"><span>Next</span> Example of Controlling a Telephone</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

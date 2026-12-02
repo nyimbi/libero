@@ -1,35 +1,24 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>Example of a C/C++ Comment Stripper</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrintr.htm">&lt;&lt;</A> | <A href="lrintr4.htm">&lt;</A>
- | <A href="lrintr6.htm">&gt;</A> | <A href="lrintr8.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<H2><A NAME="TOC11">Example of a C/C++ Comment Stripper</A></H2>
-
-<P>One of the classic uses for state machines is in scanning and parsing text
-- e.g. source programs.  People usually do this with tools like lex and yacc,
-or using languages like Awk and Perl that are good at pattern matching.  When
-I explain that Libero uses a state-machine model, some people think that I am
-asking them to use Libero in place of the honoured tools I just mentioned.
-The next example shows why this is not the case.</P>
-
-<P>Here I present a C/C++ comment stripper based on an example by Robert
-Martin (who makes a finite-state machine code generator for C++).  In C and
-C++, comments are either enclosed between '/*' and '*/', or begin with '//'
-until the end of the line.  This program removes all comments from a C or C++
-source program, with some checking for errors like an unmatched '/*':</P>
-
-<PRE>
-!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example of a C/C++ Comment Stripper - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Introduction"><h2>Introduction</h2><ol><li><a href="lrintr.htm">Introduction to Libero</a></li><li><a href="lrintr1.htm">The Coke Machine Example</a></li><li><a href="lrintr2.htm">Example of Using a Telephone</a></li><li><a href="lrintr3.htm">Example of Controlling a Telephone</a></li><li><a href="lrintr4.htm">Source Code For Phone.c</a></li><li><a href="lrintr5.htm" aria-current="page">Example of a C/C++ Comment Stripper</a></li><li><a href="lrintr6.htm">Example of Parsing An Arithmetic Expression</a></li><li><a href="lrintr7.htm">Dialogs For Dummies</a></li><li><a href="lrintr8.htm">Frequently Asked Questions</a></li></ol></nav></aside>
+<main id="main">
+<h1 id="example-of-a-cc-comment-stripper"><span id="TOC11">Example of a C/C++ Comment Stripper</span></h1>
+<p>One of the classic uses for state machines is in scanning and parsing text - e.g. source programs. People usually do this with tools like lex and yacc, or using languages like Awk and Perl that are good at pattern matching. When I explain that Libero uses a state-machine model, some people think that I am asking them to use Libero in place of the honoured tools I just mentioned. The next example shows why this is not the case.</p>
+<p>Here I present a C/C++ comment stripper based on an example by Robert Martin (who makes a finite-state machine code generator for C++). In C and C++, comments are either enclosed between '/*' and '*/', or begin with '//' until the end of the line. This program removes all comments from a C or C++ source program, with some checking for errors like an unmatched '/*':</p>
+<pre><code>!
 !   C/C++ comment stripper dialog
 !
 !   Written:    95/03/30  Pieter Hintjens &lt;ph@imatix.com&gt;
@@ -160,23 +149,20 @@ Defaults:
     (--) Exception                  -&gt;
           + Terminate-The-Program
     (--) End-Of-File                -&gt;
-          + Terminate-The-Program
-</PRE>
-
-<P>This is what Libero generates when I compile the dialog:</P>
-<PRE>
-/*===========================================================================*
+          + Terminate-The-Program</code></pre>
+<p>This is what Libero generates when I compile the dialog:</p>
+<pre><code>/*===========================================================================*
  *                                                                           *
  *  stripper.c  description...                                               *
  *                                                                           *
- *  Written:    96/12/31    Pieter Hintjens <ph@imatix.com>                  *
+ *  Written:    96/12/31    Pieter Hintjens                   *
  *  Revised:    96/12/31                                                     *
  *                                                                           *
  *  Skeleton generated by LIBERO 2.20 on 31 Dec, 1996, 14:00.                *
  *===========================================================================*/
 
-#include "prelude.h"                    /*  Universal include file           */
-#include "stripper.d"                   /*  Include dialog data              */
+#include &quot;prelude.h&quot;                    /*  Universal include file           */
+#include &quot;stripper.d&quot;                   /*  Include dialog data              */
 
 /*- Function prototypes -----------------------------------------------------*/
 
@@ -195,7 +181,7 @@ int my_funct (char *p_some_param)
     feedback = 0;                       /*  No errors so far                 */
     some_param = p_some_param;          /*  Local copy of parameters         */
 
-#   include "stripper.i"                /*  Include dialog interpreter       */
+#   include &quot;stripper.i&quot;                /*  Include dialog interpreter       */
 }
 
 /*************************   INITIALISE THE PROGRAM   ************************/
@@ -252,22 +238,19 @@ MODULE signal_unterminated_comment (void)
 
 MODULE other_if_nested_comment (void)
 {
-}
-</PRE>
-
-<P>This is the completed comment-stripper program:</P>
-<PRE>
-/*=========================================================================*
+}</code></pre>
+<p>This is the completed comment-stripper program:</p>
+<pre><code>/*=========================================================================*
  *                                                                         *
  *  stripper.c  C/C++ comment stripper                                     *
  *                                                                         *
- *  Written:    96/12/31    Pieter Hintjens <ph@imatix.com>                  *
+ *  Written:    96/12/31    Pieter Hintjens                   *
  *  Revised:    96/12/31                                                   *
  *                                                                         *
  *=========================================================================*/
 
-#include "prelude.h"                    /*  Standard include file          */
-#include "stripper.d"                   /*  Include dialog data            */
+#include &quot;prelude.h&quot;                    /*  Standard include file          */
+#include &quot;stripper.d&quot;                   /*  Include dialog data            */
 
 
 /*- Global variables used in this source file only ------------------------*/
@@ -280,7 +263,7 @@ static int
 int main (void)
 {
     feedback = 0;                       /*  No errors so far               */
-#   include "stripper.i"                /*  Include dialog interpreter     */
+#   include &quot;stripper.i&quot;                /*  Include dialog interpreter     */
 }
 
 /************************   INITIALISE THE PROGRAM   ***********************/
@@ -297,10 +280,10 @@ MODULE get_char_from_input (void)
     thisch = getchar ();
     switch (thisch)
       {
-        case '"':   the_next_event = quote_event;         break;
-        case '/':   the_next_event = slash_event;         break;
-        case '*':   the_next_event = star_event;          break;
-        case '\n':  the_next_event = newline_event;       break;
+        case &#39;&quot;&#39;:   the_next_event = quote_event;         break;
+        case &#39;/&#39;:   the_next_event = slash_event;         break;
+        case &#39;*&#39;:   the_next_event = star_event;          break;
+        case &#39;\n&#39;:  the_next_event = newline_event;       break;
         case EOF:   the_next_event = end_of_file_event;   break;
         default:    the_next_event = other_event;
       }
@@ -317,7 +300,7 @@ MODULE put_char_to_output (void)
 
 MODULE put_slash_to_output (void)
 {
-    putchar ('/');
+    putchar (&#39;/&#39;);
 }
 
 /**************************   START NEW COMMENT   **************************/
@@ -331,7 +314,7 @@ MODULE start_new_comment (void)
 
 MODULE other_if_nested_comment (void)
 {
-    comment_level--;                    /*  We've finished a comment       */
+    comment_level--;                    /*  We&#39;ve finished a comment       */
     if (comment_level &gt; 0)              /*    but maybe it was nested...   */
         raise_exception (other_event);
 }
@@ -340,7 +323,7 @@ MODULE other_if_nested_comment (void)
 
 MODULE signal_unterminated_comment (void)
 {
-    fprintf (stderr, "stripper: unterminated comment\n");
+    fprintf (stderr, &quot;stripper: unterminated comment\n&quot;);
     feedback = 1;                       /*  Return code for main program   */
 }
 
@@ -355,42 +338,17 @@ MODULE get_external_event (void)
 MODULE terminate_the_program (void)
 {
     the_next_event = terminate_event;
-}
-</PRE>
-
-<P>The program works and is easily understood.  However, because the dialog
-is really too low-level, it makes the problem seem more complex than it
-actually is.  In fact, this is a good example of the kind of problem that I
-would never use Libero for.  I would write this as a straight C program.</P>
-
-<P>Moral: Libero is not worth the overhead on trivial problems.  By contrast,
-when you are wrestling with a really complex problem, Libero lets you break
-it down into smaller, simpler pieces, and keep the central logic in a single
-place.</P>
-
-<P>Second moral: simplicity can be deceptive.  It often happens that the
-first stab at a problem produces a simple solution, as here.  However, when
-the solution meets reality, reality often gets its own way and imposes all
-kind of nasty complexities that mess-up the clean solution.  A dialog is very
-good at handling such things.  So, it can be better to start-out on the right
-footing and use a dialog from the start.</P>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrintr.htm">&lt;&lt;</A> | <A href="lrintr4.htm">&lt;</A>
- | <A href="lrintr6.htm">&gt;</A> | <A href="lrintr8.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrintr.htm">Introduction to Libero</A>
-| <A href="lrintr1.htm">The Coke Machine Example</A>
-| <A href="lrintr2.htm">Example of Using a Telephone</A>
-| <A href="lrintr3.htm">Example of Controlling a Telephone</A>
-| <A href="lrintr4.htm">Source Code For Phone.c</A>
-| <EM>Example of a C/C++ Comment Stripper</EM>
-| <A href="lrintr6.htm">Example of Parsing An Arithmetic Expression</A>
-| <A href="lrintr7.htm">Dialogs For Dummies</A>
-| <A href="lrintr8.htm">Frequently Asked Questions</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+}</code></pre>
+<p>The program works and is easily understood. However, because the dialog is really too low-level, it makes the problem seem more complex than it actually is. In fact, this is a good example of the kind of problem that I would never use Libero for. I would write this as a straight C program.</p>
+<p>Moral: Libero is not worth the overhead on trivial problems. By contrast, when you are wrestling with a really complex problem, Libero lets you break it down into smaller, simpler pieces, and keep the central logic in a single place.</p>
+<p>Second moral: simplicity can be deceptive. It often happens that the first stab at a problem produces a simple solution, as here. However, when the solution meets reality, reality often gets its own way and imposes all kind of nasty complexities that mess-up the clean solution. A dialog is very good at handling such things. So, it can be better to start-out on the right footing and use a dialog from the start.</p>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrintr4.htm"><span>Previous</span> Source Code For Phone.c</a><a rel="next" href="lrintr6.htm"><span>Next</span> Example of Parsing An Arithmetic Expression</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

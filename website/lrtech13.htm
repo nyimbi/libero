@@ -1,117 +1,79 @@
-<HTML><HEAD><!--Revised: 15 Apr 1996, 18:33 12 Apr 1996 By: Pieter Hintjens-->
-<TITLE>Quick Reference - Libero Schema Language</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech12.htm">&lt;</A>
- | &gt; | <A href="lrtech13.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<H2><A NAME="TOC28">Quick Reference - Libero Schema Language</A></H2>
-
-<H3><A NAME="TOC29">General</A></H3>
-
-<P>
-<TT>!</TT> at start of line - comment to end of line.<BR>
-<TT>:</TT> at start of line - command line.<BR>
-<TT>:</TT> by itself on line - ignored as comment.<BR>
-<TT>#</TT> in command line - comment to end of line.<BR>
-<TT>$xyz</TT> - insert value of variable xyz.<BR>
-<TT>$xyz\text</TT> - insert value of variable xyz followed by
-<TT>text</TT>.<BR>
-<TT>$"text"</TT> - format <TT>text</TT> using <TT>-style</TT> setting.<BR>
-<TT>$$</TT> - insert single '$'.
-
-
-<H3><A NAME="TOC30">Read-Only Variables</A></H3>
-
-<P>
-<TT>$author</TT> - value of <TT>-author</TT> setting.<BR>
-<TT>$date</TT> - current date: <TT>yy/mm/dd</TT>.<BR>
-<TT>$time</TT> - current time: <TT>hh:mm</TT>.<BR>
-<TT>$fulldate</TT> - current date: <TT>dd Mmm, yyyy</TT>.<BR>
-<TT>$fulltime</TT> - current time: <TT>hh:mm:ss</TT>.<BR>
-<TT>$out_count</TT> - lines output including current line (1 up).<BR>
-<TT>$dialog</TT> - name of current dialog file, no extension.<BR>
-<TT>$schema</TT> - name of schema being read; value of <TT>-schema</TT>.<BR>
-<TT>$source</TT> - name of source file, no extension; value of
-<TT>-source</TT>.<BR>
-<TT>$style</TT> - value of <TT>-style</TT>.<BR>
-<TT>$defaults</TT> - number of the <TT>defaults</TT> state, or zero.<BR>
-<TT>$events</TT> - number of events in dialog.<BR>
-<TT>$maxaction</TT> - maximum action number (largest vector).<BR>
-<TT>$modules</TT> - number of modules in dialog.<BR>
-<TT>$states</TT> - number of states in dialog.<BR>
-<TT>$vectors</TT> - number of action vectors in dialog.<BR>
-<TT>$version</TT> - current Libero version: e.g. <TT>2.32</TT>.
-
-<H3><A NAME="TOC31">Schema Commands</A></H3>
-
-<P>
-<TT>:output <I>filename</I></TT> - outputs following schema text to
-<I>filename</I>.<BR>
-<TT>:extend <I>filename</I></TT> - appends following schema text to
-<I>filename</I>.<BR>
-<TT>:close</TT> - closes current output file.<BR>
-<TT>:copy <I>fromfile</I> <I>tofile</I></TT> - copies one file to
-another.<BR>
-<TT>:rename <I>fromfile</I> <I>tofile</I></TT> - renames one file to
-another.<BR>
-<TT>:delete <I>filename</I></TT> - deletes <I>filename</I>.<BR>
-<TT>:include [optional] <I>filename</I> [<I>from</I> [<I>to</I>]]</TT>
-- includes <I>filename</I> in current output code.  <I>From</I> and <I>to</I>
-are strings of text that sit by themselves on a line in filename.<BR>
-<TT>:echo <I>text</I></TT> - echoes <I>text</I>.  "\n" is a newline.<BR>
-<TT>:declare [int | string] $<I>variable</I> [= <I>expression</I>]
-</TT> - defines <I>variable</I> for later use in the schema.<BR>
-<TT>:set $<I>variable</I> = <I>expression</I></TT> - assigns new value
-to <I>variable</I>.<BR>
-<TT>:push [$]<I>variable</I> [= <I>expression</I>]</TT> - creates a
-new instance of <I>variable</I>.<BR>
-<TT>:pop [$]<I>variable</I></TT> - removes last instance of
-<I>variable</I>.<BR>
-<TT>:do <I>condition</I></TT> - starts code block output repeatedly
-depending on <I>condition</I>.<BR>
-<TT>:do while <I>logical-condition</I></TT> - repeats code block while
-<I>logical-condition</I> is true.<BR>
-<TT>:enddo [<I>condition</I>]</TT> - ends closest previous :do
-block.<BR>
-<TT>:if <I>logical-condition</I></TT> - outputs code block if
-<I>logical-condition</I> is true.<BR>
-<TT>:else</TT> - outputs code block if previous :if was false.<BR>
-<TT>:endif [all]</TT> - ends closest previous :if block.<BR>
-<TT>:exit [<I>level</I>]</TT> - aborts code generation: level 0 =
-okay, 1= error.<BR>
-<TT>:option -<I>name</I>[=<I>value</I>]</TT> - enforces Libero
-option.<BR>
-<TT>:internal <I>module</I></TT> - <I>module</I> required by generated
-dialog code, but not by dialog.<BR>
-<TT>:substr <I>from</I> [<I>size</I>]</TT> - specifies substring for
-next <TT>$<I>name</I></TT> or <TT>$row</TT> insertion.  <I>From</I> starts at
-1.  If <I>size</I> is not specified, remainder of value is used.
-
-<H3><A NAME="TOC32">Expressions</A></H3>
-
-<PRE>
-:declare int $number = 1
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Reference - Libero Schema Language - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Technical reference"><h2>Technical reference</h2><ol><li><a href="lrtech.htm">Libero Technical Reference</a></li><li><a href="lrtech1.htm">Read-Only Variables</a></li><li><a href="lrtech2.htm">Schema Commands</a></li><li><a href="lrtech3.htm">Syntax Of Expressions</a></li><li><a href="lrtech4.htm">Syntax Of Logical Conditions</a></li><li><a href="lrtech5.htm">Control Variables</a></li><li><a href="lrtech6.htm">Standard :do Conditions</a></li><li><a href="lrtech7.htm">Extra Variables In A :do Loop</a></li><li><a href="lrtech8.htm">General Rules for Code Generation</a></li><li><a href="lrtech9.htm">Generating Module Stubs</a></li><li><a href="lrtech10.htm">Generating COBOL Code</a></li><li><a href="lrtech11.htm">The State Machine Algorithm</a></li><li><a href="lrtech12.htm">Compiled-In Limitations</a></li><li><a href="lrtech13.htm" aria-current="page">Quick Reference - Libero Schema Language</a></li></ol></nav></aside>
+<main id="main">
+<h1 id="quick-reference---libero-schema-language"><span id="TOC28">Quick Reference - Libero Schema Language</span></h1>
+<h3 id="general"><span id="TOC29">General</span></h3>
+<p><code>!</code> at start of line - comment to end of line.<br />
+<code>:</code> at start of line - command line.<br />
+<code>:</code> by itself on line - ignored as comment.<br />
+<code>#</code> in command line - comment to end of line.<br />
+<code>$xyz</code> - insert value of variable xyz.<br />
+<code>$xyz\text</code> - insert value of variable xyz followed by <code>text</code>.<br />
+<code>$"text"</code> - format <code>text</code> using <code>-style</code> setting.<br />
+<code>$$</code> - insert single '$'.</p>
+<h3 id="read-only-variables"><span id="TOC30">Read-Only Variables</span></h3>
+<p><code>$author</code> - value of <code>-author</code> setting.<br />
+<code>$date</code> - current date: <code>yy/mm/dd</code>.<br />
+<code>$time</code> - current time: <code>hh:mm</code>.<br />
+<code>$fulldate</code> - current date: <code>dd Mmm, yyyy</code>.<br />
+<code>$fulltime</code> - current time: <code>hh:mm:ss</code>.<br />
+<code>$out_count</code> - lines output including current line (1 up).<br />
+<code>$dialog</code> - name of current dialog file, no extension.<br />
+<code>$schema</code> - name of schema being read; value of <code>-schema</code>.<br />
+<code>$source</code> - name of source file, no extension; value of <code>-source</code>.<br />
+<code>$style</code> - value of <code>-style</code>.<br />
+<code>$defaults</code> - number of the <code>defaults</code> state, or zero.<br />
+<code>$events</code> - number of events in dialog.<br />
+<code>$maxaction</code> - maximum action number (largest vector).<br />
+<code>$modules</code> - number of modules in dialog.<br />
+<code>$states</code> - number of states in dialog.<br />
+<code>$vectors</code> - number of action vectors in dialog.<br />
+<code>$version</code> - current Libero version: e.g. <code>2.32</code>.</p>
+<h3 id="schema-commands"><span id="TOC31">Schema Commands</span></h3>
+<p><code>:output</code><em><code>filename</code></em> - outputs following schema text to <em>filename</em>.<br />
+<code>:extend</code><em><code>filename</code></em> - appends following schema text to <em>filename</em>.<br />
+<code>:close</code> - closes current output file.<br />
+<code>:copy</code><em><code>fromfile</code></em><code></code><em><code>tofile</code></em> - copies one file to another.<br />
+<code>:rename</code><em><code>fromfile</code></em><code></code><em><code>tofile</code></em> - renames one file to another.<br />
+<code>:delete</code><em><code>filename</code></em> - deletes <em>filename</em>.<br />
+<code>:include [optional]</code><em><code>filename</code></em><code>[</code><em><code>from</code></em><code>[</code><em><code>to</code></em><code>]]</code> - includes <em>filename</em> in current output code. <em>From</em> and <em>to</em> are strings of text that sit by themselves on a line in filename.<br />
+<code>:echo</code><em><code>text</code></em> - echoes <em>text</em>. "\n" is a newline.<br />
+<code>:declare [int | string] $</code><em><code>variable</code></em><code>[=</code><em><code>expression</code></em><code>]</code> - defines <em>variable</em> for later use in the schema.<br />
+<code>:set $</code><em><code>variable</code></em><code>=</code><em><code>expression</code></em> - assigns new value to <em>variable</em>.<br />
+<code>:push [$]</code><em><code>variable</code></em><code>[=</code><em><code>expression</code></em><code>]</code> - creates a new instance of <em>variable</em>.<br />
+<code>:pop [$]</code><em><code>variable</code></em> - removes last instance of <em>variable</em>.<br />
+<code>:do</code><em><code>condition</code></em> - starts code block output repeatedly depending on <em>condition</em>.<br />
+<code>:do while</code><em><code>logical-condition</code></em> - repeats code block while <em>logical-condition</em> is true.<br />
+<code>:enddo [</code><em><code>condition</code></em><code>]</code> - ends closest previous :do block.<br />
+<code>:if</code><em><code>logical-condition</code></em> - outputs code block if <em>logical-condition</em> is true.<br />
+<code>:else</code> - outputs code block if previous :if was false.<br />
+<code>:endif [all]</code> - ends closest previous :if block.<br />
+<code>:exit [</code><em><code>level</code></em><code>]</code> - aborts code generation: level 0 = okay, 1= error.<br />
+<code>:option -</code><em><code>name</code></em><code>[=</code><em><code>value</code></em><code>]</code> - enforces Libero option.<br />
+<code>:internal</code><em><code>module</code></em> - <em>module</em> required by generated dialog code, but not by dialog.<br />
+<code>:substr</code><em><code>from</code></em><code>[</code><em><code>size</code></em><code>]</code> - specifies substring for next <code>$</code><em><code>name</code></em> or <code>$row</code> insertion. <em>From</em> starts at 1. If <em>size</em> is not specified, remainder of value is used.</p>
+<h3 id="expressions"><span id="TOC32">Expressions</span></h3>
+<pre><code>:declare int $number = 1
 :set $number = ($number + 10) / 2
-:set "$string" = "$string\more_text"
-</PRE>
-
-<P>Strings: max. 255 characters.  Numbers: from -2,147,483,648 to
-+2,147,483,647.
-
-<H3><A NAME="TOC33">Logical Conditions</A></H3>
-
-<PRE>
-:if $flag            # non-zero number or non-empty string
-:if not <I>condition</I>    # reverse test
+:set &quot;$string&quot; = &quot;$string\more_text&quot;</code></pre>
+<p>Strings: max. 255 characters. Numbers: from -2,147,483,648 to +2,147,483,647.</p>
+<h3 id="logical-conditions"><span id="TOC33">Logical Conditions</span></h3>
+<pre><code>:if $flag            # non-zero number or non-empty string
+:if not condition    # reverse test
 :if $var1 =  $var2   # If strings or numbers are equal
 :if $var1 == $var2   # If equal
 :if $var1 != $var2   # If not equal
@@ -121,7 +83,7 @@ next <TT>$<I>name</I></TT> or <TT>$row</TT> insertion.  <I>From</I> starts at
 :if $var1 &lt;= $var2   # If less than or equal
 :if $var1 &gt;= $var2   # If greater than or equal
 
-:if exist <I>file</I>       # file exists in current directory
+:if exist file       # file exists in current directory
 :if animate          # -animate option
 :if check            # -check option
 :if caps             # -style=caps option
@@ -131,106 +93,44 @@ next <TT>$<I>name</I></TT> or <TT>$row</TT> insertion.  <I>From</I> starts at
 :if plain            # -style=plain option
 :if title            # -style=title option
 :if defaults         # dialog defines a Defaults state
-:if state <I>name</I>       # name is state in dialog
-:if event <I>name</I>       # name is event in dialog
-:if module <I>name</I>      # name is module in dialog
-</PRE>
-
-<H3><A NAME="TOC34">Control Variables</A></H3>
-
-<P>
-<TT>$array_base</TT> - base value for tables. Default 0.<BR>
-<TT>$comma_before</TT> - used as <TT>$comma</TT> when current item is not last.
-Default ",".<BR>
-<TT>$comma_last</TT> - used as <TT>$comma</TT> when current item is last.
-Default empty.<BR>
-<TT>$comment_ind</TT> - comment indicator in schema command lines. Default
-"#".<BR>
-<TT>$module_line</TT> - template for module header in source file. Default
-"MODULE %s (void)".<BR>
-<TT>$number_fmt</TT> - used to format the <TT>$number</TT> value. Must be
-valid printf format string.  Default "%ld".<BR>
-<TT>$row_first</TT> - used to format first numeric item in a <TT>$row</TT>
-value.  Must be a valid <TT>printf</TT> format string.  Default "%ld".<BR>
-<TT>$row_after</TT> - used to format numeric items in <TT>$row</TT> after
-first.  Must be valid <TT>printf</TT> format string.  Default ",%ld".<BR>
-<TT>$row_clean</TT> - when 1, Libero removes non-numeric data from start of
-overflow rows.  Default 0.<BR>
-<TT>$row_null</TT> - used in <TT>$row</TT>'s when there is no event defined in
-state.  Default 0.<BR>
-<TT>$row_width</TT> - maximum size of <TT>$row</TT> item in generated source.
-Default 60.  Longer rows are chopped into 'overflow' pieces.<BR>
-<TT>$run_away</TT> - maximum times through any :do loop. Default 1000.<BR>
-<TT>$stub_before</TT> - output before each stub header. Default ""
-(empty).<BR>
-<TT>$stub_first</TT> - output at start of stub header line. Default "/".<BR>
-<TT>$stub_between</TT> - repeated to build-up stub header line. Default
-"*".<BR>
-<TT>$stub_last</TT> - output at end of stub header line. Default "/".<BR>
-<TT>$stub_width</TT> - width of stub header line. Default 79.
-
-<H3><A NAME="TOC35">Standard :do Conditions</A></H3>
-
-<P><TT>:do while <I>condition</I></TT> - repeats while <I>condition</I> is
-true.  Loop is executed 0..n times.  Loop variables: <TT>$number</TT>.
-
-<P><TT>:do event</TT> - builds list of events.  Outputs block for each event
-in dialog.  Loop variables: <TT>$name</TT>, <TT>$number</TT>,
-<TT>$comma</TT>.
-
-<P><TT>:do state</TT> - builds list of states.  Outputs block for each state
-in dialog.    Loop variables: <TT>$name</TT>, <TT>$number</TT>,
-<TT>$comma</TT>.
-
-<P><TT>:do module</TT> - builds list of modules.  Outputs block for each
-module in dialog.  Loop variables: <TT>$name</TT>, <TT>$number</TT>,
-<TT>$comma</TT>.
-
-<P><TT>:do action</TT> - builds table containing one row per state, with one
-item per row for each event transition.  Each item is number of an action
-vector.  Invalid state/event transitions are filled by value of $row_null.
-Loop variables: <TT>$row</TT>, <TT>$number</TT>, <TT>$comma</TT>,
-<TT>$offset</TT>, <TT>$tally</TT>.
-
-<P><TT>:do nextst</TT> - builds table containing one row per state, with one
-item per row for each event transition.  Each item is number of next state.
-Invalid state/event transitions are marked by value of $row_null.  Loop
-variables: <TT>$row</TT>, <TT>$number</TT>, <TT>$comma</TT>,
-<TT>$offset</TT>, <TT>$tally</TT>.
-
-<P><TT>:do vector</TT> - builds table of action vectors.  An action vector is
-a list of modules executed in series for a state/event transition.
-Duplicate vectors are collapsed.   Loop variables: <TT>$row</TT>,
-<TT>$number</TT>, <TT>$comma</TT>, <TT>$offset</TT>, <TT>$tally</TT>.
-
-<P><TT>:do overflow</TT> - used to build source code that has to be output
-over several lines.  Block is output until overflow row is empty.    Loop
-variables: <TT>$row</TT>, <TT>$number</TT>, <TT>$comma</TT>,
-<TT>$tally</TT>.
-
-<P><TT>:do stubs [<I>filename</I>]...</TT> builds a set of module stubs at
-end of filename.
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech12.htm">&lt;</A>
- | &gt; | <A href="lrtech13.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrtech.htm">Libero Technical Reference</A>
-| <A href="lrtech1.htm">Read-Only Variables</A>
-| <A href="lrtech2.htm">Schema Commands</A>
-| <A href="lrtech3.htm">Syntax Of Expressions</A>
-| <A href="lrtech4.htm">Syntax Of Logical Conditions</A>
-| <A href="lrtech5.htm">Control Variables</A>
-| <A href="lrtech6.htm">Standard :do Conditions</A>
-| <A href="lrtech7.htm">Extra Variables In A :do Loop</A>
-| <A href="lrtech8.htm">General Rules for Code Generation</A>
-| <A href="lrtech9.htm">Generating Module Stubs</A>
-| <A href="lrtech10.htm">Generating COBOL Code</A>
-| <A href="lrtech11.htm">The State Machine Algorithm</A>
-| <A href="lrtech12.htm">Compiled-In Limitations</A>
-| <EM>Quick Reference - Libero Schema Language</EM>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+:if state name       # name is state in dialog
+:if event name       # name is event in dialog
+:if module name      # name is module in dialog</code></pre>
+<h3 id="control-variables"><span id="TOC34">Control Variables</span></h3>
+<p><code>$array_base</code> - base value for tables. Default 0.<br />
+<code>$comma_before</code> - used as <code>$comma</code> when current item is not last. Default ",".<br />
+<code>$comma_last</code> - used as <code>$comma</code> when current item is last. Default empty.<br />
+<code>$comment_ind</code> - comment indicator in schema command lines. Default "#".<br />
+<code>$module_line</code> - template for module header in source file. Default "MODULE %s (void)".<br />
+<code>$number_fmt</code> - used to format the <code>$number</code> value. Must be valid printf format string. Default "%ld".<br />
+<code>$row_first</code> - used to format first numeric item in a <code>$row</code> value. Must be a valid <code>printf</code> format string. Default "%ld".<br />
+<code>$row_after</code> - used to format numeric items in <code>$row</code> after first. Must be valid <code>printf</code> format string. Default ",%ld".<br />
+<code>$row_clean</code> - when 1, Libero removes non-numeric data from start of overflow rows. Default 0.<br />
+<code>$row_null</code> - used in <code>$row</code>'s when there is no event defined in state. Default 0.<br />
+<code>$row_width</code> - maximum size of <code>$row</code> item in generated source. Default 60. Longer rows are chopped into 'overflow' pieces.<br />
+<code>$run_away</code> - maximum times through any :do loop. Default 1000.<br />
+<code>$stub_before</code> - output before each stub header. Default "" (empty).<br />
+<code>$stub_first</code> - output at start of stub header line. Default "/".<br />
+<code>$stub_between</code> - repeated to build-up stub header line. Default "*".<br />
+<code>$stub_last</code> - output at end of stub header line. Default "/".<br />
+<code>$stub_width</code> - width of stub header line. Default 79.</p>
+<h3 id="standard-do-conditions"><span id="TOC35">Standard :do Conditions</span></h3>
+<p><code>:do while</code><em><code>condition</code></em> - repeats while <em>condition</em> is true. Loop is executed 0..n times. Loop variables: <code>$number</code>.</p>
+<p><code>:do event</code> - builds list of events. Outputs block for each event in dialog. Loop variables: <code>$name</code>, <code>$number</code>, <code>$comma</code>.</p>
+<p><code>:do state</code> - builds list of states. Outputs block for each state in dialog. Loop variables: <code>$name</code>, <code>$number</code>, <code>$comma</code>.</p>
+<p><code>:do module</code> - builds list of modules. Outputs block for each module in dialog. Loop variables: <code>$name</code>, <code>$number</code>, <code>$comma</code>.</p>
+<p><code>:do action</code> - builds table containing one row per state, with one item per row for each event transition. Each item is number of an action vector. Invalid state/event transitions are filled by value of $row_null. Loop variables: <code>$row</code>, <code>$number</code>, <code>$comma</code>, <code>$offset</code>, <code>$tally</code>.</p>
+<p><code>:do nextst</code> - builds table containing one row per state, with one item per row for each event transition. Each item is number of next state. Invalid state/event transitions are marked by value of $row_null. Loop variables: <code>$row</code>, <code>$number</code>, <code>$comma</code>, <code>$offset</code>, <code>$tally</code>.</p>
+<p><code>:do vector</code> - builds table of action vectors. An action vector is a list of modules executed in series for a state/event transition. Duplicate vectors are collapsed. Loop variables: <code>$row</code>, <code>$number</code>, <code>$comma</code>, <code>$offset</code>, <code>$tally</code>.</p>
+<p><code>:do overflow</code> - used to build source code that has to be output over several lines. Block is output until overflow row is empty. Loop variables: <code>$row</code>, <code>$number</code>, <code>$comma</code>, <code>$tally</code>.</p>
+<p><code>:do stubs [</code><em><code>filename</code></em><code>]...</code> builds a set of module stubs at end of filename.</p>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrtech12.htm"><span>Previous</span> Compiled-In Limitations</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 15 Apr 1996, 18:33 12 Apr 1996.</p>
+</footer>
+</body>
+</html>

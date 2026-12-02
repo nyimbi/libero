@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMatix Newsletter, October 1999 - Libero</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.htm"><img src="../lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="../index.htm">Home</a><a href="../index1.htm">Download</a><a href="../lrdoc.htm">Documentation</a><a href="../news.htm" aria-current="page">Newsletters</a><a href="../index3.htm">Changes</a></nav>
+</header>
+<div class="wrap">
+<main id="main">
+<h1>iMatix Newsletter, October 1999</h1>
+<p class="meta">Volume IV, issue 10 &middot; <a href="news9910.txt">plain text original</a></p>
+<details class="orig"><summary>Original header</summary><pre>     =
+--- === ---------------------------------------------------------------------
+  =======    -L- -I- -B- -E- -R- -E- -T- -T- -O-                 October 1999
+ =========
+  =======    The iMatix Newsletter                         Volume IV Issue 10
+--- === ---------------------------------------------------------------------
+     =              Copyright (c) 1999 iMatix Corporation - distribute freely
+                                         Back issues at http://www.imatix.com
+                                              Comments to: editors@imatix.com
+
+    Programming -- Technology -- Finite State Machines -- News -- Other Stuff</pre></details>
+<h2>Comment</h2>
+<p>This month is Xitami&#x27;s 3rd birthday.  We&#x27;ve been through 55 releases and something like 500 documented changes. If you don&#x27;t know or care about Xitami, I&#x27;ll just say that this has been a hectic period both for ourselves and our users.  Trying to follow Xitami&#x27;s evolution from little toy web server to industrial-sized machine has been an up and down ride for the many people who have installed and often tested each and every one of these releases.  Thanks to you all.</p>
+<p>iMatix Corporation&#x27;s World Empire Headquarters has also been expanding, from the back half of a garage shared with three grannies who make a really nice orange marmalade, to a building in the center of Brussels. Our building is an old goods depot in the aptly named &#x27;Workhouse street&#x27; (in French, &#x27;rue des Ateliers&#x27; sounds nicer) in Brussels, complete with a majestic goods lift capable of carrying two tons, more than the combined weight of the entire iMatix team, even after lunch.</p>
+<p>We expect to spend the next year or so renovating this building, putting in spaces to work and live.  Our contractor has already started working on part of it, removing old plaster and floorboards, windows and ceilings.  This has left a large, but clean, hole, and lots of bricks, stone, and wood neatly stacked up.</p>
+<p>This is akin to a style of writing software called &#x27;Samurai Programming&#x27; by Leif Svalgaard.  It involves rapid and ruthless removal of everything that looks even slightly dubious, followed by a masterly reconstruction into what the client really wanted.  I&#x27;m left hoping that the contractor can handle the &#x27;masterly reconstruction&#x27; part.</p>
+<p>There are other parallels between software programming and building construction.  &quot;Oh, your IIS4 server isn&#x27;t compatible with Java 2.2, so we&#x27;ll have to redevelop the DCOM components in C++&quot; is not so far from &quot;Ah, but these roof beams are rotten, so we have to install a new double grutch under the ceiling there, and replace those windows&quot;. If the client dares to ask for an explanation, the expert will launch into jargon-vomit mode until the client&#x27;s head explodes.  The only safe recourse is to say &quot;Of course&quot; and reach for the checkbook.</p>
+<p>The good news is that both the architect and constructor agree that the goods lift is not rotten.  It works nicely, in fact, even though it&#x27;s been in service for at least 30 years, and was second-hand when it was installed then, as far as we know.</p>
+<p>Which brings me to my wish for Xitami: may it last as long, and be as solid.</p>
+<p>Pieter Hintjens<br>
+Antwerpen, for now<br>
+10 October 1999</p>
+<h2>Headlines</h2>
+<pre>iMatix Celebrates Xitami&#x27;s Birthday - Liberetto Delayed!!
+    A party-dazed iMatix Corp. executive told our reporter today that
+    &quot;October&#x27;s Liberetto is always late - it&#x27;s a tradition&quot;.  Following
+    riots in Jakarta, and a direct appeal from the Pope, the Liberetto
+    editorial team finally assembled to try to reach an accord over the
+    contents of October&#x27;s issue.  The UN Security Council voted by 5 to
+    2 to mandate a peace-keeping force if Liberetto was not published
+    by the 12th.</pre>
+<pre>Hiroshima On Every Desktop!!
+    In a near-legal experiment last month, iMatix technicians attempted
+    to transfer the stock prices page from a Wall Street Journal from
+    2005 by passing several million volts through a stack of old MSDN
+    CD-ROMs.  This opened a temporary digital singularity (a &#x27;black
+    finger&#x27; in the jargon), but due to a computer error, we just got
+    one page ripped from a computer magazine, but readable... we
+    reprint this in the hope that it may change the future.</pre>
+<pre>New: Libero Schema for Delphi
+    Thanks to Nyimbi Odero for developing a Delphi schema for Libero.
+    In 1999, Libero also saw contributions of a PHP schema for web
+    programming, and a PL/SQL schema for Oracle programming.</pre>
+<pre>Liberetto.com... could it really happen?
+    After many years of speculation, the rumors appear to be true.
+    The famed academic (as in &#x27;the question is academic&#x27;) journal,
+    Liberetto, will finally have its own website.  Liberetto.com will
+    be a major Internet portal, and we plan to go public in 2000!!*
+    * &#x27;public&#x27; as in &#x27;available to the general&#x27;, rather than as in
+    &#x27;share offering&#x27;.</pre>
+<h2>Inbox</h2>
+<pre>From:       Stephane Lavergne &lt;mail@imars.com&gt;
+Subject:    Multi-platform development
+-----------------------------------------------------------------------
+Hi.
+   My name is Stephane Lavergne, and I operate a very small software
+development (and web design) company in Quebec, Canada. I am personally
+involved in most of the programming, always in ANSI C, with high
+performance in mind from start to finish (optimization is my obsession).
+Despite low budgets, we are currently struggling to develop several
+multi-threaded client/server applications that have been on our drawing
+boards for some time.
+   Recently, I have come across your company&#x27;s website. My HTML designer
+immediately showed interest in trying out Htmlpp, while I started to
+seriously look at Libero/SMT/SFL (and Otto?).
+   We are currently getting higher and higher demands requiring more
+software portability than we can offer. We currently develop only under
+the Linux operating system, in a clean, portable manner, however.
+Considering the nature of our work, we will most likely migrate our
+development to Libero/SMT/SFL (and Otto?) to avoid re-inventing the
+wheel again, with multi-threading and the like.
+   This leads me to the actual points of this message. (Please forgive
+its length.) First of all, I want to thank you for such high-quality
+Open Source Software. People like you help make a significant difference
+in today&#x27;s software development. (Less wheel re-inventing, more actual
+progress as an industry.)
+   Secondly, I would ask for your advice regarding multi-platform
+development using your above-mentioned tools. I currently have one
+Windows 95 system and one Linux 2.x system. I am using GCC under Linux,
+and gave up with &quot;lcc&quot; under Win32 last year. I would really appreciate
+your take on what I should obtain (cross-compilers or OS+compilers?,
+free, commercial, any idea would be much appreciated) in order to make
+my applications available for all the major environments: OS/2, Win32
+(all flavours), VMS, BSD flavours, Solaris, NeXT?...
+--
+Stephane Lavergne     | iMars, CEO
+EMail: mail@imars.com | WWW: http://www.imars.com/</pre>
+<p>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<br>
+Thanks for the positive feedback, and for the question.  Since we&#x27;re<br>
+just a bunch of hack journalists, burnt-out from too many segfault<br>
+articles, we asked someone who is supposed to know...</p>
+<p>Liberetto: Hey Pieter, got a second?<br>
+Pieter: Yo, Liberetto done yet?  Late again?</p>
+<p>Liberetto: Haha.  Listen, we got a question on portability.  What&#x27;s the deal?  The guy&#x27;s asking if he needs cross compilers... Pieter: Cross compilers, lazy subeditors, whatever.  We always put the portability into our code at the start.  It&#x27;s written on the door: &quot;Those Who Use Native Calls Will Burn In Hell&quot;.  And we&#x27;re not talking about wild ethnic screams, either.</p>
+<p>Liberetto: Right, but isn&#x27;t this just an excuse for not really knowing a thing about Windows or Unix?  How can you write a decent program if you don&#x27;t make the most of the operating system? Pieter: Sturgeon&#x27;s Law states that 90% of everything is crud, and this applies to operating systems too, except Linux, hallowed be its name. You can safely junk 90% of everything an OS or compiler has to offer, package the remaining 10% in a nice portable abstracted library, and voila!  Your apps are portable.</p>
+<p>Liberetto: Okay, and the point is...? Pieter: Portable programs last longer, that&#x27;s all.  You get more for the time you spend.  Heck, a seriously lazy programmer will go to enormous lengths to avoid unnecessary work!</p>
+<p>Liberetto: So what advice would you give Stephane, then? Pieter: Use SFL whenever doing anything even remotely non-portable, and regularly test his work on every platform he can get his hands on.  All he needs is a basic ANSI C compiler on each platform, although on Windows I like the MSVC package best.  If he can use Libero and SMT in specific cases, so much the better.</p>
+<p>Liberetto: Thanks, have a nice weekend!<br>
+Pieter: Thanks.</p>
+<pre>From:       Wai-Sun Chia &lt;waisun.chia@msa.dec.com&gt;
+Subject:    Timeout and Retry Functionality
+-----------------------------------------------------------------------
+Hello,
+I&#x27;m a newbie Libero user and am trying to design a simple protocol for
+between a shopfloor tester device and a central host.
+I&#x27;ve it all down to pat with the exception of a &quot;timeout&quot; functionality.
+What I wanna do is, during any &quot;waiting-for-host-response&quot; or
+&quot;waiting-for-tester-ack&quot;, I wanna set a timeout period, and when it
+timeouts, whichever the last operation the FSM was in, it should try for
+N times before &quot;Terminate-the-Program&quot;.
+Question is, how do I depict the above in a Libero dialog, especially
+the part about &quot;retry the last operation&quot;. Currently I have &quot;Timeout&quot; in
+the defaults: state...How the heck do I know which was the last
+operation it was doing?!
+TIA.
+--
+Wai-Sun &quot;squidster&quot; Chia
+Web/Unix Developer
+Network &amp; System Integration Services</pre>
+<p>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt; You can handle timeouts in two ways.  Either do blocking i/o calls, or do non-blocking i/o calls.  A blocking call will wait for an operation for a certain time (e.g. wait to read on a socket for ten seconds). When the blocking call finishes, it sets a timeout event if no i/o was done, or another event if i/o did occur before the timeout.  In this scenario, your program actually blocks during the blocking call.  This is why we call it &#x27;blocking i/o&#x27;.</p>
+<p>A non-blocking i/o model is more subtle.  Basically you send-off a request to do some i/o, and when the i/o has finished, you get back an event telling you what happened.</p>
+<p>A simple Libero program can do blocking i/o calls easily.  To do blocking socket i/o, use the select() function.  (sock_select() if you&#x27;re using SFL.)  A Libero program that uses the SMT kernel can do non-blocking i/o&#x27;s.  SMT works by managing event queues and control threads, and switching between these threads to provide a type of multithreading.</p>
+<p>If you want to do non-blocking i/o, but don&#x27;t need the power of SMT, you can add simple event queues to any language with a few changes to the schema.  You can then pump events coming from non-blocking i/o, timers, and other places into these queues.  People have done this for C++ and Visual Basic.</p>
+<pre>From:       &quot;CSYAP&quot; &lt;csyap@pd.jaring.my&gt;
+Subject:    a few suggestions
+-----------------------------------------------------------------------
+Dear Developers of XITAMI,
+firstly, i like to express my appreciation to your awesome products,
+SFL, SMT, Xitami and GSL.  Since 1996, i&#x27;ve tried many Internet/Intranet
+developing enviroment, from C + CGI ,Delphi+Jaadu+BDE, Webhub, ASP,
+PHP + MYSQL , METAHTML, and now i stop my step at XITAMI + Berkeley DB
++ GSL + my own extension (a chinese (double byte) indexing engine i&#x27;ve
+worked for years).  i use Berkeley DB to store XML data , GSL as a
+server-side scripting tool, some extra code to support browsing session,
+plus my own chinese index file, now i have a very nice internet/intranet
+developing enviroment. which is fast , small footprint (all together
+&lt;700K standalone exectuable).  i could run the whole system on CDROM,
+no installation is needed.
+i do have few suggestions on this combination:
+GSL is really fast, and i feel that by combining XML data model, it has
+become a very powerful server-side scripting language,  i&#x27;m quite happy
+working in this way.
+several improvement could be made, firstly, a better interface between
+the GSL parser and user-defined functions,  currently i have to modify
+evaluate_function_node() in ggeval.c in order to make the GSL parser to
+work with my own code ,  i feel that METAHTML (www.metahtml.com) has a
+very good way to let users define their own language extensions.  PHP
+is quite easy too.
+secondly, GSLGEN should have mod ( % in C language) operator, though i
+could modify the code to support the operation, but i hope you could
+add it to the next release of GSL, it is very useful in many cases,
+especially generating tables with different color in odd and even rows.
+thirdly, a?b:c (a three operand operation) is helpful too , this could
+save a lot of .if .else .endif statements.
+XITAMI / GSL is such a good piece of software , i do hope you could
+further upgrade it to a total solution for Internet/Intranet developing
+enviroment.
+a friend from Taiwan
+Yap</pre>
+<h2>Software Review</h2>
+<p>Hiroshima On Every Desktop!</p>
+<p>Beta 6 of the Microsoft Visual Active Linux Server (VALS), code-named &quot;Hiroshima&quot;, is moving towards public release - and it looks good!</p>
+<p>We recently received a shrink-wrap beta 6 version of VALS to play with, and we bring you a quick review. An in-depth description of VALS&#x27; many new features is online at hmtp://www.vals.ms/features.hmml. VALS6, which everyone is already affectionately calling &quot;Hiroshima&quot; is scheduled for official release in July, retailing at US$650.</p>
+<p>As we&#x27;ve come to expect from Microsoft, the VALS6 install box is lavishly decorated with plascreen rollouts that double as a wall TV. A unique twist is the satellite receiver printed on the back of the rollouts - you can catch MS-SATTV live on this baby! Retailers will love the built-in autoseller function that makes the VALS6 box a real show on any shop shelf.</p>
+<p>We installed VALS6 on a modest PVI/2200, with a gig of RAM and a single 512Gb hard disk. VALS6 fits easily into this configuration, taking only 70Gb for a standard installation. We took this to be a good sign, and we weren&#x27;t disappointed!</p>
+<p>VALS6 comes on a ten-DVD set, and when we inserted the first DVD, the install wizard automatically saved our briefcase to the network server, wiped our hard disk, and detected all our hardware, including the fairly esoteric Sapphire Fanatic 4DX HoloVdio chipset, and OptiConX device bus. We especially liked the install wizard&#x27;s range of antique arcade games. During the three-hour install, I tried several of these, like &quot;Doom&quot;, &quot;Quake&quot;, and &quot;Windows 95&quot;, and enjoyed myself thoroughly. Of course, the install wizard also comes with a standard set of modern games to get you through those first hours. One amusing easter egg: set the culture option to &quot;Soussou&quot; for some great ethnic rhythms during the install simulation.</p>
+<p>The big new features in the VALS6 shrink-wrap beta are:</p>
+<pre>* New &quot;Freddy&quot; package manager. &quot;Freddy&quot; replaces the old package
+  manager and contains the new Pentium VI Dynamic Tuning technology.
+  As the VALS6 blurb says, &quot;Freddy basically de-compiles every package
+  into Visual Jasic, then recompiles it, optimizing for the PVI
+  processor. This is great fun, and the graphics are way powerful
+  too!&quot; The Freddy package manager also checks and removes all viruses
+  including the nasty GPL virus that still infects much Net software
+  and many Net sites.</pre>
+<pre>* Over 400 new themes, including 150 from the Microsoft &quot;Authentic
+  Warzones&quot; series. VALS6 is worth getting just for the theme
+  collection!</pre>
+<pre>* Two hundred hours of original MPX music, signed and authorized for
+  one user. The MPX collection was played by the Bill Gates Memorial
+  Orchestra, and was inspired by late 1999&#x27;s elevator music. To use
+  the MPX collection on a network, you&#x27;ll need to get the VALS6 Network
+  Music upgrade (US$300 list price).</pre>
+<pre>* MS Visual Office 2005, including the &quot;Commizard&quot; Office agent which
+  will helpfully validate your documents in the background as you work.
+  We found that the Commizard agent was a great help in ensuring a
+  consistent writing style and content in documents. Although we did
+  smile when it suggested replacing &quot;a great help&quot; by &quot;a green hat&quot;.
+  Companies will appreciate the Commizard Jasic Language (COJL). Some
+  examples of the provided COJL macros: one will check and improve all
+  outgoing company mail, another will scan the network server for
+  unauthorised phrases or politically-incorrect references.</pre>
+<pre>* MS Visual Rooms, based on the Asymetrix &quot;Walls &#x27;n Things&quot; room
+  manager.  Microsoft Corporation has been under pressure to deliver a
+  reliable room manager, and Visual Rooms is everything we&#x27;d hoped for.
+  With full support for MS Themes, your house will become a feast of
+  music and images. The MS Visual Rooms Network protocol lets you
+  share rooms with your friends and family.</pre>
+<pre>* Many new plug-ins, including integrated GPS navigation, 3D
+  architectural design, family history, and the &quot;Famous Cookie Recipe&quot;
+  series, and &quot;Playing Footsie with Randolf&quot;, both based on the popular
+  MS-SATTV series. All sixty-four of the Randolf episodes are here,
+  up to the last one where Randy gets poisoned by an evil hacker.</pre>
+<p>According to netcraft.ms, over 90% of all computers run VALS5, or &quot;Dresden&quot; as it&#x27;s popularly called. With its major new range of features, and easy installation process, VALS6/Hiroshima is sure to be a great hit this summer! We can&#x27;t help but say nice things about VALS6. Actually, we have no choice.</p><nav class="prevnext" aria-label="Issue"><a rel="prev" href="news9909.html"><span>Previous</span> iMatix Newsletter, September 1999</a><a rel="next" href="news9911.html"><span>Next</span> iMatix Newsletter, November 1999</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+</footer>
+</body>
+</html>

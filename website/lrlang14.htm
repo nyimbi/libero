@@ -1,225 +1,142 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>The 80x86 Assembler Language</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang13.htm">&lt;</A>
- | &gt; | <A href="lrlang14.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<A NAME="80x86">&nbsp;</A>
-<H2><A NAME="TOC17">The 80x86 Assembler Language</A></H2>
-
-<H3>Overview</H3>
-
-<DL>
-<DT>What Is 80x86 Assembler?</DT>
-<DD>This is the native language for most of the world's PCs. It is fast and
-dangerous.  It gives you a 5-to-10 performance improvement over the best C
-compilers.</DD>
-<DT>Portability</DT>
-<DD>Very portable to all compatible CPU's. Comes in various varieties,
-following the evolution in 80x86 CPU's.  The lowest-common denominator is the
-16-bit 8086.</DD>
-<DT>Pros and Cons</DT>
-<DD>Pros - can't get it faster; can't make it smaller. Cons: multiply your
-development and maintenance costs by ten.</DD>
-<DT>How To Get It</DT>
-<DD>There are various free and shareware assemblers around, which are not all
-compatible in terms of syntax.  The 'standards' are the Borland TASM and
-Microsoft MASM products.</DD>
-<DT>Libero Supports</DT>
-<DD>MS MASM 5.0: .com files, .exe files, and subroutines.</DD>
-</DL>
-
-<H3>Working With 80x86 Assembler</H3>
-
-<UL>
-<LI><B>Schema:</B> lrschema.asm.</LI>
-<LI><B>Program model:</B> .EXE file, .COM file, or large-model C
-subroutine.</LI>
-<LI><B>Good for:</B> anything complex in assembler.</LI>
-<LI><B>Files used/made:</B> own work in <TT>myprog.asm</TT>; generates an
-include file <TT>mydialog.d</TT>.</LI>
-<LI><B>Module functions:</B>
-<PRE>
-MODULE module_function_name
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 80x86 Assembler Language - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Languages"><h2>Languages</h2><ol><li><a href="lrlang.htm">Libero&#x27;s Languages</a></li><li><a href="lrlang1.htm">The Awk Language</a></li><li><a href="lrlang2.htm">The C Language</a></li><li><a href="lrlang3.htm">The C++ Language</a></li><li><a href="lrlang4.htm">The COBOL Language</a></li><li><a href="lrlang5.htm">The GNU Borne-Again Shell Language</a></li><li><a href="lrlang6.htm">The Java Language</a></li><li><a href="lrlang7.htm">The Microsoft Setup Basic Language</a></li><li><a href="lrlang8.htm">The MS Visual Basic Language</a></li><li><a href="lrlang9.htm">The Perl Language</a></li><li><a href="lrlang10.htm">The Rexx Language</a></li><li><a href="lrlang11.htm">The UNIX C Shell Language</a></li><li><a href="lrlang12.htm">The UNIX Bourne Shell Language</a></li><li><a href="lrlang13.htm">The UNIX Korn Shell Language</a></li><li><a href="lrlang14.htm" aria-current="page">The 80x86 Assembler Language</a></li></ol></nav></aside>
+<main id="main">
+<p><span id="80x86"> </span></p>
+<h1 id="the-80x86-assembler-language"><span id="TOC17">The 80x86 Assembler Language</span></h1>
+<h3 id="overview">Overview</h3>
+<dl>
+<dt>What Is 80x86 Assembler?</dt>
+<dd>
+This is the native language for most of the world's PCs. It is fast and dangerous. It gives you a 5-to-10 performance improvement over the best C compilers.
+</dd>
+<dt>Portability</dt>
+<dd>
+Very portable to all compatible CPU's. Comes in various varieties, following the evolution in 80x86 CPU's. The lowest-common denominator is the 16-bit 8086.
+</dd>
+<dt>Pros and Cons</dt>
+<dd>
+Pros - can't get it faster; can't make it smaller. Cons: multiply your development and maintenance costs by ten.
+</dd>
+<dt>How To Get It</dt>
+<dd>
+There are various free and shareware assemblers around, which are not all compatible in terms of syntax. The 'standards' are the Borland TASM and Microsoft MASM products.
+</dd>
+<dt>Libero Supports</dt>
+<dd>
+MS MASM 5.0: .com files, .exe files, and subroutines.
+</dd>
+</dl>
+<h3 id="working-with-80x86-assembler">Working With 80x86 Assembler</h3>
+<ul>
+<li><p><strong>Schema:</strong> lrschema.asm.</p></li>
+<li><p><strong>Program model:</strong> .EXE file, .COM file, or large-model C subroutine.</p></li>
+<li><p><strong>Good for:</strong> anything complex in assembler.</p></li>
+<li><p><strong>Files used/made:</strong> own work in <code>myprog.asm</code>; generates an include file <code>mydialog.d</code>.</p></li>
+<li><p><strong>Module functions:</strong></p>
+<pre><code>MODULE module_function_name
  ...
-ENDMODULE
-</PRE></LI>
-<LI><B>Private functions:</B>
-<PRE>
-private_function_name PROC NEAR
+ENDMODULE</code></pre></li>
+<li><p><strong>Private functions:</strong></p>
+<pre><code>private_function_name PROC NEAR
   ...
-ENDP
-</PRE></LI>
-<LI><B>Naming style:</B> schema sets -style=plain automatically.</LI>
-<LI><B>Limits:</B> 255 states, 254 modules, 253 events.  The schema checks at
-generate-time that the dialog does not exceed these limits. All tables are
-defined statically, at assembly time.</LI>
-</UL>
-
-<H3>Example of code</H3>
-
-<P>Code fragments:</P>
-<PRE>
-;****************   MODULE FUNCTION NAME   *****************
+ENDP</code></pre></li>
+<li><p><strong>Naming style:</strong> schema sets -style=plain automatically.</p></li>
+<li><p><strong>Limits:</strong> 255 states, 254 modules, 253 events. The schema checks at generate-time that the dialog does not exceed these limits. All tables are defined statically, at assembly time.</p></li>
+</ul>
+<h3 id="example-of-code">Example of code</h3>
+<p>Code fragments:</p>
+<pre><code>;****************   MODULE FUNCTION NAME   *****************
 
 MODULE module_function_name
-       ret                        ; All modules end in 'ret'
+       ret                        ; All modules end in &#39;ret&#39;
 ENDMODULE
 
 private_function_name proc near
     mov the_next_event,ok_event
     raise_exception error_event
-endp
-</PRE>
-
-<P><A HREF="doc/exprcom.asm">A fuller example.</A></P>
-
-<H4>Specific Schema Options</H4>
-
-<UL>
-<LI><B>-opt:model=com</B> - generate code for a .COM program.  This is the
-default model.</LI>
-<LI><B>-opt:model=exe</B> - generate code for an .EXE program.</LI>
-<LI><B>-opt:stack_size=nnnn</B> - size of stack for .EXE program; default is
-1024.</LI>
-<LI><B>-opt:model=lsub</B> - generate code for a large-model subroutine using
-the Microsoft/Borland C calling convention.</LI>
-</UL>
-
-<P>The schema provides these data items, macros, and functions (above the
-standard ones provided by all schemas):</P>
-
-<UL>
-<LI><TT>msg_helptext</TT> - example of help message; change to suit (COM, EXE
-only).</LI>
-<LI><TT>arg_text db 128 dup(0)</TT> - command line arguments, null-terminated
-(COM, EXE only).</LI>
-<LI><TT>arg_size db 0</TT> - size of arguments (0 = none) (COM, EXE
-only).</LI>
-<LI><TT>arg_help db 0</TT> - 1 if /? was specified on command line, else 0
-(COM, EXE only).</LI>
-<LI><TT>newline db '\n',0</TT> - newline as null-terminated string.</LI>
-<LI><TT>the_next_event dw 0</TT> - next event from module.</LI>
-<LI><TT>the_exception_event dw 0</TT> - exception event from module.</LI>
-<LI><TT>exception_raised db 0</TT> - 1 if exception raised.</LI>
-<LI><TT>feedback db 0</TT> - return code to system.</LI>
-<LI><TT>xxxx_event</TT> - macro: defined for each event in the dialog, where
-'xxxx' is the name used in the dialog.</LI>
-<LI><TT>terminate_event</TT> - macro: when you move this to the_next_event,
-the state machine halts.</LI>
-<LI><TT>raise_exception</TT> - macro: raises an exception and sets
-the_exception_event to the event specified.</LI>
-<LI><TT>pushr</TT> -  macro: push one or more registers onto stack.</LI>
-<LI><TT>popr</TT> - macro: pop one or more registers from stack.</LI>
-<LI><TT>jmps</TT> - macro: short jump.</LI>
-<LI><TT>echo</TT> - function: prints null-terminated message at DS:SI.  The
-sequence \n is treated as newline.  All registers are safe except flags.</LI>
-<LI><TT>echoch</TT> - function: prints character in AL using BIOS tty
-function.  Does not change any registers except the flags.</LI>
-<LI><TT>echonum</TT> - function: displays the value in AX as a signed decimal
-number with one leading space, and optional sign.  Does not change any
-registers except the flags.  Number is in range 32768..32767</LI>
-<LI><TT>pause</TT> - function: waits for a keystroke; if [Esc] pressed, exits
-program.  Does not change any registers except the flags.</LI>
-</UL>
-
-<H4>Programming with the COM model</H4>
-
-<UL>
-<LI>Assemble and link as a .COM file:
-<PRE>
-    masm $source;
+endp</code></pre>
+<p><a href="doc/exprcom.asm">A fuller example.</a></p>
+<h4 id="specific-schema-options">Specific Schema Options</h4>
+<ul>
+<li><strong>-opt:model=com</strong> - generate code for a .COM program. This is the default model.</li>
+<li><strong>-opt:model=exe</strong> - generate code for an .EXE program.</li>
+<li><strong>-opt:stack_size=nnnn</strong> - size of stack for .EXE program; default is 1024.</li>
+<li><strong>-opt:model=lsub</strong> - generate code for a large-model subroutine using the Microsoft/Borland C calling convention.</li>
+</ul>
+<p>The schema provides these data items, macros, and functions (above the standard ones provided by all schemas):</p>
+<ul>
+<li><code>msg_helptext</code> - example of help message; change to suit (COM, EXE only).</li>
+<li><code>arg_text db 128 dup(0)</code> - command line arguments, null-terminated (COM, EXE only).</li>
+<li><code>arg_size db 0</code> - size of arguments (0 = none) (COM, EXE only).</li>
+<li><code>arg_help db 0</code> - 1 if /? was specified on command line, else 0 (COM, EXE only).</li>
+<li><code>newline db '\n',0</code> - newline as null-terminated string.</li>
+<li><code>the_next_event dw 0</code> - next event from module.</li>
+<li><code>the_exception_event dw 0</code> - exception event from module.</li>
+<li><code>exception_raised db 0</code> - 1 if exception raised.</li>
+<li><code>feedback db 0</code> - return code to system.</li>
+<li><code>xxxx_event</code> - macro: defined for each event in the dialog, where 'xxxx' is the name used in the dialog.</li>
+<li><code>terminate_event</code> - macro: when you move this to the_next_event, the state machine halts.</li>
+<li><code>raise_exception</code> - macro: raises an exception and sets the_exception_event to the event specified.</li>
+<li><code>pushr</code> - macro: push one or more registers onto stack.</li>
+<li><code>popr</code> - macro: pop one or more registers from stack.</li>
+<li><code>jmps</code> - macro: short jump.</li>
+<li><code>echo</code> - function: prints null-terminated message at DS:SI. The sequence \n is treated as newline. All registers are safe except flags.</li>
+<li><code>echoch</code> - function: prints character in AL using BIOS tty function. Does not change any registers except the flags.</li>
+<li><code>echonum</code> - function: displays the value in AX as a signed decimal number with one leading space, and optional sign. Does not change any registers except the flags. Number is in range 32768..32767</li>
+<li><code>pause</code> - function: waits for a keystroke; if [Esc] pressed, exits program. Does not change any registers except the flags.</li>
+</ul>
+<h4 id="programming-with-the-com-model">Programming with the COM model</h4>
+<ul>
+<li><p>Assemble and link as a .COM file:</p>
+<pre><code>    masm $source;
     link $source;
     exe2bin $source.exe $source.com
-    del $source.exe
-</PRE></LI>
-<LI>Code, data, and stack are in same segment: <TT>CS</TT>, <TT>DS</TT>,
-<TT>ES</TT>, and <TT>SS</TT> point to the one segment, and never change.</LI>
-</UL>
-
-<H4>Programming with the EXE model</H4>
-
-<UL>
-<LI>Assemble and link as an .EXE file:
-<PRE>
-    masm $source;
-    link $source;
-</PRE></LI>
-<LI>Code, data, and stack each have their own segment.  <TT>DS</TT> and
-<TT>ES</TT> both point to the data segment.  Default stack size is 1024; you
-can ask for a larger stack using '-opt:stack_size=nnnn'.</LI>
-</UL>
-
-<H4>Programming with the LSUB model</H4>
-
-<UL>
-<LI>Assemble and link with a large-model calling program
-<PRE>
-    masm $source;
-    link caller+$source;
-</PRE></LI>
-<LI>Code, data, and stack each have their own segment.  <TT>DS</TT> and
-<TT>ES</TT> both point to the data segment.  Stack is provided by calling
-program.</LI>
-
-<LI>The <TT>FUNCTION_OPEN</TT> macro defines the interface between your
-function and calling programs.  The default is for C programming. In the
-generated skeleton program, change the definition of <TT>function</TT> to
-suit the name of your function.  Note that it must start with '_' for C
-programming.  Define any parameters following the example param1 shown.  The
-parameters to a function are passed on the stack starting at &lt;6[BP]&gt;.
-Don't make these changes to the skeleton, but to the program that Libero
-generates for you the first time.</LI>
-</UL>
-
-<H4>Programming with all models</H4>
-
-<UL>
-<LI>Do not rely on registers being safe between modules.  The dialog code
-uses these freely without saving them.</LI>
-<LI>You can freely use any of the working registers (AX, BX, CX, DX, ES, DS,
-DI, SI) in a module function.</LI>
-<LI>In a LSUB model program, do not change BP.</LI>
-<LI>In an EXE or LSUB model program, ES is initialised to be equal to
-DS.</LI>
-</UL>
-
-
-
-
-
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang13.htm">&lt;</A>
- | &gt; | <A href="lrlang14.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrlang.htm">Libero's Languages</A>
-| <A href="lrlang1.htm">The Awk Language</A>
-| <A href="lrlang2.htm">The C Language</A>
-| <A href="lrlang3.htm">The C++ Language</A>
-| <A href="lrlang4.htm">The COBOL Language</A>
-| <A href="lrlang5.htm">The GNU Borne-Again Shell Language</A>
-| <A href="lrlang6.htm">The Java Language</A>
-| <A href="lrlang7.htm">The Microsoft Setup Basic Language</A>
-| <A href="lrlang8.htm">The MS Visual Basic Language</A>
-| <A href="lrlang9.htm">The Perl Language</A>
-| <A href="lrlang10.htm">The Rexx Language</A>
-| <A href="lrlang11.htm">The UNIX C Shell Language</A>
-| <A href="lrlang12.htm">The UNIX Bourne Shell Language</A>
-| <A href="lrlang13.htm">The UNIX Korn Shell Language</A>
-| <EM>The 80x86 Assembler Language</EM>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+    del $source.exe</code></pre></li>
+<li><p>Code, data, and stack are in same segment: <code>CS</code>, <code>DS</code>, <code>ES</code>, and <code>SS</code> point to the one segment, and never change.</p></li>
+</ul>
+<h4 id="programming-with-the-exe-model">Programming with the EXE model</h4>
+<ul>
+<li><p>Assemble and link as an .EXE file:</p>
+<pre><code>    masm $source;
+    link $source;</code></pre></li>
+<li><p>Code, data, and stack each have their own segment. <code>DS</code> and <code>ES</code> both point to the data segment. Default stack size is 1024; you can ask for a larger stack using '-opt:stack_size=nnnn'.</p></li>
+</ul>
+<h4 id="programming-with-the-lsub-model">Programming with the LSUB model</h4>
+<ul>
+<li><p>Assemble and link with a large-model calling program</p>
+<pre><code>    masm $source;
+    link caller+$source;</code></pre></li>
+<li><p>Code, data, and stack each have their own segment. <code>DS</code> and <code>ES</code> both point to the data segment. Stack is provided by calling program.</p></li>
+<li><p>The <code>FUNCTION_OPEN</code> macro defines the interface between your function and calling programs. The default is for C programming. In the generated skeleton program, change the definition of <code>function</code> to suit the name of your function. Note that it must start with '_' for C programming. Define any parameters following the example param1 shown. The parameters to a function are passed on the stack starting at &lt;6[BP]&gt;. Don't make these changes to the skeleton, but to the program that Libero generates for you the first time.</p></li>
+</ul>
+<h4 id="programming-with-all-models">Programming with all models</h4>
+<ul>
+<li>Do not rely on registers being safe between modules. The dialog code uses these freely without saving them.</li>
+<li>You can freely use any of the working registers (AX, BX, CX, DX, ES, DS, DI, SI) in a module function.</li>
+<li>In a LSUB model program, do not change BP.</li>
+<li>In an EXE or LSUB model program, ES is initialised to be equal to DS.</li>
+</ul>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrlang13.htm"><span>Previous</span> The UNIX Korn Shell Language</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

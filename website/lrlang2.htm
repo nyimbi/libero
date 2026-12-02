@@ -1,76 +1,60 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>The C Language</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang1.htm">&lt;</A>
- | <A href="lrlang3.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<A NAME="ansic">&nbsp;</A>
-<H2><A NAME="TOC5">The C Language</A></H2>
-
-<H3>Overview</H3>
-
-<DL>
-<DT>What Is C?</DT>
-<DD>C is part of UNIX originally, now almost a universal language. It is a
-very general purpose language, and typically used for systems programming.
-ANSI C is a widely supported standard.</DD>
-<DT>Portability</DT>
-<DD>ANSI C compilers are available on (almost) all platforms. ANSI C programs
-can be highly portable if you eschew compiler extensions, and don't rely on
-libraries that are not portable.  Some UNIX vendors include non-ANSI
-compilers but charge extra for ANSI C compilers.  Luckily the GNU gcc
-compiler is excellent and ported to most UNIX systems.</DD>
-<DT>Pros and Cons</DT>
-<DD>Pros: C is flexible and widely known; it is a small and clean language.
-C compilers are generally well-tuned and sometimes exceptionally good.  Cons:
-no easy string handling; sloppy programmers write horrendous C code.</DD>
-<DT>How To Get It</DT>
-<DD>How to get it On UNIX boxes, 'cc', or 'gcc'. GNU gcc is widely available
-and well-regarded.  Commercial C compilers are available for almost all
-platforms from mainframes to embedded systems.</DD>
-<DT>Libero Supports</DT>
-<DD>ANSI C, though you can freely use any extensions you need to. Libero
-generates ANSI C code, so your compiler must be happy with things like
-prototypes.</DD>
-</DL>
-
-<H3>Working With C</H3>
-
-<UL>
-<LI><B>Schema:</B> lrschema.c.</LI>
-<LI><B>Program model:</B> function with arguments; you can change the
-function name and arguments in the proposed program.</LI>
-<LI><B>Good for:</B> large C programs; complex functions; batch
-programs.</LI>
-<LI><B>Files used/made:</B> own work in myprog.c; generates include files
-<TT>mydialog.d</TT> and <TT>mydialog.i</TT>.  You also need the
-<TT>prelude.h</TT> header file at compile time.</LI>
-<LI><B>Module functions:</B> <TT>MODULE module_function_name (void)</TT></LI>
-<LI><B>Private functions:</B> <TT>static type private_function_name
-()</TT></LI>
-<LI><B>Naming style:</B> any except -style=cobol.</LI>
-<LI><B>Limits:</B> standard Libero limits.  All tables are defined
-statically in the <TT>myprog.i</TT> file.</LI>
-<LI><B>Development cycle:</B> run <TT>lr</TT> after changing the dialog.  If
-you add new modules, update the <TT>.c</TT> program.  Compile, link, and run.
-You need the <TT>.i</TT> and <TT>.d</TT> files at compile time.</LI>
-</UL>
-
-<H3>Example of code</H3>
-
-<P>Code fragments:</P>
-
-<PRE>
-/****************   MODULE FUNCTION NAME   *****************/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The C Language - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Languages"><h2>Languages</h2><ol><li><a href="lrlang.htm">Libero&#x27;s Languages</a></li><li><a href="lrlang1.htm">The Awk Language</a></li><li><a href="lrlang2.htm" aria-current="page">The C Language</a></li><li><a href="lrlang3.htm">The C++ Language</a></li><li><a href="lrlang4.htm">The COBOL Language</a></li><li><a href="lrlang5.htm">The GNU Borne-Again Shell Language</a></li><li><a href="lrlang6.htm">The Java Language</a></li><li><a href="lrlang7.htm">The Microsoft Setup Basic Language</a></li><li><a href="lrlang8.htm">The MS Visual Basic Language</a></li><li><a href="lrlang9.htm">The Perl Language</a></li><li><a href="lrlang10.htm">The Rexx Language</a></li><li><a href="lrlang11.htm">The UNIX C Shell Language</a></li><li><a href="lrlang12.htm">The UNIX Bourne Shell Language</a></li><li><a href="lrlang13.htm">The UNIX Korn Shell Language</a></li><li><a href="lrlang14.htm">The 80x86 Assembler Language</a></li></ol></nav></aside>
+<main id="main">
+<p><span id="ansic"> </span></p>
+<h1 id="the-c-language"><span id="TOC5">The C Language</span></h1>
+<h3 id="overview">Overview</h3>
+<dl>
+<dt>What Is C?</dt>
+<dd>
+C is part of UNIX originally, now almost a universal language. It is a very general purpose language, and typically used for systems programming. ANSI C is a widely supported standard.
+</dd>
+<dt>Portability</dt>
+<dd>
+ANSI C compilers are available on (almost) all platforms. ANSI C programs can be highly portable if you eschew compiler extensions, and don't rely on libraries that are not portable. Some UNIX vendors include non-ANSI compilers but charge extra for ANSI C compilers. Luckily the GNU gcc compiler is excellent and ported to most UNIX systems.
+</dd>
+<dt>Pros and Cons</dt>
+<dd>
+Pros: C is flexible and widely known; it is a small and clean language. C compilers are generally well-tuned and sometimes exceptionally good. Cons: no easy string handling; sloppy programmers write horrendous C code.
+</dd>
+<dt>How To Get It</dt>
+<dd>
+How to get it On UNIX boxes, 'cc', or 'gcc'. GNU gcc is widely available and well-regarded. Commercial C compilers are available for almost all platforms from mainframes to embedded systems.
+</dd>
+<dt>Libero Supports</dt>
+<dd>
+ANSI C, though you can freely use any extensions you need to. Libero generates ANSI C code, so your compiler must be happy with things like prototypes.
+</dd>
+</dl>
+<h3 id="working-with-c">Working With C</h3>
+<ul>
+<li><strong>Schema:</strong> lrschema.c.</li>
+<li><strong>Program model:</strong> function with arguments; you can change the function name and arguments in the proposed program.</li>
+<li><strong>Good for:</strong> large C programs; complex functions; batch programs.</li>
+<li><strong>Files used/made:</strong> own work in myprog.c; generates include files <code>mydialog.d</code> and <code>mydialog.i</code>. You also need the <code>prelude.h</code> header file at compile time.</li>
+<li><strong>Module functions:</strong> <code>MODULE module_function_name (void)</code></li>
+<li><strong>Private functions:</strong> <code>static type private_function_name ()</code></li>
+<li><strong>Naming style:</strong> any except -style=cobol.</li>
+<li><strong>Limits:</strong> standard Libero limits. All tables are defined statically in the <code>myprog.i</code> file.</li>
+<li><strong>Development cycle:</strong> run <code>lr</code> after changing the dialog. If you add new modules, update the <code>.c</code> program. Compile, link, and run. You need the <code>.i</code> and <code>.d</code> files at compile time.</li>
+</ul>
+<h3 id="example-of-code">Example of code</h3>
+<p>Code fragments:</p>
+<pre><code>/****************   MODULE FUNCTION NAME   *****************/
 
 MODULE module_function_name (void)
 {
@@ -80,63 +64,24 @@ MODULE module_function_name (void)
 static type private_function_name (argument,...) {
     the_next_event = ok_event;
     raise_exception (error_event);
-}
-</PRE>
-
-<P><A HREF="doc/calcul.c">A fuller example.</A></P>
-
-<H4>Notes</H4>
-
-<P>I've used Libero to help me write C programs for a few years.  It would be
-false to say I used Libero all the time; this is simply not the case.  For
-example, I wrote Libero in C: there are 12 separate source files, and four of
-these have dialogs.  I used a dialog whenever I had a single function that
-got rather complex. In Libero, this happens to be in:
-<OL>
-<LI>the module that parses and loads a dialog (<TT>lrload</TT>);</LI>
-<LI>the code generator module, which scans the schema and interprets the
-simple language embedded in the schema (<TT>lrcode</TT>);</LI>
-<LI>the two modules that evaluate expressions (<TT>lrcalc</TT> and
-<TT>lreval</TT>).</LI>
-</OL></P>
-
-<P>It's probably no coincidence that all these modules do some kind of
-parsing.  Libero is a code generator, so it's normal that the most complex
-modules are parsers.  As a consultant, I've written some profoundly complex C
-programs using Libero.  In at least one case I still don't see any other way
-that I could have done the project.</P>
-
-<P>When you write a C program using Libero, you tend to use a lot of
-source-local variables.  This is disturbing to some programmers, who reckon
-that a program must consist of lots of internested modules that hide data
-from each other.  Sure, this is one way of managing complexity.  Still,
-modules in a Liberated program aren't nested; they all sit at the same level
-below the dialog.  They all share (mostly) a common set of data objects.  In
-real programs this seems to work nicely, so if you have problems with it,
-just close your eyes the first few times.</P>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang1.htm">&lt;</A>
- | <A href="lrlang3.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrlang.htm">Libero's Languages</A>
-| <A href="lrlang1.htm">The Awk Language</A>
-| <EM>The C Language</EM>
-| <A href="lrlang3.htm">The C++ Language</A>
-| <A href="lrlang4.htm">The COBOL Language</A>
-| <A href="lrlang5.htm">The GNU Borne-Again Shell Language</A>
-| <A href="lrlang6.htm">The Java Language</A>
-| <A href="lrlang7.htm">The Microsoft Setup Basic Language</A>
-| <A href="lrlang8.htm">The MS Visual Basic Language</A>
-| <A href="lrlang9.htm">The Perl Language</A>
-| <A href="lrlang10.htm">The Rexx Language</A>
-| <A href="lrlang11.htm">The UNIX C Shell Language</A>
-| <A href="lrlang12.htm">The UNIX Bourne Shell Language</A>
-| <A href="lrlang13.htm">The UNIX Korn Shell Language</A>
-| <A href="lrlang14.htm">The 80x86 Assembler Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+}</code></pre>
+<p><a href="doc/calcul.c">A fuller example.</a></p>
+<h4 id="notes">Notes</h4>
+<p>I've used Libero to help me write C programs for a few years. It would be false to say I used Libero all the time; this is simply not the case. For example, I wrote Libero in C: there are 12 separate source files, and four of these have dialogs. I used a dialog whenever I had a single function that got rather complex. In Libero, this happens to be in:</p>
+<ol type="1">
+<li>the module that parses and loads a dialog (<code>lrload</code>);</li>
+<li>the code generator module, which scans the schema and interprets the simple language embedded in the schema (<code>lrcode</code>);</li>
+<li>the two modules that evaluate expressions (<code>lrcalc</code> and <code>lreval</code>).</li>
+</ol>
+<p>It's probably no coincidence that all these modules do some kind of parsing. Libero is a code generator, so it's normal that the most complex modules are parsers. As a consultant, I've written some profoundly complex C programs using Libero. In at least one case I still don't see any other way that I could have done the project.</p>
+<p>When you write a C program using Libero, you tend to use a lot of source-local variables. This is disturbing to some programmers, who reckon that a program must consist of lots of internested modules that hide data from each other. Sure, this is one way of managing complexity. Still, modules in a Liberated program aren't nested; they all sit at the same level below the dialog. They all share (mostly) a common set of data objects. In real programs this seems to work nicely, so if you have problems with it, just close your eyes the first few times.</p>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrlang1.htm"><span>Previous</span> The Awk Language</a><a rel="next" href="lrlang3.htm"><span>Next</span> The C++ Language</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

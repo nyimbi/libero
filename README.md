@@ -215,6 +215,19 @@ and checked across the C, Python and Go generators with
 programs, a Go circuit-breaker proxy and a Python OAuth device-flow client,
 each tested against a real server and an independent implementation.
 
+## The website
+
+`website/` is the Libero site. Its pages are Markdown in `website/src`, and
+`python3 tools/mksite.py` builds them (with the plain-text newsletters in
+`website/doc`) into semantic, responsive HTML5 with one stylesheet, a dark
+mode and a skip link. Page names are the ones the 1997 site used, so old links
+still work. The original hand-written pages are kept in `website/legacy`, and
+every newsletter is still available as its original `.txt` next to its HTML
+page. The text is the archived 1996 to 1999 iMatix documentation as it was
+written, so it describes old versions of Libero. `tests/site_check.py` checks
+that every old page still exists, that every link, anchor and image resolves,
+and that the committed output matches the sources. The build needs pandoc 3.
+
 ## Editor support
 
 `editors/tree-sitter-libero` is a Tree-sitter grammar for `.l` dialogs, with

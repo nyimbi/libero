@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMatix Newsletter, July 1996 - Libero</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.htm"><img src="../lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="../index.htm">Home</a><a href="../index1.htm">Download</a><a href="../lrdoc.htm">Documentation</a><a href="../news.htm" aria-current="page">Newsletters</a><a href="../index3.htm">Changes</a></nav>
+</header>
+<div class="wrap">
+<main id="main">
+<h1>iMatix Newsletter, July 1996</h1>
+<p class="meta">Volume I, issue 7 &middot; <a href="news9607.txt">plain text original</a></p>
+<details class="orig"><summary>Original header</summary><pre>From: Pieter Hintjens &lt;pahint@eunet.be&gt;
+Subject: Liberetto Vol I/7
+
+     .
+    /|\    ------------------------------------------------------------------
+  /  |  \    -L- -I- -B- -E- -R- -E- -T- -T- -O-               SEPTEMBER 1996
+ - ( . ) -
+  \  |  /    The Libero Newsletter                           Volume 1 Issue 7
+    \|/    ------------------------------------------------------------------
+     &#x27;                          Copyright (c) 1996 iMatix - distribute freely
+                                         Back issues at http://www.imatix.com
+                                              Comments to: editors@imatix.com
+
+    Finite State Machines - News and Views - Reader&#x27;s Letters - Tips &amp; Hints
+    Some humour - Well that&#x27;s a point of view - If in doubt press Delete now.</pre></details>
+<h2>Editorial</h2>
+<p>I was in Burkina Faso again this month, to catch up on the latest vogue in tropical diseases.  Well, that&#x27;s another story.  The thing about Burkina Faso, being one of the poorest countries around, is that human labour costs next to nothing.  A tailor will spend a day sewing a shirt from cloth for perhaps two dollars in added value.</p>
+<p>How much is your time worth?  Probably a bit more.</p>
+<p>If you are, like me, a programmer, then you&#x27;ll be acutely aware of the cost and passage of time.  We work like children playing on the beach, with the wind and waves constantly washing our efforts away.  There are few other creative professions where one&#x27;s work is so quickly outdated and incompatible, outside the fashion industry.  Even there they manage to recycle ideas every twenty years or so.</p>
+<p>The forces that move our business don&#x27;t help a lot.  Let&#x27;s see...  We are supposed to throw away C++ and work in Java.  Or perhaps in Visual Basic, VBScript, or JavaScript...  Gee, thanks!  Every year or two, a new fashion statement will issue from Redmond and we can throw away the barely-familiar &#x27;old&#x27; tools and start learning new ones.  Like so many thin summer clothes, we pay for expensive client-server applications using the latest visual vogue, then find that the stuff won&#x27;t run on the next version of Windows, or is impossible to maintain, or just too clumsy to really work.  The core of many businesses still consists of old COBOL code, running since the 70&#x27;s.  This old code brings its own problems, as the next few years will demonstrate forcefully.</p>
+<p>I will make my point.  It is this: enough disposable software already!</p>
+<p>As a programmer, I resent writing software that has a limited shelf- life.  As a business man, I cannot justify the investment in time and money.  If software cannot last twenty years, fifty years, or more, then we are doing something fundamentally wrong.  It seems obvious that the core software used by any business must be stable and robust for decades.  This is a fundamental need of most of our clients, yet too often it gets lost in the fashion chase.</p>
+<p>Software gets discarded for two main reasons: it does not run on the current crop of machines, or it no longer does something useful.  For the programmer, the first issue is portability.  The second issue is maintainability.  Write portable code.  Write it well.  Ignore fashion. Your work will last for longer.  The products we make at iMatix, here in downtown Antwerp, are meant to last for at least 25 years, and 100 if possible.</p>
+<p>I pointed out in Liberetto I/2 that the Internet will bring a flood of skilled, valuable minds into the world market for services.  Like the Burkinabe tailor, many will be willing to work for relatively trivial sums.  If we (the rich West) cannot improve the quality and lifespan of our software, we programmers will be out of business within ten years.</p>
+<p>Pieter Hintjens<br>
+Antwerpen<br>
+1 September 1996</p>
+<h2>Contents</h2>
+<p>Interview With The Revamper</p>
+<p>The gnomes have been busy again, putting the final touches to the newly revamped iMatix multithreading kernel, SMT version 2.0.  We speak to the chief revamper, Pieter, about the project.</p>
+<p>SMT 2.0 - A Technical Brief</p>
+<p>Also known as &quot;The Idiot&#x27;s Guide To Internet Programming And Multithreading The Way Grandma Used To Do It&quot;.  If you thought you understood what was going on, this will soon change your mind.</p>
+<p>Summer Competition Results</p>
+<p>&quot;Loads of baloney!&quot;, says Big Al, who judged the competition entries.  Did you win a t-shirt?  Did anyone?  Did anyone even bother to enter the competition?  What happened to all the wine? And is this a blatant attack on the world&#x27;s beer drinkers?  Read on for the full details!</p>
+<h2>Letters</h2>
+<p>Libero...  The very name evokes far-away destinations, tropical air bringing the fragrance of jacaranda through the open window, distant music and voices, and in some countries, garbage collection devices worn by immature humans.</p>
+<p>Bring on the dancing coke machines!</p>
+<pre>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</pre>
+<p>&gt;From: jmf@sema-grenoble.fr<br>
+&gt;Date: Wed, 14 Aug 1996 13:22:47 MET_DST<br>
+&gt;To: info@imatix.com<br>
+&gt;Subject: SMT 2.0<br>
+&gt;I work now on a rather huge state-machine in real-time environment to<br>
+&gt;develop a supervisor in a distributed environment.<br>
+&gt;I feel very interested in your introduction of what is SMT 2.0.<br>
+&gt;Do you already have an idea about when more information will be<br>
+&gt;available (documentation and/or kernel)?<br>
+&gt;Best regards<br>
+&gt;Jean-Marc FOURNERON</p>
+<p>The technical brief below should answer some of your initial questions. We will be announcing SMT 2.0 on various newsgroups in September.  The package will be on our website as soon as possible, perhaps even earlier.</p>
+<pre>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</pre>
+<p>&gt;From: Susan Thibodeau &lt;smct@frontiernet.net&gt;<br>
+&gt;To: ph@imatix.com<br>
+&gt;Subject: Libero<br>
+&gt;Mr. Hintjens:<br>
+&gt;I read with great interest your article in the Jul/Aug issue of<br>
+&gt;_Dr._Dobb&#x27;s_Sourcebook_ (&quot;The Libero Environment&quot;). In an effort to try<br>
+&gt;Libero, I downloaded the Windows version from imatix.com, but it seems<br>
+&gt;that I am missing at least two (perhaps several) VBX files that are<br>
+&gt;required to allow Libero to load.<br>
+&gt;I would be most appreciative if you could email me the names and URLs of<br>
+&gt;all VBXes that Libero uses.  I finally found assoc.vbx, but am presently<br>
+&gt;stuck in finding dpush.vbx ... and I&#x27;m not sure what comes next.<br>
+&gt;Thank you.  I look forward to an exciting adventure experimenting with<br>
+&gt;your development environment.<br>
+&gt;Regards,<br>
+&gt;Susan Thibodeau</p>
+<p>Hmm.  Maybe we were too clever for our own good.  A few people got hit by the &#x27;missing .VBX&#x27; syndrome.  RTWP (read the web pages), or SUAM (send us a mail).</p>
+<pre>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</pre>
+<p>&gt;From: &quot;Patrick Petrossians&quot; &lt;petross@ibm.net&gt; &gt;To: &quot;Pieter Hintjens&quot; &lt;editors@imatix.com&gt; &gt;Date: Sun, 11 Aug 96 12:54:27 &gt;Subject: Liberetto 1/5 &gt;Hi Pieter, &gt;Let&#x27;s have a moment of silence for all those young students who &gt;collected all those little pennies and instead of putting them in a &gt;modern Coke machine (cocus machinus sentiens sentiens) spent them in &gt;the august issue of Dr. Dobb&#x27;s. Imagine them browsing the journal in &gt;search of your signature. Imagine their disappointment in not &gt;finding anything about Libero. Imagine them loosing all their faith &gt;and entering a long term depression. Imagine them spending the rest &gt;of their pennies in Prozac. Just because you forget to precise that &gt;your article is not in the regular Dr. Dobb&#x27;s but in the July/August &gt;issue of the &quot;Dr. Dobb&#x27;s Sourcebook&quot;. &gt;Of course, you may be forgiven if you put me in your mailing list... &gt;By the way have you been thinking of: &gt;- Libero for APL:  For years I have been trying to write a &quot;useful&quot; &gt;program in this language, something doing anything else than &gt;multiplying two matrices. Maybe with Libero for APL? &gt;- Libero for XLISP: For years I have benn trying to write a &quot;useful&quot; &gt;program in this language, something doing anything else than &gt;transforming (apple orange peach) to (orange peach)... &gt;- Libero for Clipper: Nobody will use it. People who program in &gt;Clipper won&#x27;t understand anything about FSM. &gt;- Libero for Lotus Macro Language: Dr. Dobb&#x27;s says that it&#x27;s the most &gt;used programming language. &gt;- Libero for Qedit Macro Language: This one is just for me. &gt;-- &gt;Patrick.</p>
+<p>The answer is yes, terrible, isn&#x27;t it; yes, okay; yes, unlikely; no; probably; nah; Great Idea!  The neat thing about Libero is that if you want to badly enough, you can just sit down and write your own schema! Sounds tough, but is actually pretty difficult.</p>
+<pre>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</pre>
+<p>&gt;From: &quot;Stefaan A. Eeckels&quot; &lt;Stefaan.Eeckels@ecc.lu&gt;<br>
+&gt;Date: Sun, 11 Aug 1996 00:20:02 +0200<br>
+&gt;To: info@imatix.com<br>
+&gt;Subject: Libero for Windows<br>
+&gt;Hi info (Pieter),<br>
+&gt;I read your (Pieter Hintjens) article on Libero in Dr Dobb&#x27;s<br>
+&gt;Sourcebook, and was sufficiently interested to visit your Web site.<br>
+&gt;Just wanted to tell you that your Windows distribution<br>
+&gt;lrmswin.zip seems to lack the file ASSOC.VBX (at least that&#x27;s what<br>
+&gt;my Windows box tells me when I double click on lrwin.exe)<br>
+&gt;Your manual is well written and funny - I liked the bit about<br>
+&gt;the coke machine (did you know its Latin name is &quot;Distributosaurus<br>
+&gt;Unhealthius&quot; ;-).<br>
+&gt;Give me a week and I&#x27;ll tell you whether the &#x27;penny dropped&#x27;.<br>
+&gt;-- Stefaan<br>
+&gt;Felson&#x27;s Law:<br>
+&gt;To steal from one person is plagiarism; to steal from many is research</p>
+<p>Felson obviously never got arrested for shoplifting.  Nor, we hasten to add, did we.  &#x27;Yo, officer, I was doing research!&#x27;  I would phrase this so: to steal from a few is theft; to steal from many is politics.</p>
+<h2>Interview</h2>
+<p>Liberetto: Pieter, hello.  How the devil are you?<br>
+Pieter: Fine, thanks.  Having a great time.</p>
+<p>L.: Can you tell us a little about this SMT project?  What&#x27;s the point? P.: The main point was to let us (and our Libero users) write better Internet programs.  Libero is very good for that kind of work.  With SMT, we solve some of the main technical problems that remain.</p>
+<p>L.: What are those? P.: Handling lots of users at once, mainly.  We don&#x27;t think much of a technical solution that falls apart under heavy use.  Today&#x27;s ftp servers and web servers can handle a few dozen or a hundred users, but not more.  We want to be able to handle thousands.  The other problem with today&#x27;s state-of-the-art is that if you bite the bullet and write a really fast Internet server, you have to use non-portable techniques. Those are expensive to learn, and restrict your market.  Then, your work is quickly outdated as the market moves to new systems.</p>
+<p>L.: How do you solve that problem?<br>
+P.: We write totally portable software.</p>
+<p>L.: I read somewhere that that wasn&#x27;t possible; you just got the worst of all worlds... P.: Well, you won&#x27;t see a portable version of Duke Nuke&#x27;m, but an Internet server does not use hires graphics or sound.  Just package the functions you need, make them work on each system, and voila!</p>
+<p>L.: It&#x27;s not really that simple, is it? P.: Sure it is.  Just takes quite a lot of work.  But we&#x27;ve made the library - the SFL - run on all our target systems so far.  When that runs, the rest is portable.</p>
+<p>L.: Not everyone wants to write a new ftp server.  Can people use SMT for something else? P.: The first version was really specific for Internet programming. This new version is a total rewrite, and much more general.  We made it a general framework for writing cooperative applications.</p>
+<p>L.: Can you explain that term? P.: A cooperative application consists of lots of pieces that all talk to each other, and run in parallel.  One example is the software that controls a telephone switchboard.  These applications get very complex, and the combination of Libero plus SMT should make such work a lot easier, and so cheaper.</p>
+<p>L.: &#x27;Should&#x27;...?<br>
+P.: Our Internet servers are just specific cases of cooperative<br>
+applications.  We haven&#x27;t written any telephone switchboard software<br>
+yet, so there are still a few things to demonstrate.</p>
+<p>L.: When will the new SMT be available? P.: Sometime in September.  We&#x27;re finishing the packaging, user guide, funny dancing coke-machine icons, and so on.</p>
+<p>L.: And what&#x27;s next? P.: We&#x27;re working in a couple of directions.  Our long-term goal is to make a solid Internet application toolkit.  SMT is one step on the way. Another step is a replacement for the CGI (common gateway interface) hack that people use today to write Internet applications.  CGI breaks rule number one, efficiency under heavy use.  Finally, we&#x27;re designing a distributed control layer.  The first real application will be a distributed version of our Cosmos web server.  You will be able to build an intranet server by adding any number of systems - UNIX, NT, Macs, OS/2, in a sort of ad-hoc cluster.  That should be fun.</p>
+<p>L.: Sounds like you have a few white nights ahead. P.: Well, we&#x27;re not in a hurry.  We work slowly, and carefully.</p>
+<p>L.: Cheers, and thanks for your time.<br>
+P.: And &#x27;cheers&#x27; to you too.  Now, where&#x27;s that beer you promised me?</p>
+<h2>Technical Brief</h2>
+<p>Technical Brief - The iMatix Simple Multithreading Kernel</p>
+<p>Summary</p>
+<p>This paper describes the SMT kernel, a system for writing fast, portable, multithreaded C applications.  We explain the objectives of the SMT kernel, its implementation, and its availability.  We also describe a sample application, the iMatix COSMOS web server.  The SMT kernel is free software, supplied according to a liberal license policy.</p>
+<p>Objectives</p>
+<p>The SMT kernel was designed as a toolkit for fast, portable Internet servers, and other industrial-scale event-driven applications.</p>
+<p>The main objective was to provide the benefits of native multithreading systems without the extra cost in complexity that native multithreading systems usually bring.  An additional objective was to permit these multiple threads of execution to exchange and process messages in an asynchronous manner.  This permits the construction of large applications consisting of multiple finite-state machine components.</p>
+<p>Implementation</p>
+<p>The SMT kernel is written in, and for, portable ANSI C in order to cover the widest possible range of platforms.  It uses two additional iMatix technologies: the Standard Function Library (SFL) and the Libero tool.  The SFL provides a basis for rich, portable C applications.  The Libero tool provides a method for building programs using a finite-state machine (FSM) model.  A future version of the SMT kernel may support C++ directly.  The SMT design is easily and fully implementable in other languages.</p>
+<p>The fundamental entity in an SMT application is a &#x27;thread&#x27;.  A thread exists as an instance of a finite-state machine.  Each thread has its own current state, and carries a block of context to hold its private variables.</p>
+<p>Threads can send events to other threads.  Events can be requests for some service, replies, acknowledgments, error feedbacks, etc.  Each thread has a queue containing zero or more events waiting to be processed.  The SMT kernel delivers events to waiting threads, schedules threads for execution, and executes each thread until it once again requires an input event.  When a thread waits for an event, and its event queue is empty, the thread becomes &#x27;passive&#x27; until an new event arrives for it.  At any time, the set of valid events for a thread are determined by the thread&#x27;s current state.  The programmer can choose to handle some or all possible events in any state.</p>
+<p>The SMT kernel switches rapidly between the various active threads.  Since most threads depend on external activity (e.g. input on an Internet socket) a large number of threads can run in parallel with no performance slow-down.</p>
+<p>The Libero tool provides an state-machine programming model that works perfectly with this event-driven approach.  Thus the logic of each thread is described formally as a Libero &#x27;dialog&#x27;, which in turn is passed to the Libero code generator.  Like all Libero programs, SMT programs are largely self-documenting, and easy to understand or modify.</p>
+<p>We call an SMT program an &#x27;agent&#x27;.  An agent runs one or several threads, each executing an independent instance of the same state machine.  Each agent provides specific services, accessed through a well-defined set of request and reply events.  Agents are a convenient way to build reusable components.  The SMT kernel provides a set of standard agents, from a simple logging agent that writes entries to a log file, to complete HTTP agents that form the basis for a Web server. Indeed, the architecture of a typical SMT application like the COSMOS web server consists basically of a set of intercooperating agent programs.  This internal object- oriented approach is a strong support for writing robust and reusable code.</p>
+<p>Apart from the various standard agents, The SMT kernel consists of two main pieces: a set of functions that we call the &#x27;SMT kernel API&#x27;, and a specialised Libero &#x27;schema&#x27;.  This schema provides the skeleton for SMT programs.</p>
+<p>The SMT kernel schedules and executes threads according to the events that they exchange.  While most programs in an SMT application are written as agents, non-agent programs can also access the SMT kernel API, to start threads, send and receive events and so on.</p>
+<p>All file access is done asynchronously, using non-blocking i/o calls.  Thus, a thread can write data to a log file or read data from a file to transmit, without slowing the application.</p>
+<p>Availability</p>
+<p>A beta release of the SMT kernel, version 2.0, is planned for September 1996.  The SMT kernel will be available from the iMatix website on http://www.imatix.com.  Documentation (in HTML format) and sources will be included as usual.</p>
+<p>The SMT kernel has been tested on these systems: MS-DOS, Windows 95, Windows NT, Linux, AIX, OSF/1, HP/UX, Sun OS.</p>
+<p>The SMT kernel is free software, supplied according to a liberal license policy.  There are no restrictions to its use in private or commercial projects except the requirement for a statement of copyright.</p>
+<p>The COSMOS Web Server</p>
+<p>The main example application is the iMatix COSMOS web server. This server provides basic HTTP and FTP access, and is excellent as an intranet server due to its high performance and portability.  Ready-to-use executables for various platforms will be supplied separately at a later date.</p>
+<p>The COSMOS web server consists of standard agents already supplied with the SMT kernel.  This highlights the fact that it is simple to add HTTP or FTP capability to your applications by simple inclusion of the appropriate agent in your main() function.</p>
+<p>Conclusions</p>
+<p>The SMT 2.0 kernel provides a level of performance that is as good as native multithreading systems.  An SMT-based application will - with many clients - run faster and with less memory than a standard UNIX application that uses the fork() function to manage new connections.</p>
+<p>The COSMOS web server is as fast as, or faster, than current servers available on UNIX and Windows platforms. (This statement results from initial tests, and must still be verified formally.)</p>
+<p>The Libero tool is a solid, proven approach for event-driven programming.  The combination of Libero and SMT 2.0 result in robust and efficient applications that are cheap to maintain.</p>
+<p>An SMT application can be 100% portable to UNIX, Windows 95, Windows NT, Digital VMS, and other systems, with no loss of functionality.  The core requirements for portability to a new system are an ANSI C compiler and an implementation of the iMatix Standard Function Library.</p><nav class="prevnext" aria-label="Issue"><a rel="prev" href="news9606.html"><span>Previous</span> iMatix Newsletter, June 1996</a><a rel="next" href="news9608.html"><span>Next</span> iMatix Newsletter, August 1996</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+</footer>
+</body>
+</html>

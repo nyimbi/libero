@@ -1,120 +1,108 @@
-<HTML><HEAD><!--Revised: 15 Apr 1996, 18:33 12 Apr 1996 By: Pieter Hintjens-->
-<TITLE>Syntax Of Logical Conditions</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech3.htm">&lt;</A>
- | <A href="lrtech5.htm">&gt;</A> | <A href="lrtech13.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<H2><A NAME="TOC7">Syntax Of Logical Conditions</A></H2>
-
-<P>The <TT>:if</TT> and <TT>:do while</TT> commands output some code
-depending on a logical-condition.  Some examples:
-
-<PRE>
-:if $debug
-:  echo "version is $version"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syntax Of Logical Conditions - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Technical reference"><h2>Technical reference</h2><ol><li><a href="lrtech.htm">Libero Technical Reference</a></li><li><a href="lrtech1.htm">Read-Only Variables</a></li><li><a href="lrtech2.htm">Schema Commands</a></li><li><a href="lrtech3.htm">Syntax Of Expressions</a></li><li><a href="lrtech4.htm" aria-current="page">Syntax Of Logical Conditions</a></li><li><a href="lrtech5.htm">Control Variables</a></li><li><a href="lrtech6.htm">Standard :do Conditions</a></li><li><a href="lrtech7.htm">Extra Variables In A :do Loop</a></li><li><a href="lrtech8.htm">General Rules for Code Generation</a></li><li><a href="lrtech9.htm">Generating Module Stubs</a></li><li><a href="lrtech10.htm">Generating COBOL Code</a></li><li><a href="lrtech11.htm">The State Machine Algorithm</a></li><li><a href="lrtech12.htm">Compiled-In Limitations</a></li><li><a href="lrtech13.htm">Quick Reference - Libero Schema Language</a></li></ol></nav></aside>
+<main id="main">
+<h1 id="syntax-of-logical-conditions"><span id="TOC7">Syntax Of Logical Conditions</span></h1>
+<p>The <code>:if</code> and <code>:do while</code> commands output some code depending on a logical-condition. Some examples:</p>
+<pre><code>:if $debug
+:  echo &quot;version is $version&quot;
 :endif
 :do while $counter &gt; 0
    ...
-:enddo
-</PRE>
+:enddo</code></pre>
+<p>A logical condition has two possible forms:</p>
+<pre><code>:if [not] [test] expr1 [logical_operator expr2]
+:while [not] [test] expr1 [logical_operator expr2]
 
-<P>A logical condition has two possible forms:
-
-<PRE>
-:if [not] [test] <I>expr1</I> [<I>logical_operator</I> <I>expr2</I>]
-:while [not] [test] <I>expr1</I> [<I>logical_operator</I> <I>expr2</I>]
-
-:if [not] [<I>standard_test</I>]
-:while [not] [<I>standard_test</I>]
-</PRE>
-
-<H3><A NAME="TOC8">Logical Operators</A></H3>
-
-<P>You can make a condition by comparing two expressions.  The 'test' keyword
-is optional and I normally don't use it.  The expressions can be numeric or
-string; if either is a string, Libero treats both as strings.  The logical
-operator can be one of:
-
-<P>These are the logical operators:
-<UL>
-<LI><TT>=</TT> - <I>expr1</I> is equal to <I>expr2</I>. <TT>==</TT> is also
-okay.
-
-<LI><TT>&lt;&gt;</TT> - <I>expr1</I> is not equal to <I>expr2</I>.
-<TT>!=</TT> is also okay.
-
-<LI><TT>&lt;</TT> - <I>expr1</I> is less than <I>expr2</I>.
-
-<LI><TT>&lt;=</TT> - <I>expr1</I> is less than or equal to <I>expr2</I>.
-
-<LI><TT>&gt;</TT> - <I>expr1</I> is greater than <I>expr2</I>.
-
-<LI><TT>&gt;=</TT> - <I>expr1</I> is greater than or equal to
-<I>expr2</I>.
-</UL>
-
-<H3><A NAME="TOC9">Standard Tests</A></H3>
-
-<P>Libero provides these standard tests:
-<DL>
-<DT>exist <I>filename</I></DT>
-<DD><I>filename</I> exists in the current directory.</DD>
-<DT>animate</DT>
-<DD>The dialog uses the -animation option.</DD>
-<DT>check</DT>
-<DD>The dialog uses the -check option.</DD>
-<DT>caps</DT>
-<DD>The dialog uses the -style=caps option.</DD>
-<DT>cobol</DT>
-<DD>The dialog uses the -style=cobol option.</DD>
-<DT>headline</DT>
-<DD>The dialog uses the -style=headline option.</DD>
-<DT>normal</DT>
-<DD>The dialog uses the -style=normal option.</DD>
-<DT>plain</DT>
-<DD>The dialog uses the -style=plain option.</DD>
-<DT>title</DT>
-<DD>The dialog uses the -style=title option.</DD>
-<DT>defaults</DT>
-<DD>The dialog defines a Defaults state.</DD>
-<DT>state <I>name</I></DT>
-<DD><I>name</I> is a state in the dialog.</DD>
-<DT>event <I>name</I></DT>
-<DD><I>name</I> is an event in the dialog.</DD>
-<DT>module <I>name</I></DT>
-<DD><I>name</I> is a module in the dialog.</DD>
-</DL>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech3.htm">&lt;</A>
- | <A href="lrtech5.htm">&gt;</A> | <A href="lrtech13.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrtech.htm">Libero Technical Reference</A>
-| <A href="lrtech1.htm">Read-Only Variables</A>
-| <A href="lrtech2.htm">Schema Commands</A>
-| <A href="lrtech3.htm">Syntax Of Expressions</A>
-| <EM>Syntax Of Logical Conditions</EM>
-| <A href="lrtech5.htm">Control Variables</A>
-| <A href="lrtech6.htm">Standard :do Conditions</A>
-| <A href="lrtech7.htm">Extra Variables In A :do Loop</A>
-| <A href="lrtech8.htm">General Rules for Code Generation</A>
-| <A href="lrtech9.htm">Generating Module Stubs</A>
-| <A href="lrtech10.htm">Generating COBOL Code</A>
-| <A href="lrtech11.htm">The State Machine Algorithm</A>
-| <A href="lrtech12.htm">Compiled-In Limitations</A>
-| <A href="lrtech13.htm">Quick Reference - Libero Schema Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+:if [not] [standard_test]
+:while [not] [standard_test]</code></pre>
+<h3 id="logical-operators"><span id="TOC8">Logical Operators</span></h3>
+<p>You can make a condition by comparing two expressions. The 'test' keyword is optional and I normally don't use it. The expressions can be numeric or string; if either is a string, Libero treats both as strings. The logical operator can be one of:</p>
+<p>These are the logical operators:</p>
+<ul>
+<li><code>=</code> - <em>expr1</em> is equal to <em>expr2</em>. <code>==</code> is also okay.</li>
+<li><code>&lt;&gt;</code> - <em>expr1</em> is not equal to <em>expr2</em>. <code>!=</code> is also okay.</li>
+<li><code>&lt;</code> - <em>expr1</em> is less than <em>expr2</em>.</li>
+<li><code>&lt;=</code> - <em>expr1</em> is less than or equal to <em>expr2</em>.</li>
+<li><code>&gt;</code> - <em>expr1</em> is greater than <em>expr2</em>.</li>
+<li><code>&gt;=</code> - <em>expr1</em> is greater than or equal to <em>expr2</em>.</li>
+</ul>
+<h3 id="standard-tests"><span id="TOC9">Standard Tests</span></h3>
+<p>Libero provides these standard tests:</p>
+<dl>
+<dt>exist <em>filename</em></dt>
+<dd>
+<em>filename</em> exists in the current directory.
+</dd>
+<dt>animate</dt>
+<dd>
+The dialog uses the -animation option.
+</dd>
+<dt>check</dt>
+<dd>
+The dialog uses the -check option.
+</dd>
+<dt>caps</dt>
+<dd>
+The dialog uses the -style=caps option.
+</dd>
+<dt>cobol</dt>
+<dd>
+The dialog uses the -style=cobol option.
+</dd>
+<dt>headline</dt>
+<dd>
+The dialog uses the -style=headline option.
+</dd>
+<dt>normal</dt>
+<dd>
+The dialog uses the -style=normal option.
+</dd>
+<dt>plain</dt>
+<dd>
+The dialog uses the -style=plain option.
+</dd>
+<dt>title</dt>
+<dd>
+The dialog uses the -style=title option.
+</dd>
+<dt>defaults</dt>
+<dd>
+The dialog defines a Defaults state.
+</dd>
+<dt>state <em>name</em></dt>
+<dd>
+<em>name</em> is a state in the dialog.
+</dd>
+<dt>event <em>name</em></dt>
+<dd>
+<em>name</em> is an event in the dialog.
+</dd>
+<dt>module <em>name</em></dt>
+<dd>
+<em>name</em> is a module in the dialog.
+</dd>
+</dl>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrtech3.htm"><span>Previous</span> Syntax Of Expressions</a><a rel="next" href="lrtech5.htm"><span>Next</span> Control Variables</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 15 Apr 1996, 18:33 12 Apr 1996.</p>
+</footer>
+</body>
+</html>

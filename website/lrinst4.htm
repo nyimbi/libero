@@ -1,58 +1,37 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>Installing the MS-DOS Kit</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrinst.htm">&lt;&lt;</A> | <A href="lrinst3.htm">&lt;</A>
- | <A href="lrinst5.htm">&gt;</A> | <A href="lrinst9.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<H2><A NAME="TOC8">Installing the MS-DOS Kit</A></H2>
-
-<P>Download <A href="/pub/libero/bin/lrmsdos.zip">Libero for MS-DOS</A>.  This was compiled using
-Borland Turbo-C.
-
-<P>Create a new directory and extract <TT>lrmsdos.zip</TT> there.  This
-creates the set of files that you need to run Libero under MS-DOS.  You must
-either add this new directory to your path, or copy certain Libero files into
-a directory (like <TT>C:\UTILS</TT>) which is already on your path:
-<UL>
-<LI><TT>LR.EXE</TT> - the executable Libero program
-<LI><TT>LRMESG.TXT</TT> - the message file
-<LI><TT>LRSCHEMA.*</TT> - the code-generation schemas
-<LI><TT>LR.INI</TT> - default initialisation file
-</UL>
-
-<P>The<TT> LR.EXE</TT> file is not too large, and runs in a modest amount of
-memory. If you are writing really enormous dialogs, you may want to rebuild
-<TT>LR.EXE</TT> from the source kit using a DOS extender.  I haven't tried
-this, and I have not heard of anyone running out of memory with Libero under
-MS-DOS.  The 32-bit <A href="lrinst6.htm#lros2">OS/2 version</A> should run under MS-DOS.  You may
-also want to try the 32-bit MS-DOS version if you run Windows NT or 95.
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrinst.htm">&lt;&lt;</A> | <A href="lrinst3.htm">&lt;</A>
- | <A href="lrinst5.htm">&gt;</A> | <A href="lrinst9.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrinst.htm">Installing Libero</A>
-| <A href="lrinst1.htm">What You Will Need</A>
-| <A href="lrinst2.htm">Installing Libero for UNIX</A>
-| <A href="lrinst3.htm">Installing the MS Windows Kit</A>
-| <EM>Installing the MS-DOS Kit</EM>
-| <A href="lrinst5.htm">Installing the 32-bit MS-DOS Kit</A>
-| <A href="lrinst6.htm">Installing the OS/2 Kit</A>
-| <A href="lrinst7.htm">Installing the VAX/VMS Kit</A>
-| <A href="lrinst8.htm">Installing the Examples</A>
-| <A href="lrinst9.htm">Configuring and Testing Libero</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing the MS-DOS Kit - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Installation"><h2>Installation</h2><ol><li><a href="lrinst.htm">Installing Libero</a></li><li><a href="lrinst1.htm">What You Will Need</a></li><li><a href="lrinst2.htm">Installing Libero for UNIX</a></li><li><a href="lrinst3.htm">Installing the MS Windows Kit</a></li><li><a href="lrinst4.htm" aria-current="page">Installing the MS-DOS Kit</a></li><li><a href="lrinst5.htm">Installing the 32-bit MS-DOS Kit</a></li><li><a href="lrinst6.htm">Installing the OS/2 Kit</a></li><li><a href="lrinst7.htm">Installing the VAX/VMS Kit</a></li><li><a href="lrinst8.htm">Installing the Examples</a></li><li><a href="lrinst9.htm">Configuring and Testing Libero</a></li></ol></nav></aside>
+<main id="main">
+<h1 id="installing-the-ms-dos-kit"><span id="TOC8">Installing the MS-DOS Kit</span></h1>
+<p>Download <a href="/pub/libero/bin/lrmsdos.zip">Libero for MS-DOS</a>. This was compiled using Borland Turbo-C.</p>
+<p>Create a new directory and extract <code>lrmsdos.zip</code> there. This creates the set of files that you need to run Libero under MS-DOS. You must either add this new directory to your path, or copy certain Libero files into a directory (like <code>C:\UTILS</code>) which is already on your path:</p>
+<ul>
+<li><code>LR.EXE</code> - the executable Libero program</li>
+<li><code>LRMESG.TXT</code> - the message file</li>
+<li><code>LRSCHEMA.*</code> - the code-generation schemas</li>
+<li><code>LR.INI</code> - default initialisation file</li>
+</ul>
+<p>The<code>LR.EXE</code> file is not too large, and runs in a modest amount of memory. If you are writing really enormous dialogs, you may want to rebuild <code>LR.EXE</code> from the source kit using a DOS extender. I haven't tried this, and I have not heard of anyone running out of memory with Libero under MS-DOS. The 32-bit <a href="lrinst6.htm#lros2">OS/2 version</a> should run under MS-DOS. You may also want to try the 32-bit MS-DOS version if you run Windows NT or 95.</p>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrinst3.htm"><span>Previous</span> Installing the MS Windows Kit</a><a rel="next" href="lrinst5.htm"><span>Next</span> Installing the 32-bit MS-DOS Kit</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

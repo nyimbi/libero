@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMatix Newsletter, January 1997 - Libero</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.htm"><img src="../lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="../index.htm">Home</a><a href="../index1.htm">Download</a><a href="../lrdoc.htm">Documentation</a><a href="../news.htm" aria-current="page">Newsletters</a><a href="../index3.htm">Changes</a></nav>
+</header>
+<div class="wrap">
+<main id="main">
+<h1>iMatix Newsletter, January 1997</h1>
+<p class="meta">Volume II, issue 1 &middot; <a href="news9701.txt">plain text original</a></p>
+<details class="orig"><summary>Original header</summary><pre>From: Pieter Hintjens &lt;pahint@eunet.be&gt;
+Subject: Liberetto Vol II/1
+
+     =
+--- === ---------------------------------------------------------------------
+  =======    -L- -I- -B- -E- -R- -E- -T- -T- -O-                 JANUARY 1997
+ =========
+  =======    The iMatix Newsletter                          Volume II Issue 1
+--- === ---------------------------------------------------------------------
+     =                          Copyright (c) 1997 iMatix - distribute freely
+                                         Back issues at http://www.imatix.com
+                                              Comments to: editors@imatix.com
+
+    Finite State Machines - Programming - News and Views - Feedback - Reports</pre></details>
+<h2>Happy New Year</h2>
+<p>Welcome to 1997!  If you can read that in one shot, you didn&#x27;t have enough to drink on Tuesday evening.  A CNN talking head once described Russia as a land where &#x27;traditions go back a long way&#x27;.  One of our Great Western Traditions is to start the New Year by listing all the promises we intend to break during the year.  For instance, my main New Year resolution is to give up smoking, alcohol, fast women, fast cars, and fast computers.  I&#x27;ll drink to that, honey, do me a cigar and let&#x27;s go for a drive in the new Cyrix 250+!</p>
+<p>Liberetto survived its first year with only minor bomb damage, no lawsuits, and no editor to speak of.  iMatix has grown up, though, and we do a lot more than finite-state machines these days.  Finite state machines are good for you, like brown bread or a hard bed.  Yet, variety is also pleasant.  So, Liberetto has gone under the knife - welcome to the All New Liberetto.</p>
+<p>We hope 1997 will be as much fun for you as we reckon it will be for us!</p>
+<p>Pieter Hintjens<br>
+Antwerpen<br>
+1 January 1997</p>
+<h2>Headlines</h2>
+<p>Libero &#x27;97 Hits The Streets!  Godzilla Flees!</p>
+<p>It&#x27;s true!  Libero 2.20 is out now!  More languages, more features, it&#x27;s amazing that they can pack this much into such a small box. Even if you don&#x27;t use Libero, it&#x27;s such a great product your hard disk will be happy to hold it.  Keep your hard drive content!  More news at six!</p>
+<p>Search The iMatix Website!</p>
+<p>Looking for something?  Lost your way to the back issues of Liberetto?  Didn&#x27;t bookmark the section on superstates?  Don&#x27;t worry! Now you can let the computer do the work.  Our new full-text search will find anything on our website in a few seconds.  Just follow the link from our home page...</p>
+<p>Xitami Gets Even Better</p>
+<p>Our wonderful webserver is under 150Kb yet performs like a poodle on steroids.  Watch those teeth!  Xitami can handle thousands of connections on a 286 PC running MS-DOS 3.11!  Okay, maybe not.  But on a 486 running Windows 95, it can.  Now supports Windows 95, 3.51, 4.0, as well as most UNIXes.  Creates standard NCSA/CERN log files. Does CGI, image maps, authorization,...  And it&#x27;s free.</p>
+<p>== LIBERO &#x27;97 --...-.-.---.-.-.--.-.-.-----....-.-.-.-..--...--.-...-.-.--.</p>
+<p>This is a useful upgrade to Libero 2.12.  It looks the same, works much the same, but we made a number of small improvements and fixes.  Check it out:</p>
+<pre>*  New &#x27;Pretty Print&#x27; option, after a suggestion from Ewen McNeill.</pre>
+<pre>*  New options &#x27;-stats&#x27; (print statistics), &#x27;-nosort&#x27; (don&#x27;t sort new
+   module stubs, suggested by Jonathan Schultz), &#x27;-dpath&#x27; (search path
+   for dialogs and .ini files, suggested by Ewen McNeill).</pre>
+<pre>*  C++, Java, Rexx schemas now a standard part of Libero kit.</pre>
+<pre>*  Various minor bugs fixed.</pre>
+<pre>*  Event &#x27;$other&#x27; means &#x27;all other events in dialog&#x27;; this is great for
+   writing parsers.</pre>
+<p>Starting with this new version, we&#x27;re no longer supplying binary kits for the various UNIX platforms (Linux, SunOS, Sparc, OSF/1, etc.).  Too much work for little return.  To install Libero 2.20 on a UNIX system you will need to recompile.  This is generally quick and simple, and recommended for UNIX software in any case.</p>
+<h2>Letters</h2>
+<p>From: jstone@world.std.com (Jeff Stone)<br>
+To: ph@imatix.com<br>
+Subject: Libero Registration</p>
+<p>Pieter,</p>
+<p>I read a discussion about Finite State Machine programming in one of the usenet newsgroups (comp.programming?) in which you described Libero as part of your reply to someone&#x27;s question.  I have occasionally included a FSM in some of my projects, but I&#x27;ve always written my own, either with nested switch/case statements or with a set of transition tables and a tiny interpreter I built for that project.</p>
+<p>When I read your contribution to the net discussion, I recognized that Libero might ease my job of FSM programming the next time, so I downloaded a copy and saved it away.  Sure enough, now, six months afterward, I have a project (a portable drugs and explosives detector) in which a user can select menu items using a few buttons and a small LCD screen.  Nested switch/case programming got too complex and too ugly so I brought out Libero and learned how to use it.  My project is now a mix of procedural and FSM programming, with a Libero dialog controlling the overall operation.</p>
+<pre>&gt; Who are you
+Jeff Stone, an independent Software Consultant/Contractor near
+Boston, MA, (USA).  Most of my work is with embedded systems such as
+the drugs detector I mentioned above.  When I&#x27;m not playing with
+computers, I am usually hiking, skiing, or climbing rocks.</pre>
+<pre>&gt; E-mail
+jstone@world.std.com</pre>
+<pre>&gt; What version of Libero do you use
+v2.11</pre>
+<pre>&gt; Where did you get Libero from
+&gt;From imatix, I think.  I used the URL you gave in your Usenet posting.</pre>
+<pre>&gt; Where did you hear about Libero
+As above, your contributions to Usenet.</pre>
+<pre>&gt; Operating system and compiler
+MSDOS, MS C/C++ v8.00 (aka MSVC++ v1.0)</pre>
+<pre>&gt; Installation problems
+None</pre>
+<pre>&gt; Difficulties in using Libero
+Libero doesn&#x27;t always recognize my coding style.  It generates
+function preambles with a space where I don&#x27;t use one, eg.:
+MODULE SomeFunction (void).  If I forget and reformat SomeFunction()
+as: MODULE SomeFunction(void), Libero won&#x27;t recognize it and will
+generate a new function stub.  This confused me the first couple
+of times it happened.</pre>
+<p>When I am debugging, I can follow the procedural code alright, but knowing where I am in the dialog is more difficult.  I had to trace the interpreter code to know where to look for the current state value, and looking up its name in the source code is a little tedious.</p>
+<pre>&gt; Difficulties with the documentation
+&gt; Suggestions for the documentation
+It took quite a while for me to figure out the syntax of a libero
+dialog.  An explicit description of it would have helped.
+After I&#x27;d read it several times and still didn&#x27;t &#x27;get it&#x27; I copied the
+Comment Stripper script and translated it.  Seeing the stub functions in
+STRIPPER.C as output by the translator and comparing it to your coded
+STRIPPER.C helped me see part of what I had missed.  So perhaps including
+both versions in the documentation would help others.</pre>
+<pre>&gt; You program in which language(s)
+C and C+</pre>
+<pre>&gt; Suggestions for technical changes
+If the schema generated event-numbers and state-numbers as
+C enums, some debuggers (Turbo Debugger, at least) could report
+state- and event-values as symbols.</pre>
+<p>Since I write embedded systems I usually don&#x27;t have a printf() or any terminal to write to.  In many desktop applications, reporting a dialog error to the terminal would confuse the user anyway.  How about having the interpreter call an error function that Libero puts into the .C file along with the animation symbol tables, _LR_mname[], _LR_ename[], _LR_sname[]?  The interpreter would pass only the numeric ID&#x27;s for state, event and module.  The Libero-generated version of this function could still translate these IDs to symbols and call printf() or vprintf() but it would be easy for the programmer to modify the function to suit the environment, eg., to log to a file or to a memory array, with or without symbolic translation.  The programmer could modify the function and the tables, comment them out or whatever, without having to modify the schema.</p>
+<pre>How about defining Libero&#x27;s main function as:
+  void *my_funct (struct _LIBERO_VARIABLES *pv, void *pargs);</pre>
+<p>The programmer could pass arbitrarily complex arguments (or none at all) into and out of the libero dialog, just by casting &#x27;pargs&#x27; and the returned pointer to the appropriate pointer types: ((struct _USER *)pargs)-&gt;whatever.</p>
+<p>Similarly with pv, the programmer could provide memory for the interpreter&#x27;s variables which the interpreter would address as &#x27;pv-&gt;xyz&#x27;.  This would allow &#x27;pure procedure dialogs&#x27; that could be run by several tasks in a multi-tasking program.  If, in addition, the interpreter code in the .i file were not generated for every script, then a system might include several separately compiled Libero dialogs without the overhead of keeping many copies of the interpreter.  Even though the it is small, embedded systems often are short of memory.</p>
+<p>I know that some of these suggestions are for specialized situations, but the features can be included in the .C file inside of some general purpose &#x27;wrapper&#x27; functions, so that programmers who don&#x27;t need those features might never see them, and those who do could find them.</p>
+<p>Well, this started out to be a registration and a &#x27;Thank You&#x27; and I seem to have turned it into a technical discussion.  I hope some of these suggestions will be useful.  If some of them find their way into Libero, I&#x27;d be pleased to hear about it -- and grateful.</p>
+<p>Thanks for a useful tool and for making it so readily available.</p>
+<p>Regards,</p>
+<p>Jeff Stone</p>
+<p>------------ We liked Jeff&#x27;s ideas, and built a couple of them into Libero 2.20: events and states are now defined as &#x27;enums&#x27; in the C and C++ schemas; we made the documentation more explicit about the dialog file syntax. It looks like there is room for a C schema specifically tuned for small (embedded) systems.  The SMT kernel uses some of the techniques Jeff proposes, such as a single interpreter for multiple dialogs.  But it&#x27;s probably overkill.  Any interest in a specific C schema for embedded systems?</p>
+<pre>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</pre>
+<p>From: &quot;Noyes, Robert D (rdnoyes)&quot; &lt;RDNOYES@msg.PacBell.COM&gt;<br>
+To: &quot;&#x27;pahint@EUNET.BE&#x27;&quot; &lt;pahint@box.eunet.be&gt;<br>
+Subject: RE: Liberetto Vol I/10<br>
+Date: Wed, 4 Dec 1996 14:04:39 -0800</p>
+<p>Always good to get Libretto, even when it is a short one. Here&#x27;s hoping the holidays are good for you.</p>
+<p>------------<br>
+Likewise, thanks.</p>
+<pre>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</pre>
+<p>From: Bill Meahan &lt;wwm@wa8tzg.mi.org&gt;<br>
+Organization: What, ME Organized?<br>
+To: info@imatix.com<br>
+Date: Wed, 4 Dec 1996 22:15:21 -0400<br>
+Subject: Schema for PIC Microcontrollers?</p>
+<p>Hey, you guys still alive?  Nothing new on the website for well over a month.</p>
+<p>Anyway, it seems to me like FSMs are a primo way of programming for just the kind of things embedded microcontrollers are good at.  I&#x27;m starting to fool around with the (in)famous Microchip PIC series of controllers.  Despite the existence of semi-complete C compilers, PICs are really best programmed in their own assembler.  Hey, when you only have a couple of hundred bytes of program memory, you want to use every trick possible to minimize code size!  Any chance of a PIC assembler schema for Libero?</p>
+<p>I&#x27;ll probably regret it, but sign me up for a &quot;subscription&quot; to Liberetto while you&#x27;re at it.</p>
+<pre>Bill Meahan WA8TZG                   wmeahan@wa8tzg.mi.org
+ARRL, IMRA, QRP-L(#117), NorCal QRP (#407), G-QRP (#8468), MI-QRP (#M1458)
+All statements herein are worth exactly what you paid for them
+cat: a purr bearing mammal</pre>
+<p>------------ Alive?  Kicking, no less.  Well, December was pretty busy.  It was so busy, in fact, that we had two coffee machines working in shifts just to keep up with demand.  Everyone wanted everything to be done by the end of the year, since despite our highly advanced culture, we still worship the calendar and the seasons.  We&#x27;ve tried to make it up, with little flashy stickers on our home page, saying &#x27;New!&#x27; and &#x27;Improved!&#x27; and such like.  And no, not much chance of a PIC assembler schema from these quarters, unless someone sends us a PIC emulator plus &quot;Learn PIC Assembler In Twenty Minutes&quot;.  (A quick check on the Internet turns up a handful of PIC ICEs -- in-circuit emulators -- but nothing free...) (Shouldn&#x27;t it be ICE PICs?.  Probably an old joke in the PIC community.)</p>
+<h2>Focus On Technology</h2>
+<p>This month... we look at Framer, a new tool that adds spice to your Libero dialogs.  We chat to our head scientist, still wearing his famous white jacket, arms casually tied behind him, and smoke exuding subtly from his right ear...</p>
+<p>Liberetto: Hi, Pieter, how the devil are you? Pieter: Fine, thanks, just light me one of those cigars, if you would, please.  Hmm, zhatsh nice.</p>
+<p>L.: What&#x27;s the deal with this Framer thing? P.: One of our buddies, Pascal, was playing with HTML frames and found a neat way to display a dialog in one window, and the program source in another.  You click on something in the dialog, and the source window shows what you clicked on.</p>
+<p>L.: Sounds nice.  What can you do with it? P.: We like it for documentation.  It&#x27;s a great way to look at a dialog and its program at the same time.  We&#x27;ve started using it on our website.</p>
+<p>L.: I heard it&#x27;s written in Perl.  Does that mean it only works for Perl programs? P.: That would be dumb.  It works with everything, C, COBOL, Perl, anything that Libero can generate.  Take your program and its dialog, throw Framer at it, and it produces some HTML pages, three in fact.  The first one defines the frames, the second and third contain the hyper- linked program and dialog.</p>
+<p>L.: Can&#x27;t you put it into a single HTML page?  Three pages...  It sounds so inelegant. P.: Frames are fun.  If you don&#x27;t get it just right, you get the famous &#x27;Hall of Mirrors&#x27; effect, where Netscape cuts the main window into two pieces, then does the same for each new window, until all you have is a lot of borders and no windows.  Microsoft&#x27;s Internet Explorer does just the same.  The &#x27;three page&#x27; solution was the best we could find.</p>
+<p>L.: What about people with older browsers, like Lynx, that don&#x27;t support frames? P.: The HTML that Framer produces will support non-frame browsers, too. It won&#x27;t be as nice as the real thing, but at least it shows something.</p>
+<p>L.: Anything else you want to add? P.: Well, interestingly enough, Framer is a Perl program that parses dialogs.  We built it using the same dialog as one of the Libero C programs, LRLOAD, which also parses dialogs.  This saved us a lot of effort.  Just shows again how useful dialogs are.</p>
+<p>L.: Thanks for the interview.  Okay, lads, you can take him back. P.: I&#x27;ll keep the cigar.</p><nav class="prevnext" aria-label="Issue"><a rel="prev" href="news9610.html"><span>Previous</span> iMatix Newsletter, October 1996</a><a rel="next" href="news9702.html"><span>Next</span> iMatix Newsletter, February 1997</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+</footer>
+</body>
+</html>

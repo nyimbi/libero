@@ -1,32 +1,24 @@
-<HTML><HEAD><!--Revised: 15 Apr 1996, 18:33 12 Apr 1996 By: Pieter Hintjens-->
-<TITLE>The State Machine Algorithm</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech10.htm">&lt;</A>
- | <A href="lrtech12.htm">&gt;</A> | <A href="lrtech13.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<H2><A NAME="TOC26">The State Machine Algorithm</A></H2>
-
-<P>This is the dialog manager logic as pseudo-code.  If you need to write a
-schema for a new language, this section should be your main
-specifications.
-
-<P>The dialog manager consists of a basic loop, plus extra pieces that are
-generated only if necessary.  For example, handling of the Defaults state,
-error checking, and handling of the dialog stack.  For clarity, I've put
-in the Defaults handling, but nothing else other than the basic loop.
-The following code is loosely based on C:
-
-<PRE>
-    _LR_state = 0                       //  First state is always zero
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The State Machine Algorithm - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Technical reference"><h2>Technical reference</h2><ol><li><a href="lrtech.htm">Libero Technical Reference</a></li><li><a href="lrtech1.htm">Read-Only Variables</a></li><li><a href="lrtech2.htm">Schema Commands</a></li><li><a href="lrtech3.htm">Syntax Of Expressions</a></li><li><a href="lrtech4.htm">Syntax Of Logical Conditions</a></li><li><a href="lrtech5.htm">Control Variables</a></li><li><a href="lrtech6.htm">Standard :do Conditions</a></li><li><a href="lrtech7.htm">Extra Variables In A :do Loop</a></li><li><a href="lrtech8.htm">General Rules for Code Generation</a></li><li><a href="lrtech9.htm">Generating Module Stubs</a></li><li><a href="lrtech10.htm">Generating COBOL Code</a></li><li><a href="lrtech11.htm" aria-current="page">The State Machine Algorithm</a></li><li><a href="lrtech12.htm">Compiled-In Limitations</a></li><li><a href="lrtech13.htm">Quick Reference - Libero Schema Language</a></li></ol></nav></aside>
+<main id="main">
+<h1 id="the-state-machine-algorithm"><span id="TOC26">The State Machine Algorithm</span></h1>
+<p>This is the dialog manager logic as pseudo-code. If you need to write a schema for a new language, this section should be your main specifications.</p>
+<p>The dialog manager consists of a basic loop, plus extra pieces that are generated only if necessary. For example, handling of the Defaults state, error checking, and handling of the dialog stack. For clarity, I've put in the Defaults handling, but nothing else other than the basic loop. The following code is loosely based on C:</p>
+<pre><code>    _LR_state = 0                       //  First state is always zero
     initialise_the_program ()
     while (the_next_event != terminate_event) {
         _LR_event  = the_next_event
@@ -58,30 +50,14 @@ The following code is loosely based on C:
         if (the_next_event == _LR_NULL_EVENT)
             get_external_event ()
     }
-    return (feedback)
-</PRE>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech10.htm">&lt;</A>
- | <A href="lrtech12.htm">&gt;</A> | <A href="lrtech13.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrtech.htm">Libero Technical Reference</A>
-| <A href="lrtech1.htm">Read-Only Variables</A>
-| <A href="lrtech2.htm">Schema Commands</A>
-| <A href="lrtech3.htm">Syntax Of Expressions</A>
-| <A href="lrtech4.htm">Syntax Of Logical Conditions</A>
-| <A href="lrtech5.htm">Control Variables</A>
-| <A href="lrtech6.htm">Standard :do Conditions</A>
-| <A href="lrtech7.htm">Extra Variables In A :do Loop</A>
-| <A href="lrtech8.htm">General Rules for Code Generation</A>
-| <A href="lrtech9.htm">Generating Module Stubs</A>
-| <A href="lrtech10.htm">Generating COBOL Code</A>
-| <EM>The State Machine Algorithm</EM>
-| <A href="lrtech12.htm">Compiled-In Limitations</A>
-| <A href="lrtech13.htm">Quick Reference - Libero Schema Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+    return (feedback)</code></pre>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrtech10.htm"><span>Previous</span> Generating COBOL Code</a><a rel="next" href="lrtech12.htm"><span>Next</span> Compiled-In Limitations</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 15 Apr 1996, 18:33 12 Apr 1996.</p>
+</footer>
+</body>
+</html>

@@ -1,73 +1,60 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>The Rexx Language</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang9.htm">&lt;</A>
- | <A href="lrlang11.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<A NAME="rexx">&nbsp;</A>
-<H2><A NAME="TOC13">The Rexx Language</A></H2>
-
-<H3>Overview</H3>
-
-<DL>
-<DT>What Is Rexx?</DT>
-<DD>Rexx is scripting language that originated on the IBM VM/CMS
-operating system.  You'll find it on most IBM operating systems,
-including PC-DOS 7 and OS/2.  It also comes in free and
-commercial versions for many systems including MS-DOS and Unix.
-</DD>
-<DT>Portability</DT>
-<DD>Rexx is available on many platforms. Rexx scripts are
-fairly portable if you don't rely on system-dependent commands.
-There is an ANSI standard for Rexx (X3J18) based on the book
-"The Rexx Language" by Mike Cowlishaw (who designed Rexx).</DD>
-<DT>Pros and Cons</DT>
-<DD>Pros: Rexx is pretty portable from PC's up to big
-mainframes.  Cons: it's an IBM-ish language, almost unknown in
-the UNIX and Microsoft worlds.</DD>
-<DT>How To Get It</DT>
-<DD>It comes as part of most IBM operating systems (PC-DOS 7,
-OS/2.)  You can get free versions from the Internet.</DD>
-<DT>Libero Supports</DT>
-<DD>Libero supports a portable Rexx syntax.</DD>
-</DL>
-
-<H3>Working With Rexx</H3>
-
-<UL>
-<LI><B>Schema:</B> lrschema.Rex.</LI>
-<LI><B>Program model:</B> Rexx program.</LI>
-<LI><B>Good for:</B> large Rexx programs.</LI>
-<LI><B>Files used/made:</B> Own work in <TT>myprog.mod</TT>;
-generates program called myprog.rx.</LI>
-<LI><B>Module functions:</B>
-<TT>module_function_name:</TT></LI>
-<LI><B>Private functions:</B>
-<TT>private_function_name :</TT>  (note the space before ':')</LI>
-<LI><B>Naming style:</B> Any except -style=cobol.</LI>
-<LI><B>Limits:</B> Standard Libero limits, and system memory.
-All tables are defined dynamically at runtime.</LI>
-<LI><B>Development cycle:</B> Run <TT>lr</TT> after you change
-the dialog or <TT>.mod</TT> file.  When you add a new module,
-run lr, then edit the <TT>.mod</TT> file, then run <TT>lr</TT>
-again.  Don't change the generated Rexx script except for tests
-- you'll lose your changes.</LI>
-</UL>
-
-<H3>Example of code</H3>
-
-<P>Code fragments:</P>
-<PRE>
-/******************   MODULE FUNCTION NAME   ******************/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rexx Language - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Languages"><h2>Languages</h2><ol><li><a href="lrlang.htm">Libero&#x27;s Languages</a></li><li><a href="lrlang1.htm">The Awk Language</a></li><li><a href="lrlang2.htm">The C Language</a></li><li><a href="lrlang3.htm">The C++ Language</a></li><li><a href="lrlang4.htm">The COBOL Language</a></li><li><a href="lrlang5.htm">The GNU Borne-Again Shell Language</a></li><li><a href="lrlang6.htm">The Java Language</a></li><li><a href="lrlang7.htm">The Microsoft Setup Basic Language</a></li><li><a href="lrlang8.htm">The MS Visual Basic Language</a></li><li><a href="lrlang9.htm">The Perl Language</a></li><li><a href="lrlang10.htm" aria-current="page">The Rexx Language</a></li><li><a href="lrlang11.htm">The UNIX C Shell Language</a></li><li><a href="lrlang12.htm">The UNIX Bourne Shell Language</a></li><li><a href="lrlang13.htm">The UNIX Korn Shell Language</a></li><li><a href="lrlang14.htm">The 80x86 Assembler Language</a></li></ol></nav></aside>
+<main id="main">
+<p><span id="rexx"> </span></p>
+<h1 id="the-rexx-language"><span id="TOC13">The Rexx Language</span></h1>
+<h3 id="overview">Overview</h3>
+<dl>
+<dt>What Is Rexx?</dt>
+<dd>
+Rexx is scripting language that originated on the IBM VM/CMS operating system. You'll find it on most IBM operating systems, including PC-DOS 7 and OS/2. It also comes in free and commercial versions for many systems including MS-DOS and Unix.
+</dd>
+<dt>Portability</dt>
+<dd>
+Rexx is available on many platforms. Rexx scripts are fairly portable if you don't rely on system-dependent commands. There is an ANSI standard for Rexx (X3J18) based on the book "The Rexx Language" by Mike Cowlishaw (who designed Rexx).
+</dd>
+<dt>Pros and Cons</dt>
+<dd>
+Pros: Rexx is pretty portable from PC's up to big mainframes. Cons: it's an IBM-ish language, almost unknown in the UNIX and Microsoft worlds.
+</dd>
+<dt>How To Get It</dt>
+<dd>
+It comes as part of most IBM operating systems (PC-DOS 7, OS/2.) You can get free versions from the Internet.
+</dd>
+<dt>Libero Supports</dt>
+<dd>
+Libero supports a portable Rexx syntax.
+</dd>
+</dl>
+<h3 id="working-with-rexx">Working With Rexx</h3>
+<ul>
+<li><strong>Schema:</strong> lrschema.Rex.</li>
+<li><strong>Program model:</strong> Rexx program.</li>
+<li><strong>Good for:</strong> large Rexx programs.</li>
+<li><strong>Files used/made:</strong> Own work in <code>myprog.mod</code>; generates program called myprog.rx.</li>
+<li><strong>Module functions:</strong> <code>module_function_name:</code></li>
+<li><strong>Private functions:</strong> <code>private_function_name :</code> (note the space before ':')</li>
+<li><strong>Naming style:</strong> Any except -style=cobol.</li>
+<li><strong>Limits:</strong> Standard Libero limits, and system memory. All tables are defined dynamically at runtime.</li>
+<li><strong>Development cycle:</strong> Run <code>lr</code> after you change the dialog or <code>.mod</code> file. When you add a new module, run lr, then edit the <code>.mod</code> file, then run <code>lr</code> again. Don't change the generated Rexx script except for tests - you'll lose your changes.</li>
+</ul>
+<h3 id="example-of-code">Example of code</h3>
+<p>Code fragments:</p>
+<pre><code>/******************   MODULE FUNCTION NAME   ******************/
 
 module_function_name:
     Return                     /*  All modules end in Return  */
@@ -75,32 +62,15 @@ module_function_name:
 private_function_name :
     the_next_event = ok_event
     Call raise_exception (error_event)
-    Return
-</PRE>
-<P><A HREF="doc/exprrex.mod">A fuller example.</A></P>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang9.htm">&lt;</A>
- | <A href="lrlang11.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrlang.htm">Libero's Languages</A>
-| <A href="lrlang1.htm">The Awk Language</A>
-| <A href="lrlang2.htm">The C Language</A>
-| <A href="lrlang3.htm">The C++ Language</A>
-| <A href="lrlang4.htm">The COBOL Language</A>
-| <A href="lrlang5.htm">The GNU Borne-Again Shell Language</A>
-| <A href="lrlang6.htm">The Java Language</A>
-| <A href="lrlang7.htm">The Microsoft Setup Basic Language</A>
-| <A href="lrlang8.htm">The MS Visual Basic Language</A>
-| <A href="lrlang9.htm">The Perl Language</A>
-| <EM>The Rexx Language</EM>
-| <A href="lrlang11.htm">The UNIX C Shell Language</A>
-| <A href="lrlang12.htm">The UNIX Bourne Shell Language</A>
-| <A href="lrlang13.htm">The UNIX Korn Shell Language</A>
-| <A href="lrlang14.htm">The 80x86 Assembler Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+    Return</code></pre>
+<p><a href="doc/exprrex.mod">A fuller example.</a></p>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrlang9.htm"><span>Previous</span> The Perl Language</a><a rel="next" href="lrlang11.htm"><span>Next</span> The UNIX C Shell Language</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

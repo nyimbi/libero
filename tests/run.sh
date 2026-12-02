@@ -186,6 +186,19 @@ app_case() {  # name tool dir
 app_case circuit-breaker-go go circuit-breaker-go
 app_case device-flow-py python3 device-flow-py
 
+# The website: sources rebuild to exactly the committed pages, and every link,
+# anchor and image resolves (needs pandoc to rebuild)
+if command -v pandoc >/dev/null 2>&1; then
+	if python3 "$HERE/site_check.py" > "$SCRATCH/site.log" 2>&1; then
+		echo "ok   website ($(tail -1 "$SCRATCH/site.log"))"
+	else
+		head -10 "$SCRATCH/site.log"; echo "FAIL website"; fail=1
+	fi
+	ran=$((ran + 1))
+else
+	echo "skip website (pandoc not found)"
+fi
+
 # lrview: one-page HTML from Framer and Graphviz.  Every state must be an
 # anchor, every module banner a link target, and each source-linked module
 # must link to one.
@@ -253,6 +266,6 @@ if command -v node >/dev/null 2>&1; then
 	fi
 fi
 
-[ "$ran" -eq 62 ] || { echo "FAIL: ran $ran cases, expected 62"; fail=1; }
+[ "$ran" -eq 63 ] || { echo "FAIL: ran $ran cases, expected 63"; fail=1; }
 [ $fail -eq 0 ] && echo "all $ran cases passed"
 exit $fail

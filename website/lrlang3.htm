@@ -1,74 +1,59 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>The C++ Language</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang2.htm">&lt;</A>
- | <A href="lrlang4.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<A NAME="cpp">&nbsp;</A>
-<H2><A NAME="TOC6">The C++ Language</A></H2>
-
-<H3>Overview</H3>
-
-<DL>
-<DT>What Is C++?</DT>
-<DD>C++ is a recent mutation of C, generally known as 'assembler with
-objects'.  Okay, perhaps a bit unkind.  C++ is widely used, combines
-the generality of C with solid object-orientation.  It's the language
-of choice for Windows GUI programming.</DD>
-<DT>Portability</DT>
-<DD>C++ is pretty portable.  C++ compilers are available for most
-platforms, but you may find that the main reasons for using C++ -
-class libraries - are not portable.</DD>
-<DT>Pros and Cons</DT>
-<DD>Pros: C++ is powerful and widely known; it is object oriented.
-Cons: it's a large language to learn.</DD>
-<DT>How To Get It</DT>
-<DD>I guess most C++ users know the answers to this.</DD>
-<DT>Libero Supports</DT>
-<DD>Standard C++.</DD>
-</DL>
-
-<H3>Working With C++</H3>
-
-<UL>
-<LI><B>Schema:</B> lrschema.cpp.</LI>
-<LI><B>Program model:</B> Class named after the program: entry point
-is a member function called 'execute'; you can change this.</LI>
-<LI><B>Good for:</B> not really sure.  We'll see.</LI>
-<LI><B>Files used/made:</B> own work in myprog.cpp; generates include
-files <TT>mydialog.h</TT> and <TT>mydialog.i</TT>.  You also need the
-<TT>prelude.h</TT> header file at compile time.</LI>
-<LI><B>Module functions:</B>
-<TT>MODULE Cprogram::module_function_name (void)</TT></LI>
-<LI><B>Private functions:</B>
-<TT>type Cprogram::private_function_name ()</TT></LI>
-()</TT></LI>
-<LI><B>Naming style:</B> any except -style=cobol.</LI>
-<LI><B>Limits:</B> standard Libero limits.  All tables are defined
-statically in the <TT>myprog.i</TT> file.</LI>
-<LI><B>Development cycle:</B> run <TT>lr</TT> after changing the dialog.  If
-you add new modules, update the <TT>.cpp</TT> program. Compile, link, and
-run.  You need the <TT>.h</TT> and <TT>.i</TT> files at compile time.
-You can freely change the <TT>.h</TT> file to add private data and
-functions.  Follow the guidelines in the generated code which indicate
-where you can change code.</LI>
-</UL>
-
-<H3>Example of code</H3>
-
-<P>Code fragments:</P>
-
-<PRE>
-/////////////////   MODULE FUNCTION NAME   //////////////////
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The C++ Language - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Languages"><h2>Languages</h2><ol><li><a href="lrlang.htm">Libero&#x27;s Languages</a></li><li><a href="lrlang1.htm">The Awk Language</a></li><li><a href="lrlang2.htm">The C Language</a></li><li><a href="lrlang3.htm" aria-current="page">The C++ Language</a></li><li><a href="lrlang4.htm">The COBOL Language</a></li><li><a href="lrlang5.htm">The GNU Borne-Again Shell Language</a></li><li><a href="lrlang6.htm">The Java Language</a></li><li><a href="lrlang7.htm">The Microsoft Setup Basic Language</a></li><li><a href="lrlang8.htm">The MS Visual Basic Language</a></li><li><a href="lrlang9.htm">The Perl Language</a></li><li><a href="lrlang10.htm">The Rexx Language</a></li><li><a href="lrlang11.htm">The UNIX C Shell Language</a></li><li><a href="lrlang12.htm">The UNIX Bourne Shell Language</a></li><li><a href="lrlang13.htm">The UNIX Korn Shell Language</a></li><li><a href="lrlang14.htm">The 80x86 Assembler Language</a></li></ol></nav></aside>
+<main id="main">
+<p><span id="cpp"> </span></p>
+<h1 id="the-c-language"><span id="TOC6">The C++ Language</span></h1>
+<h3 id="overview">Overview</h3>
+<dl>
+<dt>What Is C++?</dt>
+<dd>
+C++ is a recent mutation of C, generally known as 'assembler with objects'. Okay, perhaps a bit unkind. C++ is widely used, combines the generality of C with solid object-orientation. It's the language of choice for Windows GUI programming.
+</dd>
+<dt>Portability</dt>
+<dd>
+C++ is pretty portable. C++ compilers are available for most platforms, but you may find that the main reasons for using C++ - class libraries - are not portable.
+</dd>
+<dt>Pros and Cons</dt>
+<dd>
+Pros: C++ is powerful and widely known; it is object oriented. Cons: it's a large language to learn.
+</dd>
+<dt>How To Get It</dt>
+<dd>
+I guess most C++ users know the answers to this.
+</dd>
+<dt>Libero Supports</dt>
+<dd>
+Standard C++.
+</dd>
+</dl>
+<h3 id="working-with-c">Working With C++</h3>
+<p><strong>Schema:</strong> lrschema.cpp.</p>
+<p><strong>Program model:</strong> Class named after the program: entry point is a member function called 'execute'; you can change this.</p>
+<p><strong>Good for:</strong> not really sure. We'll see.</p>
+<p><strong>Files used/made:</strong> own work in myprog.cpp; generates include files <code>mydialog.h</code> and <code>mydialog.i</code>. You also need the <code>prelude.h</code> header file at compile time.</p>
+<p><strong>Module functions:</strong> <code>MODULE Cprogram::module_function_name (void)</code></p>
+<p><strong>Private functions:</strong> <code>type Cprogram::private_function_name ()</code></p>
+<p>()</p>
+<p><strong>Naming style:</strong> any except -style=cobol.</p>
+<p><strong>Limits:</strong> standard Libero limits. All tables are defined statically in the <code>myprog.i</code> file.</p>
+<p><strong>Development cycle:</strong> run <code>lr</code> after changing the dialog. If you add new modules, update the <code>.cpp</code> program. Compile, link, and run. You need the <code>.h</code> and <code>.i</code> files at compile time. You can freely change the <code>.h</code> file to add private data and functions. Follow the guidelines in the generated code which indicate where you can change code.</p>
+<h3 id="example-of-code">Example of code</h3>
+<p>Code fragments:</p>
+<pre><code>/////////////////   MODULE FUNCTION NAME   //////////////////
 
 MODULE Cprogram::module_function_name (void)
 {
@@ -78,38 +63,19 @@ MODULE Cprogram::module_function_name (void)
 Cprogram::private_function_name (argument,...) {
     the_next_event = ok_event;
     raise_exception (error_event);
-}
-</PRE>
-
-<P><A HREF="doc/calcul.cpp">A fuller example.</A></P>
-
-<H4>Specific Schema Options</H4>
-<UL>
-<LI><B>-opt:class='xxx'</B> <TT>xxx</TT> is class name.  Default value is <TT>C$
-</UL>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang2.htm">&lt;</A>
- | <A href="lrlang4.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrlang.htm">Libero's Languages</A>
-| <A href="lrlang1.htm">The Awk Language</A>
-| <A href="lrlang2.htm">The C Language</A>
-| <EM>The C++ Language</EM>
-| <A href="lrlang4.htm">The COBOL Language</A>
-| <A href="lrlang5.htm">The GNU Borne-Again Shell Language</A>
-| <A href="lrlang6.htm">The Java Language</A>
-| <A href="lrlang7.htm">The Microsoft Setup Basic Language</A>
-| <A href="lrlang8.htm">The MS Visual Basic Language</A>
-| <A href="lrlang9.htm">The Perl Language</A>
-| <A href="lrlang10.htm">The Rexx Language</A>
-| <A href="lrlang11.htm">The UNIX C Shell Language</A>
-| <A href="lrlang12.htm">The UNIX Bourne Shell Language</A>
-| <A href="lrlang13.htm">The UNIX Korn Shell Language</A>
-| <A href="lrlang14.htm">The 80x86 Assembler Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+}</code></pre>
+<p><a href="doc/calcul.cpp">A fuller example.</a></p>
+<h4 id="specific-schema-options">Specific Schema Options</h4>
+<ul>
+<li><strong>-opt:class='xxx'</strong> <code>xxx</code> is class name. Default value is C$</li>
+</ul>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrlang2.htm"><span>Previous</span> The C Language</a><a rel="next" href="lrlang4.htm"><span>Next</span> The COBOL Language</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

@@ -1,76 +1,60 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>The COBOL Language</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang3.htm">&lt;</A>
- | <A href="lrlang5.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<A NAME="cobol">&nbsp;</A>
-<H2><A NAME="TOC7">The COBOL Language</A></H2>
-
-<H3>Overview</H3>
-
-<DL>
-<DT>What Is COBOL?</DT>
-<DD>COBOL is a standard language for business software, a job that it does
-well.  It is heavily used in the mainframe world.  COBOL has an undeserved
-reputation for inefficiency, and a deserved reputation for verbosity.  Today,
-many COBOL applications are being moved from mainframes to UNIX boxes.</DD>
-<DT>Portability</DT>
-<DD>Deaf, dumb, blind COBOL programs can be very portable. Otherwise you can
-use external libraries to achieve 100% portability (catch: you may have to
-write these libraries yourself).</DD>
-<DT>Pros and Cons</DT>
-<DD>Pros: easy to use and teach. An excellent language for mediocre
-developers, which includes me at least two days of the week.  Cons: Tends to
-encourage large, monolithic programs.  Like unreadable C code, this is a
-question of discipline.  COBOL provides no way to define data types directly,
-and has a verbose and over-rich syntax.  COBOL compilers are often
-unimpressive.  This is actually putting it mildly: on several systems that
-I've worked on, a simple loop in COBOL runs from 100 to 1000 times slower
-than the same loop coded in assembler.  I've seen just one COBOL compiler
-(Versions 2 and 3 of Realia) that could produce truly excellent code.</DD>
-<DT>How To Get It</DT>
-<DD>No free implementations exist, despite various attempts -- including one
-by me: if a COBOL compiler is Mt. Everest, I got as far as London Heathrow
-airport.  You need to find a commercial COBOL vendor for your system.</DD>
-<DT>Libero Supports</DT>
-<DD>ANSI 74 COBOL and ANSI 85 COBOL.</DD>
-</DL>
-
-<H3>Working With COBOL</H3>
-
-<UL>
-<LI><B>Schema:</B> lrschema.cob.</LI>
-<LI><B>Program model:</B> main program without linkage or called program with
-linkage.</LI>
-<LI><B>Good for:</B> COBOL batch programs and subroutines.</LI>
-<LI><B>Files used/made:</B> own work in <TT>MYPROG.cob</TT>; generates a copy
-book <TT>MYDIALOG.cbl</TT>.</LI>
-<LI><B>Module functions:</B> <TT>MODULE-FUNCTION-NAME</TT>.</LI>
-<LI><B>Private functions:</B> <TT>PRIVATE-FUNCTION-NAME</TT>.</LI>
-<LI><B>Naming style:</B> schema sets -style=cobol automatically</LI>
-<LI><B>Limits:</B> 999 states, events, modules.  (Libero allows 1000 of
-anything.)  All tables are defined statically.  Some compilers restrict any
-one 01-level item to 32K bytes.</LI>
-<LI><B>Development cycle:</B> run lr after you change the dialog.  Edit
-the source program, then recompile and link.</LI>
-</UL>
-
-<H3>Example of code</H3>
-
-<P>Code fragments:</P>
-
-<PRE>
-*****************   MODULE FUNCTION NAME   *****************
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The COBOL Language - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Languages"><h2>Languages</h2><ol><li><a href="lrlang.htm">Libero&#x27;s Languages</a></li><li><a href="lrlang1.htm">The Awk Language</a></li><li><a href="lrlang2.htm">The C Language</a></li><li><a href="lrlang3.htm">The C++ Language</a></li><li><a href="lrlang4.htm" aria-current="page">The COBOL Language</a></li><li><a href="lrlang5.htm">The GNU Borne-Again Shell Language</a></li><li><a href="lrlang6.htm">The Java Language</a></li><li><a href="lrlang7.htm">The Microsoft Setup Basic Language</a></li><li><a href="lrlang8.htm">The MS Visual Basic Language</a></li><li><a href="lrlang9.htm">The Perl Language</a></li><li><a href="lrlang10.htm">The Rexx Language</a></li><li><a href="lrlang11.htm">The UNIX C Shell Language</a></li><li><a href="lrlang12.htm">The UNIX Bourne Shell Language</a></li><li><a href="lrlang13.htm">The UNIX Korn Shell Language</a></li><li><a href="lrlang14.htm">The 80x86 Assembler Language</a></li></ol></nav></aside>
+<main id="main">
+<p><span id="cobol"> </span></p>
+<h1 id="the-cobol-language"><span id="TOC7">The COBOL Language</span></h1>
+<h3 id="overview">Overview</h3>
+<dl>
+<dt>What Is COBOL?</dt>
+<dd>
+COBOL is a standard language for business software, a job that it does well. It is heavily used in the mainframe world. COBOL has an undeserved reputation for inefficiency, and a deserved reputation for verbosity. Today, many COBOL applications are being moved from mainframes to UNIX boxes.
+</dd>
+<dt>Portability</dt>
+<dd>
+Deaf, dumb, blind COBOL programs can be very portable. Otherwise you can use external libraries to achieve 100% portability (catch: you may have to write these libraries yourself).
+</dd>
+<dt>Pros and Cons</dt>
+<dd>
+Pros: easy to use and teach. An excellent language for mediocre developers, which includes me at least two days of the week. Cons: Tends to encourage large, monolithic programs. Like unreadable C code, this is a question of discipline. COBOL provides no way to define data types directly, and has a verbose and over-rich syntax. COBOL compilers are often unimpressive. This is actually putting it mildly: on several systems that I've worked on, a simple loop in COBOL runs from 100 to 1000 times slower than the same loop coded in assembler. I've seen just one COBOL compiler (Versions 2 and 3 of Realia) that could produce truly excellent code.
+</dd>
+<dt>How To Get It</dt>
+<dd>
+No free implementations exist, despite various attempts -- including one by me: if a COBOL compiler is Mt. Everest, I got as far as London Heathrow airport. You need to find a commercial COBOL vendor for your system.
+</dd>
+<dt>Libero Supports</dt>
+<dd>
+ANSI 74 COBOL and ANSI 85 COBOL.
+</dd>
+</dl>
+<h3 id="working-with-cobol">Working With COBOL</h3>
+<ul>
+<li><strong>Schema:</strong> lrschema.cob.</li>
+<li><strong>Program model:</strong> main program without linkage or called program with linkage.</li>
+<li><strong>Good for:</strong> COBOL batch programs and subroutines.</li>
+<li><strong>Files used/made:</strong> own work in <code>MYPROG.cob</code>; generates a copy book <code>MYDIALOG.cbl</code>.</li>
+<li><strong>Module functions:</strong> <code>MODULE-FUNCTION-NAME</code>.</li>
+<li><strong>Private functions:</strong> <code>PRIVATE-FUNCTION-NAME</code>.</li>
+<li><strong>Naming style:</strong> schema sets -style=cobol automatically</li>
+<li><strong>Limits:</strong> 999 states, events, modules. (Libero allows 1000 of anything.) All tables are defined statically. Some compilers restrict any one 01-level item to 32K bytes.</li>
+<li><strong>Development cycle:</strong> run lr after you change the dialog. Edit the source program, then recompile and link.</li>
+</ul>
+<h3 id="example-of-code">Example of code</h3>
+<p>Code fragments:</p>
+<pre><code>*****************   MODULE FUNCTION NAME   *****************
 
  MODULE-FUNCTION-NAME.
      EXIT
@@ -80,68 +64,26 @@ the source program, then recompile and link.</LI>
      MOVE OK-EVENT TO THE-NEXT-EVENT
 
      MOVE ERROR-EVENT TO THE-EXCEPTION-EVENT
-     MOVE    "YES"    TO EXCEPTION-RAISED
-     .
-</PRE>
-
-<P><A HREF="doc/calcpk.cob">A fuller example.</A></P>
-
-<H4>Notes</H4>
-
-<UL>
-<LI>The dialog file can't have same name as the program (on some systems the
-extension for a program and a copy book is the same); the schema gives an
-error message in this case.  I suggest you use the <TT>-plusd</TT> option in
-your dialog.</LI>
-<LI>Since there is no way to distinguish the dialog paragraphs ('modules')
-from private paragraphs, the schema turns-off idle module checking.</LI>
-<LI>With some compilers (typically on IBM systems) you need to add a QUOTES
-option to compile the generated code.  The generated code uses quotes, not
-apostrophes - this is more portable, though maybe unusual for IBM'ers.</LI>
-<LI>There is no FEEDBACK variable or RAISE-EXCEPTION function, in contrast
-with most other schemas.</LI>
-<LI>Assumes the old-fashioned 80-column format with 6-digit sequence number
-and 8-character comment at right-hand side. Generates upper-case text.</LI>
-</UL>
-
-<P>COBOL has a reputation for encouraging large unwieldy programs.  This is
-justified to the extent that the language is verbose.  I think it's more due
-to the fact that COBOL programs tend to be written and maintained under
-particular pressures: get it working, now, and who cares if it is a little
-unwieldy.  You don't often see COBOL code competing on the open market for
-software where program size and speed are important.</P>
-
-<P>People working in COBOL expect monsters, so often get them. Now, I've
-spent a lot of my life writing COBOL - perhaps half a million lines or so,
-and I know that this unnecessary suffering. Of course it is possible to write
-clean, organised, commented code without Libero.  It is just a lot more
-effort, and I'm lazy.</P>
-
-<P>This schema is for batch programs and subroutines.  Batch programs are
-often the largest and most complex COBOL programs, and often benefit from a
-dialog.  I've not seen a lot of subroutines that really needed a a dialog;
-the expression calculator is one example.  Also, if you split a large batch
-program into smaller subroutines, these can be complex enough to warrant a
-dialog.  Very roughly, I would reckon that a COBOL program of more than 1000
-lines is worth building around a dialog.</P>
-
-<H4>Specific Schema Options</H4>
-<UL>
-<LI><B>-opt:ext=xxx</B> <TT>xxx</TT> is extension for copybook.  Default
-value is <TT>cbl</TT>.  Recommended values are: <TT>cob</TT> for MS-DOS
-Realia, <TT>cbl</TT> for UNIX, <TT>lib</TT> for VAX/VMS.</LI>
-
-<LI><B>-opt:model=main</B>  The generated code does not define any linkage
-section.  This is the default model.</LI>
-
-<LI><B>-opt:model=called</B>  The generated code defines a linkage section
-that contains a single 01-level data item.  You must detail this data item in
-a copybook called MYPROGR.  The copybook must follow this general format,
-with a 01-level header, then a comment line containing the text '*CONTENTS',
-then the details of the linkage section.  For example:<BR>
-
-<PRE>
-000100 01  CALCPK-CONTROL.
+     MOVE    &quot;YES&quot;    TO EXCEPTION-RAISED
+     .</code></pre>
+<p><a href="doc/calcpk.cob">A fuller example.</a></p>
+<h4 id="notes">Notes</h4>
+<ul>
+<li>The dialog file can't have same name as the program (on some systems the extension for a program and a copy book is the same); the schema gives an error message in this case. I suggest you use the <code>-plusd</code> option in your dialog.</li>
+<li>Since there is no way to distinguish the dialog paragraphs ('modules') from private paragraphs, the schema turns-off idle module checking.</li>
+<li>With some compilers (typically on IBM systems) you need to add a QUOTES option to compile the generated code. The generated code uses quotes, not apostrophes - this is more portable, though maybe unusual for IBM'ers.</li>
+<li>There is no FEEDBACK variable or RAISE-EXCEPTION function, in contrast with most other schemas.</li>
+<li>Assumes the old-fashioned 80-column format with 6-digit sequence number and 8-character comment at right-hand side. Generates upper-case text.</li>
+</ul>
+<p>COBOL has a reputation for encouraging large unwieldy programs. This is justified to the extent that the language is verbose. I think it's more due to the fact that COBOL programs tend to be written and maintained under particular pressures: get it working, now, and who cares if it is a little unwieldy. You don't often see COBOL code competing on the open market for software where program size and speed are important.</p>
+<p>People working in COBOL expect monsters, so often get them. Now, I've spent a lot of my life writing COBOL - perhaps half a million lines or so, and I know that this unnecessary suffering. Of course it is possible to write clean, organised, commented code without Libero. It is just a lot more effort, and I'm lazy.</p>
+<p>This schema is for batch programs and subroutines. Batch programs are often the largest and most complex COBOL programs, and often benefit from a dialog. I've not seen a lot of subroutines that really needed a a dialog; the expression calculator is one example. Also, if you split a large batch program into smaller subroutines, these can be complex enough to warrant a dialog. Very roughly, I would reckon that a COBOL program of more than 1000 lines is worth building around a dialog.</p>
+<h4 id="specific-schema-options">Specific Schema Options</h4>
+<ul>
+<li><p><strong>-opt:ext=xxx</strong> <code>xxx</code> is extension for copybook. Default value is <code>cbl</code>. Recommended values are: <code>cob</code> for MS-DOS Realia, <code>cbl</code> for UNIX, <code>lib</code> for VAX/VMS.</p></li>
+<li><p><strong>-opt:model=main</strong> The generated code does not define any linkage section. This is the default model.</p></li>
+<li><p><strong>-opt:model=called</strong> The generated code defines a linkage section that contains a single 01-level data item. You must detail this data item in a copybook called MYPROGR. The copybook must follow this general format, with a 01-level header, then a comment line containing the text '*CONTENTS', then the details of the linkage section. For example:</p>
+<pre><code>000100 01  CALCPK-CONTROL.
 000200*CONTENTS
 000300     02  CALCPK-OPERATION        PIC X.
 000400     02  CALCPK-FEEDBACK         PIC X.
@@ -153,46 +95,18 @@ then the details of the linkage section.  For example:<BR>
 001000     02  CALCPK-EXPRESSION.
 001100         03  EXPR-CHAR           PIC X          OCCURS 80 TIMES.
 001200     02  CALCPK-RESULT           PIC S9(9)V9(9).
-001300     02  CALCPK-VARIABLE         PIC S9(9)V9(9) OCCURS 5 TIMES.
-</PRE></LI>
-
-<LI><B>-opt:level=ansi74</B>  Generate ANSI 74 COBOL.  Some heritage COBOL
-compilers don't support ANSI 85 COBOL.  This is the default level.</LI>
-
-<LI><B>-opt:level=ansi85</B>  Generate ANSI 85 COBOL.  The ANSI 85 code runs
-a little faster, since it uses an EVALUATE statement against a series of IF
-statements in the ANSI 74 code.</LI>
-
-<LI><B>-opt:console=name</B>  Display trace output and error messages on
-specified device.  By default blank.  Some systems do not like DISPLAY by
-itself, and require an output device name.  For example, to generate
-statements DISPLAY ... UPON CONSOLE, use 'opt:console="UPON CONSOLE"'.  Note
-that you must place quotes around the value for two reasons: it contains a
-space, and you want to keep it in uppercase.</LI>
-</UL>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang3.htm">&lt;</A>
- | <A href="lrlang5.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrlang.htm">Libero's Languages</A>
-| <A href="lrlang1.htm">The Awk Language</A>
-| <A href="lrlang2.htm">The C Language</A>
-| <A href="lrlang3.htm">The C++ Language</A>
-| <EM>The COBOL Language</EM>
-| <A href="lrlang5.htm">The GNU Borne-Again Shell Language</A>
-| <A href="lrlang6.htm">The Java Language</A>
-| <A href="lrlang7.htm">The Microsoft Setup Basic Language</A>
-| <A href="lrlang8.htm">The MS Visual Basic Language</A>
-| <A href="lrlang9.htm">The Perl Language</A>
-| <A href="lrlang10.htm">The Rexx Language</A>
-| <A href="lrlang11.htm">The UNIX C Shell Language</A>
-| <A href="lrlang12.htm">The UNIX Bourne Shell Language</A>
-| <A href="lrlang13.htm">The UNIX Korn Shell Language</A>
-| <A href="lrlang14.htm">The 80x86 Assembler Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+001300     02  CALCPK-VARIABLE         PIC S9(9)V9(9) OCCURS 5 TIMES.</code></pre></li>
+<li><p><strong>-opt:level=ansi74</strong> Generate ANSI 74 COBOL. Some heritage COBOL compilers don't support ANSI 85 COBOL. This is the default level.</p></li>
+<li><p><strong>-opt:level=ansi85</strong> Generate ANSI 85 COBOL. The ANSI 85 code runs a little faster, since it uses an EVALUATE statement against a series of IF statements in the ANSI 74 code.</p></li>
+<li><p><strong>-opt:console=name</strong> Display trace output and error messages on specified device. By default blank. Some systems do not like DISPLAY by itself, and require an output device name. For example, to generate statements DISPLAY ... UPON CONSOLE, use 'opt:console="UPON CONSOLE"'. Note that you must place quotes around the value for two reasons: it contains a space, and you want to keep it in uppercase.</p></li>
+</ul>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrlang3.htm"><span>Previous</span> The C++ Language</a><a rel="next" href="lrlang5.htm"><span>Next</span> The GNU Borne-Again Shell Language</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>

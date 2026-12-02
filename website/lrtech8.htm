@@ -1,52 +1,34 @@
-<HTML><HEAD><!--Revised: 15 Apr 1996, 18:33 12 Apr 1996 By: Pieter Hintjens-->
-<TITLE>General Rules for Code Generation</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech7.htm">&lt;</A>
- | <A href="lrtech9.htm">&gt;</A> | <A href="lrtech13.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<H2><A NAME="TOC23">General Rules for Code Generation</A></H2>
-
-<UL>
-<LI>A string may be delimited by a single or double quote character.
-<LI>Inside a string, the sequence '\n' is treated as a newline character.
-The sequence '\t' is treated as a tab character.  Any other character
-prefixed by '\' is treated as itself.
-<LI>Libero issues a warning message if a non-blank line has to be discarded
-because there is no output open.
-<LI>If you have trouble generating what you want, use the -trace option: this
-shows each schema line, before and after any variable expansion.
-</UL>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrtech.htm">&lt;&lt;</A> | <A href="lrtech7.htm">&lt;</A>
- | <A href="lrtech9.htm">&gt;</A> | <A href="lrtech13.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrtech.htm">Libero Technical Reference</A>
-| <A href="lrtech1.htm">Read-Only Variables</A>
-| <A href="lrtech2.htm">Schema Commands</A>
-| <A href="lrtech3.htm">Syntax Of Expressions</A>
-| <A href="lrtech4.htm">Syntax Of Logical Conditions</A>
-| <A href="lrtech5.htm">Control Variables</A>
-| <A href="lrtech6.htm">Standard :do Conditions</A>
-| <A href="lrtech7.htm">Extra Variables In A :do Loop</A>
-| <EM>General Rules for Code Generation</EM>
-| <A href="lrtech9.htm">Generating Module Stubs</A>
-| <A href="lrtech10.htm">Generating COBOL Code</A>
-| <A href="lrtech11.htm">The State Machine Algorithm</A>
-| <A href="lrtech12.htm">Compiled-In Limitations</A>
-| <A href="lrtech13.htm">Quick Reference - Libero Schema Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Rules for Code Generation - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Technical reference"><h2>Technical reference</h2><ol><li><a href="lrtech.htm">Libero Technical Reference</a></li><li><a href="lrtech1.htm">Read-Only Variables</a></li><li><a href="lrtech2.htm">Schema Commands</a></li><li><a href="lrtech3.htm">Syntax Of Expressions</a></li><li><a href="lrtech4.htm">Syntax Of Logical Conditions</a></li><li><a href="lrtech5.htm">Control Variables</a></li><li><a href="lrtech6.htm">Standard :do Conditions</a></li><li><a href="lrtech7.htm">Extra Variables In A :do Loop</a></li><li><a href="lrtech8.htm" aria-current="page">General Rules for Code Generation</a></li><li><a href="lrtech9.htm">Generating Module Stubs</a></li><li><a href="lrtech10.htm">Generating COBOL Code</a></li><li><a href="lrtech11.htm">The State Machine Algorithm</a></li><li><a href="lrtech12.htm">Compiled-In Limitations</a></li><li><a href="lrtech13.htm">Quick Reference - Libero Schema Language</a></li></ol></nav></aside>
+<main id="main">
+<h1 id="general-rules-for-code-generation"><span id="TOC23">General Rules for Code Generation</span></h1>
+<ul>
+<li>A string may be delimited by a single or double quote character.</li>
+<li>Inside a string, the sequence '\n' is treated as a newline character. The sequence '\t' is treated as a tab character. Any other character prefixed by '\' is treated as itself.</li>
+<li>Libero issues a warning message if a non-blank line has to be discarded because there is no output open.</li>
+<li>If you have trouble generating what you want, use the -trace option: this shows each schema line, before and after any variable expansion.</li>
+</ul>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrtech7.htm"><span>Previous</span> Extra Variables In A :do Loop</a><a rel="next" href="lrtech9.htm"><span>Next</span> Generating Module Stubs</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 15 Apr 1996, 18:33 12 Apr 1996.</p>
+</footer>
+</body>
+</html>

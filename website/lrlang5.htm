@@ -1,177 +1,100 @@
-<HTML><HEAD><!--Revised: 28 Dec 1996 By: Pieter Hintjens-->
-<TITLE>The GNU Borne-Again Shell Language</TITLE></HEAD>
-<BODY BACKGROUND="newstone.gif">
-<TABLE WIDTH=100%><TR><TD ALIGN=LEFT>
- | <A HREF="/index.htm"> iMatix home page</A><BR>
- | <A HREF="index.htm"> Libero home page</A>
- | <A href="index2.htm#doc_index">Libero documentation</A><BR>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang4.htm">&lt;</A>
- | <A href="lrlang6.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<TD ALIGN=RIGHT>
-<IMG SRC="lr_tiny.gif" ALT="Libero" WIDTH=55 HEIGHT=60 ALIGN=RIGHT HSPACE=10>
-<FONT SIZE=4><B>Libero</B><BR><FONT SIZE=2>Version 2.32
-</TABLE>
-<HR>
-
-<A NAME="bash">&nbsp;</A>
-<H2><A NAME="TOC8">The GNU Borne-Again Shell Language</A></H2>
-
-<H3>Overview</H3>
-
-<DL>
-<DT>What Is The GNU BASH?</DT>
-<DD>GNU BASH is the GNU project's UNIX shell. It replaces the (not really)
-standard UNIX Bourne and Korn shells.</DD>
-<DT>Portability</DT>
-<DD>BASH (<TT>/bin/bash</TT>) is available for all UNIX systems that I know
-of.  BASH scripts can be ported to other UNIX shell languages: the closest is
-the Korn shell.</DD>
-<DT>Pros and Cons</DT>
-<DD>Pros: freely available and standardised. Follows the POSIX standard; has
-the best of all the UNIX shells in one package.  Cons: not necessarily
-installed on your UNIX box.</DD>
-<DT>How To Get It</DT>
-<DD>Get it from your local GNU shoppe. BASH and the other GNU tools are part
-of all Linux distributions.</DD>
-</DL>
-
-<H3>Working With The GNU Borne-Again Shell</H3>
-
-<UL>
-<LI><B>Schema:</B> lrschema.bsh.</LI>
-<LI><B>Program model:</B> executable UNIX script.</LI>
-<LI><B>Good for:</B> complex scripts; portable to GNU systems.</LI>
-<LI><B>Files used/made:</B> own work in <TT>myprog.mod</TT>; generates a
-script called <TT>myprog</TT>.</LI>
-<LI><B>Module functions:</B>
-<PRE>
-function module_function_name
-{
-</PRE></LI>
-<LI><B>Private functions:</B> <TT>function private_function_name {</TT></LI>
-<LI><B>Naming style:</B> any except -style=cobol.</LI>
-<LI><B>Limits:</B> 254 modules, 254 events, 1000 states.  The schema checks
-at generate-time that the dialog does not exceed these limits.  All tables
-are defined dynamically, at runtime.</LI>
-<LI><B>Development cycle:</B> run <TT>lr</TT> after you change the dialog or
-<TT>.mod</TT> file.  When you add a new module, run <TT>lr</TT>, then edit
-the <TT>.mod</TT> file, then run <TT>lr</TT> again.  Don't change the
-generated script except for hacking - you'll lose your changes.</LI>
-</UL>
-
-<H3>Example of code</H3>
-
-<P>Code fragments:</P>
-
-<PRE>
-#################   MODULE FUNCTION NAME   #################
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The GNU Borne-Again Shell Language - Libero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.htm"><img src="lr_tiny.gif" alt="" width="28" height="30"><span>Libero</span></a>
+<nav aria-label="Site"><a href="index.htm">Home</a><a href="index1.htm">Download</a><a href="lrdoc.htm">Documentation</a><a href="news.htm">Newsletters</a><a href="index3.htm">Changes</a></nav>
+</header>
+<div class="wrap has-side">
+<aside class="side"><nav aria-label="Languages"><h2>Languages</h2><ol><li><a href="lrlang.htm">Libero&#x27;s Languages</a></li><li><a href="lrlang1.htm">The Awk Language</a></li><li><a href="lrlang2.htm">The C Language</a></li><li><a href="lrlang3.htm">The C++ Language</a></li><li><a href="lrlang4.htm">The COBOL Language</a></li><li><a href="lrlang5.htm" aria-current="page">The GNU Borne-Again Shell Language</a></li><li><a href="lrlang6.htm">The Java Language</a></li><li><a href="lrlang7.htm">The Microsoft Setup Basic Language</a></li><li><a href="lrlang8.htm">The MS Visual Basic Language</a></li><li><a href="lrlang9.htm">The Perl Language</a></li><li><a href="lrlang10.htm">The Rexx Language</a></li><li><a href="lrlang11.htm">The UNIX C Shell Language</a></li><li><a href="lrlang12.htm">The UNIX Bourne Shell Language</a></li><li><a href="lrlang13.htm">The UNIX Korn Shell Language</a></li><li><a href="lrlang14.htm">The 80x86 Assembler Language</a></li></ol></nav></aside>
+<main id="main">
+<p><span id="bash"> </span></p>
+<h1 id="the-gnu-borne-again-shell-language"><span id="TOC8">The GNU Borne-Again Shell Language</span></h1>
+<h3 id="overview">Overview</h3>
+<dl>
+<dt>What Is The GNU BASH?</dt>
+<dd>
+GNU BASH is the GNU project's UNIX shell. It replaces the (not really) standard UNIX Bourne and Korn shells.
+</dd>
+<dt>Portability</dt>
+<dd>
+BASH (<code>/bin/bash</code>) is available for all UNIX systems that I know of. BASH scripts can be ported to other UNIX shell languages: the closest is the Korn shell.
+</dd>
+<dt>Pros and Cons</dt>
+<dd>
+Pros: freely available and standardised. Follows the POSIX standard; has the best of all the UNIX shells in one package. Cons: not necessarily installed on your UNIX box.
+</dd>
+<dt>How To Get It</dt>
+<dd>
+Get it from your local GNU shoppe. BASH and the other GNU tools are part of all Linux distributions.
+</dd>
+</dl>
+<h3 id="working-with-the-gnu-borne-again-shell">Working With The GNU Borne-Again Shell</h3>
+<ul>
+<li><p><strong>Schema:</strong> lrschema.bsh.</p></li>
+<li><p><strong>Program model:</strong> executable UNIX script.</p></li>
+<li><p><strong>Good for:</strong> complex scripts; portable to GNU systems.</p></li>
+<li><p><strong>Files used/made:</strong> own work in <code>myprog.mod</code>; generates a script called <code>myprog</code>.</p></li>
+<li><p><strong>Module functions:</strong></p>
+<pre><code>function module_function_name
+{</code></pre></li>
+<li><p><strong>Private functions:</strong> <code>function private_function_name {</code></p></li>
+<li><p><strong>Naming style:</strong> any except -style=cobol.</p></li>
+<li><p><strong>Limits:</strong> 254 modules, 254 events, 1000 states. The schema checks at generate-time that the dialog does not exceed these limits. All tables are defined dynamically, at runtime.</p></li>
+<li><p><strong>Development cycle:</strong> run <code>lr</code> after you change the dialog or <code>.mod</code> file. When you add a new module, run <code>lr</code>, then edit the <code>.mod</code> file, then run <code>lr</code> again. Don't change the generated script except for hacking - you'll lose your changes.</p></li>
+</ul>
+<h3 id="example-of-code">Example of code</h3>
+<p>Code fragments:</p>
+<pre><code>#################   MODULE FUNCTION NAME   #################
 
 function module_function_name
 {
-    return                      # Empty module needs 'return'
+    return                      # Empty module needs &#39;return&#39;
 }
 
 function private_function_name {
     the_next_event=$ok_event
     raise_exception $error_event
-}
-</PRE>
-
-<A NAME="unix_shells">&nbsp;</A>
-<H3>Programming with UNIX Shells</H3>
-
-<OL>
-<LI>You must remember to assign events and other variables as follows:
-<TT>the_next_event=$some_event</TT>.  If you make the common mistake of
-forgetting the '$', the results are interesting but not useful.  The schema
-checks against this error, at a slight cost in runtime.  You can skip these
-checks by using the -nocheck option. The BASH language lets you declare
-numeric variables explicitly, so this check is not required in the
-lrschema.bsh schema.</LI>
-
-<LI>Your <TT>.mod</TT> file is not copied entirely, but in sections. The
-script schemas extract three sections marked with the keywords &lt;HELP&gt;
-to &lt;END&gt;, &lt;DATA&gt; to &lt;END&gt;, and &lt;CODE&gt; to
-&lt;END&gt;.  You will see :include commands in the schemas that do this.
-The final &lt;END&gt; is optional, and probably best to ignore.</LI>
-
-<LI>The &lt;HELP&gt; section is copied to the header of the script. Each line
-in this section should start with '#'.  Some of my scripts are
-self-anotating: if run with '-h' as argument, they do something like
-this:
-
-<PRE>
-    expand $0 | egrep "^# |^#$" | cut -c 4-80 | more
-</PRE></LI>
-
-<LI>The module <TT>Initialise_the_program</TT> gets the command-line
-arguments; ie. it can refer to $1, $2, in the normal way.</LI>
-
-<LI>The <TT>script_name</TT> variable contains the command-line variable $0.
-You could put something like this in initialise_the_program:
-
-<PRE>
-    if test "$1" = "-h"; then
-       expand $script_name | egrep "^# |^#$" |        cut -c 4-80 | more
+}</code></pre>
+<p><span id="unix_shells"> </span></p>
+<h3 id="programming-with-unix-shells">Programming with UNIX Shells</h3>
+<ol type="1">
+<li><p>You must remember to assign events and other variables as follows: <code>the_next_event=$some_event</code>. If you make the common mistake of forgetting the '$', the results are interesting but not useful. The schema checks against this error, at a slight cost in runtime. You can skip these checks by using the -nocheck option. The BASH language lets you declare numeric variables explicitly, so this check is not required in the lrschema.bsh schema.</p></li>
+<li><p>Your <code>.mod</code> file is not copied entirely, but in sections. The script schemas extract three sections marked with the keywords &lt;HELP&gt; to &lt;END&gt;, &lt;DATA&gt; to &lt;END&gt;, and &lt;CODE&gt; to &lt;END&gt;. You will see :include commands in the schemas that do this. The final &lt;END&gt; is optional, and probably best to ignore.</p></li>
+<li><p>The &lt;HELP&gt; section is copied to the header of the script. Each line in this section should start with '#'. Some of my scripts are self-anotating: if run with '-h' as argument, they do something like this:</p>
+<pre><code>    expand $0 | egrep &quot;^# |^#$&quot; | cut -c 4-80 | more</code></pre></li>
+<li><p>The module <code>Initialise_the_program</code> gets the command-line arguments; ie. it can refer to $1, $2, in the normal way.</p></li>
+<li><p>The <code>script_name</code> variable contains the command-line variable $0. You could put something like this in initialise_the_program:</p>
+<pre><code>    if test &quot;$1&quot; = &quot;-h&quot;; then
+       expand $script_name | egrep &quot;^# |^#$&quot; |        cut -c 4-80 | more
        exit
-   fi
-</PRE></LI>
-</OL>
-
-<P>Also note that:
-<OL>
-<LI>It is sometimes useful to start a script using the <TT>.</TT> operator.
-For instance, to trace a script you could use these commands:<BR>
-<TT>set -x; . scriptname</TT><BR>
-If such a script ends with <TT>exit</TT> (and the generated ones do), you
-exit the current shell. If it's your main shell, you are logged-out.  To
-avoid this, enclose the entire command in parentheses:<BR>
-<TT>(set -x; . scriptname)</TT>
-or run a sub-shell first.</LI>
-
-<LI>The auto-annotating function explained above won't work if you run the
-script using the <TT>.</TT> operator ($0 becomes the name of the
-shell...).</LI>
-
-<LI>These shell script schemas are somewhat slow.  I optimised the code to
-use as many internal commands as possible in place of external commands.
-This cut the time spent in the dialog manager code by 60% over the first
-version.  The bash and ksh versions are the most efficient; bsh does not have
-a <TT>let</TT> command, so I need to use the clumsy <TT>a = `expr 1 + 1`</TT>
-to increment a variable.  The bash shell version is the cleanest, since I can
-use <TT>declare</TT> to define numeric variables.  Any attempt to assign text
-to a numeric variable gives an explict shell error message.</LI>
-
-<LI>I use a function <TT>LR_idx</TT> to access arrays of numbers by shifting
-and returning a numeric value.  This is the fastest method I could find, and
-it works in all three shell languages. As a consequence, there is a limit of
-254 events (255 is the terminate_event).</LI>
-
-<LI>If you are doing heavy shell-type programming, consider using Perl.</LI>
-</OL></P>
-
-<HR><TABLE WIDTH=100%><TR><TD ALIGN=LEFT WIDTH=60%>
- | <A href="lrlang.htm">&lt;&lt;</A> | <A href="lrlang4.htm">&lt;</A>
- | <A href="lrlang6.htm">&gt;</A> | <A href="lrlang14.htm">&gt;&gt;</A>
-<BR><FONT SIZE=2>
-| <A href="lrlang.htm">Libero's Languages</A>
-| <A href="lrlang1.htm">The Awk Language</A>
-| <A href="lrlang2.htm">The C Language</A>
-| <A href="lrlang3.htm">The C++ Language</A>
-| <A href="lrlang4.htm">The COBOL Language</A>
-| <EM>The GNU Borne-Again Shell Language</EM>
-| <A href="lrlang6.htm">The Java Language</A>
-| <A href="lrlang7.htm">The Microsoft Setup Basic Language</A>
-| <A href="lrlang8.htm">The MS Visual Basic Language</A>
-| <A href="lrlang9.htm">The Perl Language</A>
-| <A href="lrlang10.htm">The Rexx Language</A>
-| <A href="lrlang11.htm">The UNIX C Shell Language</A>
-| <A href="lrlang12.htm">The UNIX Bourne Shell Language</A>
-| <A href="lrlang13.htm">The UNIX Korn Shell Language</A>
-| <A href="lrlang14.htm">The 80x86 Assembler Language</A>
-<TD ALIGN=RIGHT NOWRAP>
-<A HREF="/index.htm">
-<IMG SRC="im0096c.gif" WIDTH=96 HEIGHT=36 ALT="iMatix" BORDER=0>
-</A>
-<BR><FONT SIZE=2>Copyright &#169; 1996-97 iMatix</TABLE>
-</BODY></HTML>
+   fi</code></pre></li>
+</ol>
+<p>Also note that:</p>
+<ol type="1">
+<li>It is sometimes useful to start a script using the <code>.</code> operator. For instance, to trace a script you could use these commands:<br />
+<code>set -x; . scriptname</code><br />
+If such a script ends with <code>exit</code> (and the generated ones do), you exit the current shell. If it's your main shell, you are logged-out. To avoid this, enclose the entire command in parentheses:<br />
+<code>(set -x; . scriptname)</code> or run a sub-shell first.</li>
+<li>The auto-annotating function explained above won't work if you run the script using the <code>.</code> operator ($0 becomes the name of the shell...).</li>
+<li>These shell script schemas are somewhat slow. I optimised the code to use as many internal commands as possible in place of external commands. This cut the time spent in the dialog manager code by 60% over the first version. The bash and ksh versions are the most efficient; bsh does not have a <code>let</code> command, so I need to use the clumsy <code>a = `expr 1 + 1`</code> to increment a variable. The bash shell version is the cleanest, since I can use <code>declare</code> to define numeric variables. Any attempt to assign text to a numeric variable gives an explict shell error message.</li>
+<li>I use a function <code>LR_idx</code> to access arrays of numbers by shifting and returning a numeric value. This is the fastest method I could find, and it works in all three shell languages. As a consequence, there is a limit of 254 events (255 is the terminate_event).</li>
+<li>If you are doing heavy shell-type programming, consider using Perl.</li>
+</ol>
+<nav class="prevnext" aria-label="Page"><a rel="prev" href="lrlang4.htm"><span>Previous</span> The COBOL Language</a><a rel="next" href="lrlang6.htm"><span>Next</span> The Java Language</a></nav>
+</main>
+</div>
+<footer class="site">
+<p>Libero is a finite state machine code generator by iMatix. Archived site, copyright &copy; 1996-1999 iMatix.
+Current source and releases: <a href="https://github.com/nyimbi/libero">github.com/nyimbi/libero</a>.</p>
+<p class="rev">Page revised 28 Dec 1996.</p>
+</footer>
+</body>
+</html>
